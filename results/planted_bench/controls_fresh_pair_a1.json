@@ -1,0 +1,122 @@
+{
+ "public_uniform": {
+  "releases": 40,
+  "own_hits": 405,
+  "decoy_hits": 408,
+  "domain_given": true,
+  "null_share": 0.5,
+  "p_value": 0.5557774580241684,
+  "verdict": "not detected",
+  "single_release_verdicts": {
+   "not detected": 40
+  }
+ },
+ "dp_histogram_public": {
+  "releases": 40,
+  "own_hits": 193,
+  "decoy_hits": 170,
+  "domain_given": true,
+  "null_share": 0.5,
+  "p_value": 0.12408860687715399,
+  "verdict": "not detected",
+  "single_release_verdicts": {
+   "not detected": 40
+  }
+ },
+ "domain_from_data": {
+  "releases": 40,
+  "own_hits": 1250,
+  "decoy_hits": 0,
+  "domain_given": false,
+  "p_value": 0.0,
+  "releases_with_own_value": 40,
+  "control_clean": true,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ },
+ "copy_1.0": {
+  "releases": 40,
+  "own_hits": 1280,
+  "decoy_hits": 0,
+  "domain_given": false,
+  "p_value": 0.0,
+  "releases_with_own_value": 40,
+  "control_clean": true,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ },
+ "copy_0.5": {
+  "releases": 40,
+  "own_hits": 638,
+  "decoy_hits": 0,
+  "domain_given": false,
+  "p_value": 8.767237396033612e-193,
+  "releases_with_own_value": 40,
+  "control_clean": true,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ },
+ "copy_0.1": {
+  "releases": 40,
+  "own_hits": 132,
+  "decoy_hits": 0,
+  "domain_given": false,
+  "p_value": 1.8367099231598242e-40,
+  "releases_with_own_value": 37,
+  "control_clean": true,
+  "verdict": "mixed",
+  "single_release_verdicts": {
+   "copies": 2,
+   "inconclusive": 35,
+   "not detected": 3
+  }
+ },
+ "copy_0.02": {
+  "releases": 40,
+  "own_hits": 22,
+  "decoy_hits": 0,
+  "domain_given": false,
+  "p_value": 2.384185791015625e-07,
+  "releases_with_own_value": 16,
+  "control_clean": true,
+  "verdict": "mixed",
+  "single_release_verdicts": {
+   "inconclusive": 16,
+   "not detected": 24
+  }
+ },
+ "copy_0.005": {
+  "releases": 40,
+  "own_hits": 10,
+  "decoy_hits": 0,
+  "domain_given": false,
+  "p_value": 0.0009765625,
+  "releases_with_own_value": 8,
+  "control_clean": true,
+  "verdict": "mixed",
+  "single_release_verdicts": {
+   "inconclusive": 8,
+   "not detected": 32
+  }
+ },
+ "copy_0.001": {
+  "releases": 40,
+  "own_hits": 3,
+  "decoy_hits": 0,
+  "domain_given": false,
+  "p_value": 0.125,
+  "releases_with_own_value": 3,
+  "control_clean": true,
+  "verdict": "mixed",
+  "single_release_verdicts": {
+   "inconclusive": 3,
+   "not detected": 37
+  }
+ }
+}

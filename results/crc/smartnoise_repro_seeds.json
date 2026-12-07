@@ -1,0 +1,347 @@
+{
+ "what": "SmartNoise MST on the public CRC ma2019 source; default path vs public-range fix",
+ "smartnoise_synth": "1.0.8",
+ "mbi": "1.1.0",
+ "pandas": "2.3.3",
+ "numpy": "2.4.6",
+ "python": "3.11.4",
+ "columns": [
+  "AGEP",
+  "SEX",
+  "PINCP",
+  "POVPIP",
+  "WGTP"
+ ],
+ "income_dtype_as_read": "object",
+ "seeds": [
+  20261105,
+  20261106,
+  20261107,
+  20261108,
+  20261109
+ ],
+ "default_path": [
+  {
+   "epsilon": 1.0,
+   "runs": [
+    {
+     "epsilon": 1.0,
+     "preprocessor_eps": 0.3,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1290,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 682,
+      "private_singletons": 751,
+      "private_max_released": true
+     }
+    },
+    {
+     "epsilon": 1.0,
+     "preprocessor_eps": 0.3,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1285,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 685,
+      "private_singletons": 751,
+      "private_max_released": true
+     }
+    },
+    {
+     "epsilon": 1.0,
+     "preprocessor_eps": 0.3,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1290,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 679,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    },
+    {
+     "epsilon": 1.0,
+     "preprocessor_eps": 0.3,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1304,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 696,
+      "private_singletons": 751,
+      "private_max_released": true
+     }
+    },
+    {
+     "epsilon": 1.0,
+     "preprocessor_eps": 0.3,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1294,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 680,
+      "private_singletons": 751,
+      "private_max_released": true
+     }
+    }
+   ]
+  },
+  {
+   "epsilon": 10.0,
+   "runs": [
+    {
+     "epsilon": 10.0,
+     "preprocessor_eps": 3.0,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1043,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 550,
+      "private_singletons": 751,
+      "private_max_released": true
+     }
+    },
+    {
+     "epsilon": 10.0,
+     "preprocessor_eps": 3.0,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1038,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 542,
+      "private_singletons": 751,
+      "private_max_released": true
+     }
+    },
+    {
+     "epsilon": 10.0,
+     "preprocessor_eps": 3.0,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1057,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 542,
+      "private_singletons": 751,
+      "private_max_released": true
+     }
+    },
+    {
+     "epsilon": 10.0,
+     "preprocessor_eps": 3.0,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1063,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 534,
+      "private_singletons": 751,
+      "private_max_released": true
+     }
+    },
+    {
+     "epsilon": 10.0,
+     "preprocessor_eps": 3.0,
+     "transformer_per_column": {
+      "AGEP": "LabelTransformer",
+      "SEX": "LabelTransformer",
+      "PINCP": "LabelTransformer",
+      "POVPIP": "LabelTransformer",
+      "WGTP": "BinTransformer"
+     },
+     "income_categories": 1414,
+     "income_categories_equal_private_value_set": true,
+     "release_income": {
+      "distinct_released": 1055,
+      "share_in_private_set": 1.0,
+      "private_singletons_released": 540,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    }
+   ]
+  }
+ ],
+ "public_range_fix": [
+  {
+   "epsilon": 1.0,
+   "runs": [
+    {
+     "epsilon": 1.0,
+     "release_income": {
+      "distinct_released": 3,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    },
+    {
+     "epsilon": 1.0,
+     "release_income": {
+      "distinct_released": 3,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    },
+    {
+     "epsilon": 1.0,
+     "release_income": {
+      "distinct_released": 3,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    },
+    {
+     "epsilon": 1.0,
+     "release_income": {
+      "distinct_released": 3,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    },
+    {
+     "epsilon": 1.0,
+     "release_income": {
+      "distinct_released": 3,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    }
+   ]
+  },
+  {
+   "epsilon": 10.0,
+   "runs": [
+    {
+     "epsilon": 10.0,
+     "release_income": {
+      "distinct_released": 15,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    },
+    {
+     "epsilon": 10.0,
+     "release_income": {
+      "distinct_released": 15,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    },
+    {
+     "epsilon": 10.0,
+     "release_income": {
+      "distinct_released": 18,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    },
+    {
+     "epsilon": 10.0,
+     "release_income": {
+      "distinct_released": 11,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    },
+    {
+     "epsilon": 10.0,
+     "release_income": {
+      "distinct_released": 15,
+      "share_in_private_set": 0.0,
+      "private_singletons_released": 0,
+      "private_singletons": 751,
+      "private_max_released": false
+     }
+    }
+   ]
+  }
+ ]
+}

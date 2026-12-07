@@ -1,0 +1,50 @@
+[
+ {
+  "dataset": "fire",
+  "mech": "aim",
+  "eps": 1.0,
+  "seed": 0,
+  "useful": 0.751,
+  "tstr": 0.502,
+  "proved": 1.0,
+  "secs": 24.8,
+  "pairs": 2,
+  "target_pairs": 0
+ },
+ {
+  "dataset": "fire",
+  "mech": "aim",
+  "eps": 8.0,
+  "seed": 0,
+  "useful": 0.7942,
+  "tstr": 0.5309,
+  "proved": 7.9996,
+  "secs": 35.5,
+  "pairs": 8,
+  "target_pairs": 2
+ },
+ {
+  "dataset": "adult",
+  "mech": "aim",
+  "eps": 1.0,
+  "seed": 0,
+  "useful": 0.8085,
+  "tstr": 0.6308,
+  "proved": 1.0,
+  "secs": 99.1,
+  "pairs": 7,
+  "target_pairs": 3
+ },
+ {
+  "dataset": "adult",
+  "mech": "aim",
+  "eps": 8.0,
+  "seed": 0,
+  "useful": 0.9217,
+  "tstr": 0.7191,
+  "proved": 7.9996,
+  "secs": 35.3,
+  "pairs": 5,
+  "target_pairs": 5
+ }
+]

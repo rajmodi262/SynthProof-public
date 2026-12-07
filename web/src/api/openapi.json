@@ -1,0 +1,6615 @@
+{
+  "components": {
+    "schemas": {
+      "AliceChallenge": {
+        "additionalProperties": false,
+        "description": "A fresh release (synthproof/game/alice.py). The secret world is never in here.",
+        "properties": {
+          "alice": {
+            "$ref": "#/components/schemas/AliceRecord"
+          },
+          "challenge_id": {
+            "title": "Challenge Id",
+            "type": "string"
+          },
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "dp_bound": {
+            "title": "Dp Bound",
+            "type": "number"
+          },
+          "look_alike_rule": {
+            "title": "Look Alike Rule",
+            "type": "string"
+          },
+          "look_alikes": {
+            "title": "Look Alikes",
+            "type": "integer"
+          },
+          "mechanism": {
+            "title": "Mechanism",
+            "type": "string"
+          },
+          "proved_eps": {
+            "title": "Proved Eps",
+            "type": "number"
+          },
+          "publish": {
+            "items": {
+              "enum": [
+                "row_count",
+                "bounds",
+                "seed"
+              ],
+              "type": "string"
+            },
+            "title": "Publish",
+            "type": "array"
+          },
+          "published": {
+            "$ref": "#/components/schemas/AlicePublished"
+          },
+          "real_look_alikes_with_alice": {
+            "title": "Real Look Alikes With Alice",
+            "type": "integer"
+          },
+          "real_look_alikes_without_alice": {
+            "title": "Real Look Alikes Without Alice",
+            "type": "integer"
+          },
+          "rows_with_alice": {
+            "title": "Rows With Alice",
+            "type": "integer"
+          },
+          "rows_without_alice": {
+            "title": "Rows Without Alice",
+            "type": "integer"
+          },
+          "sample_rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sample Rows",
+            "type": "array"
+          },
+          "synthetic_rows": {
+            "title": "Synthetic Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "challenge_id",
+          "alice",
+          "publish",
+          "published",
+          "synthetic_rows",
+          "sample_rows",
+          "look_alikes",
+          "look_alike_rule",
+          "real_look_alikes_without_alice",
+          "real_look_alikes_with_alice",
+          "rows_with_alice",
+          "rows_without_alice",
+          "proved_eps",
+          "delta",
+          "dp_bound",
+          "mechanism"
+        ],
+        "title": "AliceChallenge",
+        "type": "object"
+      },
+      "AliceEvidence": {
+        "additionalProperties": false,
+        "description": "The committed channel audits (results/CHANNEL_AUDIT.md), read, never typed in.",
+        "properties": {
+          "channels": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/ChannelMeasure"
+              },
+              "type": "object"
+            },
+            "title": "Channels",
+            "type": "object"
+          },
+          "checker": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AliceStudy"
+            },
+            "title": "Checker",
+            "type": "object"
+          },
+          "configurations": {
+            "title": "Configurations",
+            "type": "integer"
+          },
+          "missed": {
+            "title": "Missed",
+            "type": "integer"
+          },
+          "over_flags": {
+            "title": "Over Flags",
+            "type": "integer"
+          },
+          "proved_eps_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proved Eps Max"
+          },
+          "proved_eps_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proved Eps Min"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "configurations",
+          "channels",
+          "sources",
+          "checker",
+          "missed",
+          "over_flags",
+          "proved_eps_min",
+          "proved_eps_max"
+        ],
+        "title": "AliceEvidence",
+        "type": "object"
+      },
+      "AlicePublished": {
+        "additionalProperties": false,
+        "description": "Only the channels the visitor asked for are set; every other field is null.",
+        "properties": {
+          "age_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age Max"
+          },
+          "age_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age Min"
+          },
+          "row_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Row Count"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          }
+        },
+        "required": [
+          "row_count",
+          "age_min",
+          "age_max",
+          "seed"
+        ],
+        "title": "AlicePublished",
+        "type": "object"
+      },
+      "AliceRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "age": {
+            "title": "Age",
+            "type": "number"
+          },
+          "education_num": {
+            "title": "Education Num",
+            "type": "number"
+          },
+          "high_income": {
+            "title": "High Income",
+            "type": "string"
+          },
+          "hours_per_week": {
+            "title": "Hours Per Week",
+            "type": "number"
+          },
+          "workclass": {
+            "title": "Workclass",
+            "type": "string"
+          }
+        },
+        "required": [
+          "age",
+          "education_num",
+          "hours_per_week",
+          "workclass",
+          "high_income"
+        ],
+        "title": "AliceRecord",
+        "type": "object"
+      },
+      "AliceReplay": {
+        "additionalProperties": false,
+        "properties": {
+          "challenge_id": {
+            "title": "Challenge Id",
+            "type": "string"
+          },
+          "in_sha256": {
+            "title": "In Sha256",
+            "type": "string"
+          },
+          "match": {
+            "enum": [
+              "in",
+              "out",
+              "none"
+            ],
+            "title": "Match",
+            "type": "string"
+          },
+          "out_sha256": {
+            "title": "Out Sha256",
+            "type": "string"
+          },
+          "published_sha256": {
+            "title": "Published Sha256",
+            "type": "string"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "challenge_id",
+          "seed",
+          "published_sha256",
+          "in_sha256",
+          "out_sha256",
+          "match"
+        ],
+        "title": "AliceReplay",
+        "type": "object"
+      },
+      "AliceSimulation": {
+        "additionalProperties": false,
+        "properties": {
+          "attacker": {
+            "title": "Attacker",
+            "type": "string"
+          },
+          "cap_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Note"
+          },
+          "ci95_high": {
+            "title": "Ci95 High",
+            "type": "number"
+          },
+          "ci95_low": {
+            "title": "Ci95 Low",
+            "type": "number"
+          },
+          "decided_by": {
+            "enum": [
+              "table",
+              "row_count",
+              "bounds",
+              "seed"
+            ],
+            "title": "Decided By",
+            "type": "string"
+          },
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "dp_bound": {
+            "title": "Dp Bound",
+            "type": "number"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "proved_eps": {
+            "title": "Proved Eps",
+            "type": "number"
+          },
+          "publish": {
+            "items": {
+              "enum": [
+                "row_count",
+                "bounds",
+                "seed"
+              ],
+              "type": "string"
+            },
+            "title": "Publish",
+            "type": "array"
+          },
+          "trials": {
+            "title": "Trials",
+            "type": "integer"
+          },
+          "trials_requested": {
+            "title": "Trials Requested",
+            "type": "integer"
+          },
+          "win_rate": {
+            "title": "Win Rate",
+            "type": "number"
+          },
+          "wins": {
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "publish",
+          "decided_by",
+          "attacker",
+          "trials_requested",
+          "trials",
+          "wins",
+          "win_rate",
+          "ci95_low",
+          "ci95_high",
+          "proved_eps",
+          "delta",
+          "dp_bound",
+          "elapsed_seconds",
+          "cap_note"
+        ],
+        "title": "AliceSimulation",
+        "type": "object"
+      },
+      "AliceStudy": {
+        "additionalProperties": false,
+        "properties": {
+          "configurations": {
+            "title": "Configurations",
+            "type": "integer"
+          },
+          "missed": {
+            "title": "Missed",
+            "type": "integer"
+          },
+          "over_flags": {
+            "title": "Over Flags",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "configurations",
+          "missed",
+          "over_flags"
+        ],
+        "title": "AliceStudy",
+        "type": "object"
+      },
+      "AliceVerdict": {
+        "additionalProperties": false,
+        "properties": {
+          "challenge_id": {
+            "title": "Challenge Id",
+            "type": "string"
+          },
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/Channel"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "configurations": {
+            "title": "Configurations",
+            "type": "integer"
+          },
+          "correct": {
+            "title": "Correct",
+            "type": "boolean"
+          },
+          "decided_by": {
+            "enum": [
+              "table",
+              "row_count",
+              "bounds",
+              "seed"
+            ],
+            "title": "Decided By",
+            "type": "string"
+          },
+          "guess": {
+            "enum": [
+              "in",
+              "out"
+            ],
+            "title": "Guess",
+            "type": "string"
+          },
+          "proved_eps": {
+            "title": "Proved Eps",
+            "type": "number"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "sheet": {
+            "additionalProperties": true,
+            "title": "Sheet",
+            "type": "object"
+          },
+          "truth": {
+            "enum": [
+              "in",
+              "out"
+            ],
+            "title": "Truth",
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge_id",
+          "guess",
+          "truth",
+          "correct",
+          "decided_by",
+          "reason",
+          "proved_eps",
+          "seed",
+          "sheet",
+          "channels",
+          "configurations"
+        ],
+        "title": "AliceVerdict",
+        "type": "object"
+      },
+      "AttackResult": {
+        "additionalProperties": false,
+        "properties": {
+          "advantage": {
+            "title": "Advantage",
+            "type": "number"
+          },
+          "attack_accuracy": {
+            "title": "Attack Accuracy",
+            "type": "number"
+          },
+          "auc": {
+            "title": "Auc",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "num_test": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Num Test"
+          },
+          "num_train": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Num Train"
+          },
+          "tpr_at_1pct_fpr": {
+            "title": "Tpr At 1Pct Fpr",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "auc",
+          "advantage",
+          "attack_accuracy",
+          "tpr_at_1pct_fpr",
+          "num_train",
+          "num_test",
+          "note"
+        ],
+        "title": "AttackResult",
+        "type": "object"
+      },
+      "AuditResult": {
+        "additionalProperties": false,
+        "properties": {
+          "accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Accuracy"
+          },
+          "audited_eps": {
+            "title": "Audited Eps",
+            "type": "number"
+          },
+          "auditor": {
+            "enum": [
+              "one_run",
+              "paired"
+            ],
+            "title": "Auditor",
+            "type": "string"
+          },
+          "ceiling": {
+            "title": "Ceiling",
+            "type": "number"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Confidence"
+          },
+          "correct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Correct"
+          },
+          "detects_leak_above": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detects Leak Above"
+          },
+          "fpr": {
+            "title": "Fpr",
+            "type": "number"
+          },
+          "fpr_upper": {
+            "title": "Fpr Upper",
+            "type": "number"
+          },
+          "guesses": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Guesses"
+          },
+          "num_canaries": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Num Canaries"
+          },
+          "num_holdout": {
+            "title": "Num Holdout",
+            "type": "integer"
+          },
+          "num_included": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Num Included"
+          },
+          "num_members": {
+            "title": "Num Members",
+            "type": "integer"
+          },
+          "p_value": {
+            "title": "P Value",
+            "type": "number"
+          },
+          "range_note": {
+            "title": "Range Note",
+            "type": "string"
+          },
+          "saturated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Saturated"
+          },
+          "tpr": {
+            "title": "Tpr",
+            "type": "number"
+          },
+          "tpr_lower": {
+            "title": "Tpr Lower",
+            "type": "number"
+          }
+        },
+        "required": [
+          "audited_eps",
+          "p_value",
+          "auditor",
+          "ceiling",
+          "detects_leak_above",
+          "range_note",
+          "tpr",
+          "fpr",
+          "tpr_lower",
+          "fpr_upper",
+          "num_members",
+          "num_holdout"
+        ],
+        "title": "AuditResult",
+        "type": "object"
+      },
+      "Body_audit_external_api_audit_external_post": {
+        "properties": {
+          "release": {
+            "contentMediaType": "application/octet-stream",
+            "description": "The release, CSV.",
+            "title": "Release",
+            "type": "string"
+          },
+          "sheet": {
+            "contentMediaType": "application/octet-stream",
+            "description": "Its data sheet, JSON (optional).",
+            "title": "Sheet",
+            "type": "string"
+          },
+          "source": {
+            "contentMediaType": "application/octet-stream",
+            "description": "The source table, CSV (optional; read in memory, never kept).",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "release"
+        ],
+        "title": "Body_audit_external_api_audit_external_post",
+        "type": "object"
+      },
+      "Body_upload_api_upload_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          },
+          "schema_json": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Json"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_api_upload_post",
+        "type": "object"
+      },
+      "Body_upload_preview_api_upload_preview_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_preview_api_upload_preview_post",
+        "type": "object"
+      },
+      "CapsuleExportRequest": {
+        "properties": {
+          "curator_name": {
+            "default": "SynthProof Autonomous Curator",
+            "title": "Curator Name",
+            "type": "string"
+          },
+          "records": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Records"
+          },
+          "sheet": {
+            "additionalProperties": true,
+            "title": "Sheet",
+            "type": "object"
+          }
+        },
+        "required": [
+          "sheet"
+        ],
+        "title": "CapsuleExportRequest",
+        "type": "object"
+      },
+      "CapsuleVerifyRequest": {
+        "properties": {
+          "html_content": {
+            "title": "Html Content",
+            "type": "string"
+          },
+          "key_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key Path"
+          }
+        },
+        "required": [
+          "html_content"
+        ],
+        "title": "CapsuleVerifyRequest",
+        "type": "object"
+      },
+      "CertificateVerifyRequest": {
+        "properties": {
+          "public_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Public Key"
+          },
+          "sheet": {
+            "additionalProperties": true,
+            "title": "Sheet",
+            "type": "object"
+          }
+        },
+        "required": [
+          "sheet"
+        ],
+        "title": "CertificateVerifyRequest",
+        "type": "object"
+      },
+      "ChallengeRef": {
+        "properties": {
+          "challenge_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Challenge Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge_id"
+        ],
+        "title": "ChallengeRef",
+        "type": "object"
+      },
+      "ChallengeRequest": {
+        "properties": {
+          "publish": {
+            "description": "What the release publishes besides its synthetic table.",
+            "items": {
+              "enum": [
+                "row_count",
+                "bounds",
+                "seed"
+              ],
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Publish",
+            "type": "array"
+          }
+        },
+        "title": "ChallengeRequest",
+        "type": "object"
+      },
+      "Channel": {
+        "additionalProperties": false,
+        "description": "One channel the sheet publishes (synthproof/audit/channels.py).",
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "check": {
+            "title": "Check",
+            "type": "string"
+          },
+          "checker_outside": {
+            "title": "Checker Outside",
+            "type": "boolean"
+          },
+          "findings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "how": {
+            "title": "How",
+            "type": "string"
+          },
+          "measured": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/ChannelMeasure"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "published": {
+            "title": "Published",
+            "type": "boolean"
+          },
+          "verdict": {
+            "enum": [
+              "leak",
+              "unverifiable",
+              "outside",
+              "inside",
+              "withheld"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "name",
+          "published",
+          "how",
+          "check",
+          "checker_outside",
+          "verdict",
+          "findings",
+          "measured"
+        ],
+        "title": "Channel",
+        "type": "object"
+      },
+      "ChannelMeasure": {
+        "additionalProperties": false,
+        "properties": {
+          "above_proved": {
+            "title": "Above Proved",
+            "type": "integer"
+          },
+          "audited_eps_max": {
+            "title": "Audited Eps Max",
+            "type": "number"
+          },
+          "audited_eps_min": {
+            "title": "Audited Eps Min",
+            "type": "number"
+          },
+          "configurations": {
+            "title": "Configurations",
+            "type": "integer"
+          },
+          "max_ceiling": {
+            "title": "Max Ceiling",
+            "type": "number"
+          }
+        },
+        "required": [
+          "audited_eps_min",
+          "audited_eps_max",
+          "above_proved",
+          "configurations",
+          "max_ceiling"
+        ],
+        "title": "ChannelMeasure",
+        "type": "object"
+      },
+      "ChannelReportRequest": {
+        "properties": {
+          "sheet": {
+            "additionalProperties": true,
+            "title": "Sheet",
+            "type": "object"
+          }
+        },
+        "required": [
+          "sheet"
+        ],
+        "title": "ChannelReportRequest",
+        "type": "object"
+      },
+      "ChannelReportResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/Channel"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "configurations": {
+            "title": "Configurations",
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "channels",
+          "configurations",
+          "sources"
+        ],
+        "title": "ChannelReportResponse",
+        "type": "object"
+      },
+      "Cloud": {
+        "additionalProperties": false,
+        "properties": {
+          "axes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Axes",
+            "type": "array"
+          },
+          "canaries": {
+            "items": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Canaries",
+            "type": "array"
+          },
+          "explained_variance": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Explained Variance",
+            "type": "array"
+          },
+          "method": {
+            "enum": [
+              "pca",
+              "columns",
+              "unavailable"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "real": {
+            "items": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Real",
+            "type": "array"
+          },
+          "synthetic": {
+            "items": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Synthetic",
+            "type": "array"
+          }
+        },
+        "required": [
+          "axes",
+          "method",
+          "explained_variance",
+          "real",
+          "synthetic",
+          "canaries"
+        ],
+        "title": "Cloud",
+        "type": "object"
+      },
+      "ColumnPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "non_numeric_tokens": {
+            "title": "Non Numeric Tokens",
+            "type": "integer"
+          },
+          "numeric_fraction": {
+            "title": "Numeric Fraction",
+            "type": "number"
+          },
+          "sample": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sample",
+            "type": "array"
+          },
+          "suggested_kind": {
+            "enum": [
+              "numerical",
+              "categorical"
+            ],
+            "title": "Suggested Kind",
+            "type": "string"
+          },
+          "text_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Text Codes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "suggested_kind",
+          "numeric_fraction",
+          "text_codes",
+          "non_numeric_tokens",
+          "sample"
+        ],
+        "title": "ColumnPreview",
+        "type": "object"
+      },
+      "Correlations": {
+        "additionalProperties": false,
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "real": {
+            "anyOf": [
+              {
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Real"
+          },
+          "synth": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "title": "Synth",
+            "type": "array"
+          }
+        },
+        "required": [
+          "columns",
+          "real",
+          "synth"
+        ],
+        "title": "Correlations",
+        "type": "object"
+      },
+      "CrcAlgorithm": {
+        "additionalProperties": false,
+        "description": "One DP algorithm of the CRC archive (summary.algorithms of crc_channel_audit.json).",
+        "properties": {
+          "algorithm": {
+            "title": "Algorithm",
+            "type": "string"
+          },
+          "chance_rare": {
+            "$ref": "#/components/schemas/KOfN"
+          },
+          "library": {
+            "title": "Library",
+            "type": "string"
+          },
+          "rare_extreme": {
+            "$ref": "#/components/schemas/KOfN"
+          },
+          "releases": {
+            "title": "Releases",
+            "type": "integer"
+          },
+          "row_count_exact": {
+            "$ref": "#/components/schemas/KOfN"
+          }
+        },
+        "required": [
+          "library",
+          "algorithm",
+          "releases",
+          "row_count_exact",
+          "rare_extreme",
+          "chance_rare"
+        ],
+        "title": "CrcAlgorithm",
+        "type": "object"
+      },
+      "CrcArm": {
+        "additionalProperties": false,
+        "properties": {
+          "epsilon": {
+            "title": "Epsilon",
+            "type": "number"
+          },
+          "max_released": {
+            "title": "Max Released",
+            "type": "boolean"
+          },
+          "singletons": {
+            "title": "Singletons",
+            "type": "integer"
+          },
+          "singletons_released": {
+            "title": "Singletons Released",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "epsilon",
+          "singletons_released",
+          "singletons",
+          "max_released"
+        ],
+        "title": "CrcArm",
+        "type": "object"
+      },
+      "CrcCopying": {
+        "additionalProperties": false,
+        "properties": {
+          "algorithm": {
+            "title": "Algorithm",
+            "type": "string"
+          },
+          "copying": {
+            "title": "Copying",
+            "type": "integer"
+          },
+          "epsilons": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Epsilons",
+            "type": "array"
+          },
+          "singletons_max": {
+            "title": "Singletons Max",
+            "type": "integer"
+          },
+          "with_income": {
+            "title": "With Income",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "algorithm",
+          "copying",
+          "with_income",
+          "epsilons",
+          "singletons_max"
+        ],
+        "title": "CrcCopying",
+        "type": "object"
+      },
+      "CrcEvidence": {
+        "additionalProperties": false,
+        "description": "W14e: the DP releases of the NIST CRC archive (results/CRC_CHANNEL_AUDIT.md), read.",
+        "properties": {
+          "algorithms": {
+            "title": "Algorithms",
+            "type": "integer"
+          },
+          "chance_rare": {
+            "$ref": "#/components/schemas/KOfN"
+          },
+          "cross_library": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrossLibrary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cross_library_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cross Library Error"
+          },
+          "dp_releases": {
+            "title": "Dp Releases",
+            "type": "integer"
+          },
+          "income_copying_post_hoc": {
+            "items": {
+              "$ref": "#/components/schemas/CrcCopying"
+            },
+            "title": "Income Copying Post Hoc",
+            "type": "array"
+          },
+          "libraries": {
+            "title": "Libraries",
+            "type": "integer"
+          },
+          "membership_test": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MembershipTest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "membership_test_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Membership Test Error"
+          },
+          "per_algorithm": {
+            "items": {
+              "$ref": "#/components/schemas/CrcAlgorithm"
+            },
+            "title": "Per Algorithm",
+            "type": "array"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/CrcPrediction"
+            },
+            "title": "Predictions",
+            "type": "array"
+          },
+          "repro_default": {
+            "items": {
+              "$ref": "#/components/schemas/CrcArm"
+            },
+            "title": "Repro Default",
+            "type": "array"
+          },
+          "repro_fix": {
+            "items": {
+              "$ref": "#/components/schemas/CrcArm"
+            },
+            "title": "Repro Fix",
+            "type": "array"
+          },
+          "repro_library": {
+            "title": "Repro Library",
+            "type": "string"
+          },
+          "repro_seeds": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrcReproSeeds"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repro_seeds_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repro Seeds Error"
+          },
+          "row_count_exact": {
+            "$ref": "#/components/schemas/KOfN"
+          },
+          "seed_stated": {
+            "$ref": "#/components/schemas/KOfN"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "dp_releases",
+          "libraries",
+          "algorithms",
+          "row_count_exact",
+          "seed_stated",
+          "chance_rare",
+          "predictions",
+          "income_copying_post_hoc",
+          "repro_library",
+          "repro_default",
+          "repro_fix",
+          "sources"
+        ],
+        "title": "CrcEvidence",
+        "type": "object"
+      },
+      "CrcPrediction": {
+        "additionalProperties": false,
+        "properties": {
+          "held": {
+            "title": "Held",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "held"
+        ],
+        "title": "CrcPrediction",
+        "type": "object"
+      },
+      "CrcReproSeeds": {
+        "additionalProperties": false,
+        "description": "The reproduction repeated over several seeds (results/crc/smartnoise_repro_seeds.json).",
+        "properties": {
+          "arms": {
+            "items": {
+              "$ref": "#/components/schemas/CrcSeedArm"
+            },
+            "title": "Arms",
+            "type": "array"
+          },
+          "library": {
+            "title": "Library",
+            "type": "string"
+          },
+          "seeds": {
+            "title": "Seeds",
+            "type": "integer"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "library",
+          "seeds",
+          "arms",
+          "source"
+        ],
+        "title": "CrcReproSeeds",
+        "type": "object"
+      },
+      "CrcSeedArm": {
+        "additionalProperties": false,
+        "description": "One arm and epsilon of the seeded reproduction: the range over its runs.",
+        "properties": {
+          "arm": {
+            "enum": [
+              "default",
+              "public_range_fix"
+            ],
+            "title": "Arm",
+            "type": "string"
+          },
+          "epsilon": {
+            "title": "Epsilon",
+            "type": "number"
+          },
+          "max_released": {
+            "$ref": "#/components/schemas/KOfN"
+          },
+          "runs": {
+            "title": "Runs",
+            "type": "integer"
+          },
+          "singletons": {
+            "title": "Singletons",
+            "type": "integer"
+          },
+          "singletons_released_max": {
+            "title": "Singletons Released Max",
+            "type": "integer"
+          },
+          "singletons_released_min": {
+            "title": "Singletons Released Min",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "arm",
+          "epsilon",
+          "runs",
+          "singletons_released_min",
+          "singletons_released_max",
+          "singletons",
+          "max_released"
+        ],
+        "title": "CrcSeedArm",
+        "type": "object"
+      },
+      "CroissantExportRequest": {
+        "properties": {
+          "sheet": {
+            "additionalProperties": true,
+            "title": "Sheet",
+            "type": "object"
+          }
+        },
+        "required": [
+          "sheet"
+        ],
+        "title": "CroissantExportRequest",
+        "type": "object"
+      },
+      "CrossLibrary": {
+        "additionalProperties": false,
+        "description": "W14g: default paths of several libraries on a planted table (results/cross_library/).",
+        "properties": {
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/CrossLibraryCell"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "cells_copying": {
+            "title": "Cells Copying",
+            "type": "integer"
+          },
+          "cells_did_not_run": {
+            "title": "Cells Did Not Run",
+            "type": "integer"
+          },
+          "cells_mixed": {
+            "title": "Cells Mixed",
+            "type": "integer"
+          },
+          "cells_ran": {
+            "title": "Cells Ran",
+            "type": "integer"
+          },
+          "decoy_hits": {
+            "title": "Decoy Hits",
+            "type": "integer"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/Outcome"
+            },
+            "title": "Predictions",
+            "type": "array"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cells_ran",
+          "cells_copying",
+          "cells_mixed",
+          "cells_did_not_run",
+          "decoy_hits",
+          "cells",
+          "predictions",
+          "source"
+        ],
+        "title": "CrossLibrary",
+        "type": "object"
+      },
+      "CrossLibraryCell": {
+        "additionalProperties": false,
+        "properties": {
+          "algorithm": {
+            "title": "Algorithm",
+            "type": "string"
+          },
+          "classification": {
+            "title": "Classification",
+            "type": "string"
+          },
+          "decoy_hits": {
+            "title": "Decoy Hits",
+            "type": "integer"
+          },
+          "library": {
+            "title": "Library",
+            "type": "string"
+          },
+          "releases_ran": {
+            "title": "Releases Ran",
+            "type": "integer"
+          },
+          "releases_with_planted_value": {
+            "title": "Releases With Planted Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "library",
+          "algorithm",
+          "classification",
+          "releases_ran",
+          "releases_with_planted_value",
+          "decoy_hits"
+        ],
+        "title": "CrossLibraryCell",
+        "type": "object"
+      },
+      "DatasetInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "bounds": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Bounds",
+            "type": "object"
+          },
+          "categorical": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categorical",
+            "type": "array"
+          },
+          "cols": {
+            "title": "Cols",
+            "type": "integer"
+          },
+          "has_schema": {
+            "title": "Has Schema",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "numerical": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Numerical",
+            "type": "array"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          }
+        },
+        "required": [
+          "name",
+          "rows",
+          "cols",
+          "numerical",
+          "categorical",
+          "has_schema",
+          "bounds"
+        ],
+        "title": "DatasetInfo",
+        "type": "object"
+      },
+      "DatasetOption": {
+        "additionalProperties": false,
+        "properties": {
+          "domain_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain Source"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "built-in",
+              "demo",
+              "upload"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "rows",
+          "kind",
+          "note"
+        ],
+        "title": "DatasetOption",
+        "type": "object"
+      },
+      "Datasets": {
+        "additionalProperties": false,
+        "properties": {
+          "datasets": {
+            "items": {
+              "$ref": "#/components/schemas/DatasetOption"
+            },
+            "title": "Datasets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "datasets"
+        ],
+        "title": "Datasets",
+        "type": "object"
+      },
+      "DomainCostRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "delta": {
+            "default": 1e-05,
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Delta",
+            "type": "number"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          },
+          "schema": {
+            "additionalProperties": true,
+            "title": "Schema",
+            "type": "object"
+          },
+          "target_eps": {
+            "default": 1.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 64.0,
+            "title": "Target Eps",
+            "type": "number"
+          }
+        },
+        "required": [
+          "schema"
+        ],
+        "title": "DomainCostRequest",
+        "type": "object"
+      },
+      "DomainCostResult": {
+        "additionalProperties": false,
+        "properties": {
+          "accountant_delta": {
+            "title": "Accountant Delta",
+            "type": "number"
+          },
+          "bounds_bins": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bounds Bins"
+          },
+          "category_threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Threshold"
+          },
+          "domain_delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain Delta"
+          },
+          "domain_source": {
+            "title": "Domain Source",
+            "type": "string"
+          },
+          "dp_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dp Columns",
+            "type": "array"
+          },
+          "fit_rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fit Rows"
+          },
+          "laplace_scale": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Laplace Scale"
+          },
+          "max_passing_categories": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Passing Categories"
+          },
+          "n_queries": {
+            "title": "N Queries",
+            "type": "integer"
+          },
+          "profile_eps": {
+            "title": "Profile Eps",
+            "type": "number"
+          },
+          "synthesis_eps": {
+            "title": "Synthesis Eps",
+            "type": "number"
+          }
+        },
+        "required": [
+          "domain_source",
+          "dp_columns",
+          "n_queries",
+          "profile_eps",
+          "synthesis_eps",
+          "accountant_delta",
+          "domain_delta",
+          "laplace_scale",
+          "category_threshold",
+          "bounds_bins"
+        ],
+        "title": "DomainCostResult",
+        "type": "object"
+      },
+      "EvaluationContext": {
+        "additionalProperties": false,
+        "properties": {
+          "canary_fraction": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canary Fraction"
+          },
+          "caveat": {
+            "title": "Caveat",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference",
+          "canary_fraction",
+          "caveat"
+        ],
+        "title": "EvaluationContext",
+        "type": "object"
+      },
+      "ExternalAuditReport": {
+        "additionalProperties": false,
+        "description": "POST /api/audit/external. Nothing in it is stored, and the source is not retained.",
+        "properties": {
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "release": {
+            "$ref": "#/components/schemas/ExternalTable"
+          },
+          "sheet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExternalSheet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExternalSourceChecks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_retained": {
+            "const": false,
+            "title": "Source Retained",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "method",
+          "release",
+          "sheet",
+          "source",
+          "source_retained",
+          "notes"
+        ],
+        "title": "ExternalAuditReport",
+        "type": "object"
+      },
+      "ExternalExtreme": {
+        "additionalProperties": false,
+        "description": "A source extreme the release reproduces: which column and side, and whether few hold it.\n\nNever the value itself.",
+        "properties": {
+          "column": {
+            "title": "Column",
+            "type": "string"
+          },
+          "rare": {
+            "title": "Rare",
+            "type": "boolean"
+          },
+          "side": {
+            "enum": [
+              "min",
+              "max"
+            ],
+            "title": "Side",
+            "type": "string"
+          }
+        },
+        "required": [
+          "column",
+          "side",
+          "rare"
+        ],
+        "title": "ExternalExtreme",
+        "type": "object"
+      },
+      "ExternalFinding": {
+        "additionalProperties": false,
+        "description": "One release-boundary finding (synthproof/audit/boundary BoundaryFinding.to_dict()).",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "consequence": {
+            "title": "Consequence",
+            "type": "string"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "finding": {
+            "title": "Finding",
+            "type": "string"
+          },
+          "remedy": {
+            "title": "Remedy",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "leak",
+              "unverifiable",
+              "note"
+            ],
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "severity",
+          "field",
+          "finding",
+          "consequence",
+          "remedy"
+        ],
+        "title": "ExternalFinding",
+        "type": "object"
+      },
+      "ExternalRecordCopies": {
+        "additionalProperties": false,
+        "description": "Exact row matches between the release and the source on their common columns. Counts and\nshares, never a row. `copies_records` is given only when the comparison is informative.",
+        "properties": {
+          "columns_compared": {
+            "title": "Columns Compared",
+            "type": "integer"
+          },
+          "copies_records": {
+            "title": "Copies Records",
+            "type": "boolean"
+          },
+          "copy_share_flagged": {
+            "title": "Copy Share Flagged",
+            "type": "number"
+          },
+          "informative": {
+            "title": "Informative",
+            "type": "boolean"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "release_match_share": {
+            "title": "Release Match Share",
+            "type": "number"
+          },
+          "release_rows_matching_source": {
+            "title": "Release Rows Matching Source",
+            "type": "integer"
+          },
+          "unique_reproduced_share": {
+            "title": "Unique Reproduced Share",
+            "type": "number"
+          },
+          "unique_share_needed": {
+            "title": "Unique Share Needed",
+            "type": "number"
+          },
+          "unique_source_rows": {
+            "title": "Unique Source Rows",
+            "type": "integer"
+          },
+          "unique_source_rows_reproduced": {
+            "title": "Unique Source Rows Reproduced",
+            "type": "integer"
+          },
+          "unique_source_share": {
+            "title": "Unique Source Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "columns_compared",
+          "informative",
+          "unique_source_rows",
+          "unique_source_share",
+          "release_rows_matching_source",
+          "release_match_share",
+          "unique_source_rows_reproduced",
+          "unique_reproduced_share",
+          "copies_records",
+          "unique_share_needed",
+          "copy_share_flagged",
+          "note"
+        ],
+        "title": "ExternalRecordCopies",
+        "type": "object"
+      },
+      "ExternalSheet": {
+        "additionalProperties": false,
+        "description": "What the uploaded data sheet says, audited from the artefact alone.",
+        "properties": {
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/Channel"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "declared_rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Declared Rows"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/ExternalFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "privacy-data-sheet",
+                  "croissant"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "proved_eps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proved Eps"
+          },
+          "recognised": {
+            "title": "Recognised",
+            "type": "boolean"
+          },
+          "rows_match_release": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows Match Release"
+          },
+          "signature": {
+            "enum": [
+              "valid-embedded-key",
+              "record-altered",
+              "invalid",
+              "absent",
+              "no-embedded-key"
+            ],
+            "title": "Signature",
+            "type": "string"
+          }
+        },
+        "required": [
+          "recognised",
+          "kind",
+          "note",
+          "signature",
+          "proved_eps",
+          "findings",
+          "channels",
+          "declared_rows",
+          "rows_match_release"
+        ],
+        "title": "ExternalSheet",
+        "type": "object"
+      },
+      "ExternalSourceChecks": {
+        "additionalProperties": false,
+        "description": "CRC-style checks against the source table. Counts, shares and names, never a value.",
+        "properties": {
+          "chance_control_available": {
+            "const": false,
+            "title": "Chance Control Available",
+            "type": "boolean"
+          },
+          "chance_control_note": {
+            "title": "Chance Control Note",
+            "type": "string"
+          },
+          "common_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Common Columns",
+            "type": "array"
+          },
+          "extremes_checked": {
+            "title": "Extremes Checked",
+            "type": "integer"
+          },
+          "extremes_reproduced": {
+            "items": {
+              "$ref": "#/components/schemas/ExternalExtreme"
+            },
+            "title": "Extremes Reproduced",
+            "type": "array"
+          },
+          "public_range_available": {
+            "const": false,
+            "title": "Public Range Available",
+            "type": "boolean"
+          },
+          "public_range_note": {
+            "title": "Public Range Note",
+            "type": "string"
+          },
+          "rare_extremes_reproduced": {
+            "title": "Rare Extremes Reproduced",
+            "type": "integer"
+          },
+          "rare_threshold": {
+            "title": "Rare Threshold",
+            "type": "integer"
+          },
+          "records": {
+            "$ref": "#/components/schemas/ExternalRecordCopies"
+          },
+          "release_only_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Release Only Columns",
+            "type": "array"
+          },
+          "release_rows": {
+            "title": "Release Rows",
+            "type": "integer"
+          },
+          "row_count_exact": {
+            "title": "Row Count Exact",
+            "type": "boolean"
+          },
+          "source_only_columns_count": {
+            "title": "Source Only Columns Count",
+            "type": "integer"
+          },
+          "source_rows": {
+            "title": "Source Rows",
+            "type": "integer"
+          },
+          "value_sets": {
+            "items": {
+              "$ref": "#/components/schemas/ExternalValueSet"
+            },
+            "title": "Value Sets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "source_rows",
+          "release_rows",
+          "row_count_exact",
+          "common_columns",
+          "release_only_columns",
+          "source_only_columns_count",
+          "extremes_checked",
+          "extremes_reproduced",
+          "rare_extremes_reproduced",
+          "rare_threshold",
+          "value_sets",
+          "records",
+          "chance_control_available",
+          "chance_control_note",
+          "public_range_available",
+          "public_range_note"
+        ],
+        "title": "ExternalSourceChecks",
+        "type": "object"
+      },
+      "ExternalTable": {
+        "additionalProperties": false,
+        "description": "The release's shape. Column names come from the caller's own file.",
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "rows": {
+            "title": "Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rows",
+          "columns"
+        ],
+        "title": "ExternalTable",
+        "type": "object"
+      },
+      "ExternalValueSet": {
+        "additionalProperties": false,
+        "properties": {
+          "column": {
+            "title": "Column",
+            "type": "string"
+          },
+          "copies_private_value_set": {
+            "title": "Copies Private Value Set",
+            "type": "boolean"
+          },
+          "distinct_released": {
+            "title": "Distinct Released",
+            "type": "integer"
+          },
+          "informative": {
+            "title": "Informative",
+            "type": "boolean"
+          },
+          "private_singletons": {
+            "title": "Private Singletons",
+            "type": "integer"
+          },
+          "private_singletons_released": {
+            "title": "Private Singletons Released",
+            "type": "integer"
+          },
+          "share_in_private_set": {
+            "title": "Share In Private Set",
+            "type": "number"
+          }
+        },
+        "required": [
+          "column",
+          "informative",
+          "distinct_released",
+          "share_in_private_set",
+          "copies_private_value_set",
+          "private_singletons_released",
+          "private_singletons"
+        ],
+        "title": "ExternalValueSet",
+        "type": "object"
+      },
+      "GuessRequest": {
+        "properties": {
+          "challenge_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Challenge Id",
+            "type": "string"
+          },
+          "guess": {
+            "enum": [
+              "in",
+              "out"
+            ],
+            "title": "Guess",
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge_id",
+          "guess"
+        ],
+        "title": "GuessRequest",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "additionalProperties": false,
+        "properties": {
+          "auth": {
+            "enum": [
+              "required",
+              "disabled"
+            ],
+            "title": "Auth",
+            "type": "string"
+          },
+          "auth_mode": {
+            "enum": [
+              "per-user",
+              "shared",
+              "disabled"
+            ],
+            "title": "Auth Mode",
+            "type": "string"
+          },
+          "auth_note": {
+            "title": "Auth Note",
+            "type": "string"
+          },
+          "demo_mode": {
+            "title": "Demo Mode",
+            "type": "boolean"
+          },
+          "ledger_head": {
+            "title": "Ledger Head",
+            "type": "string"
+          },
+          "ledger_verified": {
+            "title": "Ledger Verified",
+            "type": "boolean"
+          },
+          "mechanisms_available": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Mechanisms Available",
+            "type": "array"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "auth",
+          "auth_mode",
+          "auth_note",
+          "demo_mode",
+          "ledger_verified",
+          "ledger_head",
+          "mechanisms_available"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Histogram": {
+        "additionalProperties": false,
+        "properties": {
+          "edges": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "real": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Real",
+            "type": "array"
+          },
+          "real_out_of_range": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Real Out Of Range"
+          },
+          "synthetic": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Synthetic",
+            "type": "array"
+          },
+          "synthetic_out_of_range": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Synthetic Out Of Range"
+          }
+        },
+        "required": [
+          "edges",
+          "real",
+          "synthetic"
+        ],
+        "title": "Histogram",
+        "type": "object"
+      },
+      "JobCancelledFrame": {
+        "additionalProperties": false,
+        "description": "The terminal `cancelled` event of a job stream. The charge stays.",
+        "properties": {
+          "entry_id": {
+            "title": "Entry Id",
+            "type": "string"
+          },
+          "eps_charged": {
+            "title": "Eps Charged",
+            "type": "number"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message",
+          "eps_charged",
+          "entry_id"
+        ],
+        "title": "JobCancelledFrame",
+        "type": "object"
+      },
+      "JobCharge": {
+        "additionalProperties": false,
+        "description": "The ledger entry charged when the job was submitted. It is never refunded.",
+        "properties": {
+          "entry_id": {
+            "title": "Entry Id",
+            "type": "string"
+          },
+          "eps_charged": {
+            "title": "Eps Charged",
+            "type": "number"
+          },
+          "hash": {
+            "title": "Hash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entry_id",
+          "eps_charged",
+          "hash"
+        ],
+        "title": "JobCharge",
+        "type": "object"
+      },
+      "JobCreated": {
+        "additionalProperties": false,
+        "description": "A new job. `job_token` is returned here once: status, events and cancel require it.",
+        "properties": {
+          "cancel_requested": {
+            "title": "Cancel Requested",
+            "type": "boolean"
+          },
+          "charge": {
+            "$ref": "#/components/schemas/JobCharge"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset": {
+            "title": "Dataset",
+            "type": "string"
+          },
+          "events": {
+            "title": "Events",
+            "type": "integer"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "job_token": {
+            "title": "Job Token",
+            "type": "string"
+          },
+          "last_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Stage"
+          },
+          "mechanism": {
+            "title": "Mechanism",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target_eps": {
+            "title": "Target Eps",
+            "type": "number"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status",
+          "created_at",
+          "updated_at",
+          "mechanism",
+          "dataset",
+          "target_eps",
+          "events",
+          "last_stage",
+          "cancel_requested",
+          "charge",
+          "release_id",
+          "note",
+          "job_token"
+        ],
+        "title": "JobCreated",
+        "type": "object"
+      },
+      "JobList": {
+        "additionalProperties": false,
+        "properties": {
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/JobStatus"
+            },
+            "title": "Jobs",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "jobs",
+          "note"
+        ],
+        "title": "JobList",
+        "type": "object"
+      },
+      "JobStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "cancel_requested": {
+            "title": "Cancel Requested",
+            "type": "boolean"
+          },
+          "charge": {
+            "$ref": "#/components/schemas/JobCharge"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset": {
+            "title": "Dataset",
+            "type": "string"
+          },
+          "events": {
+            "title": "Events",
+            "type": "integer"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "last_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Stage"
+          },
+          "mechanism": {
+            "title": "Mechanism",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target_eps": {
+            "title": "Target Eps",
+            "type": "number"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status",
+          "created_at",
+          "updated_at",
+          "mechanism",
+          "dataset",
+          "target_eps",
+          "events",
+          "last_stage",
+          "cancel_requested",
+          "charge",
+          "release_id",
+          "note"
+        ],
+        "title": "JobStatus",
+        "type": "object"
+      },
+      "KOfN": {
+        "additionalProperties": false,
+        "properties": {
+          "k": {
+            "title": "K",
+            "type": "integer"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "k",
+          "n"
+        ],
+        "title": "KOfN",
+        "type": "object"
+      },
+      "LedgerEntry": {
+        "additionalProperties": false,
+        "description": "One entry as GET /api/ledger shows it, built only by `ledger/public.py::public_entry`.",
+        "properties": {
+          "actor": {
+            "title": "Actor",
+            "type": "string"
+          },
+          "dataset_id": {
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "entry_id": {
+            "title": "Entry Id",
+            "type": "string"
+          },
+          "eps_spent": {
+            "title": "Eps Spent",
+            "type": "number"
+          },
+          "hash": {
+            "title": "Hash",
+            "type": "string"
+          },
+          "mechanism_name": {
+            "title": "Mechanism Name",
+            "type": "string"
+          },
+          "prev_hash": {
+            "title": "Prev Hash",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          },
+          "signature": {
+            "title": "Signature",
+            "type": "string"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "withheld": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Withheld",
+            "type": "array"
+          }
+        },
+        "required": [
+          "entry_id",
+          "prev_hash",
+          "hash",
+          "timestamp",
+          "dataset_id",
+          "run_id",
+          "mechanism_name",
+          "eps_spent",
+          "delta",
+          "seed",
+          "actor",
+          "signature"
+        ],
+        "title": "LedgerEntry",
+        "type": "object"
+      },
+      "LedgerRef": {
+        "additionalProperties": false,
+        "properties": {
+          "charged_at": {
+            "anyOf": [
+              {
+                "const": "start",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Charged At"
+          },
+          "entry_id": {
+            "title": "Entry Id",
+            "type": "string"
+          },
+          "eps_charged": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Eps Charged"
+          },
+          "hash": {
+            "title": "Hash",
+            "type": "string"
+          },
+          "head": {
+            "title": "Head",
+            "type": "string"
+          },
+          "prev_hash": {
+            "title": "Prev Hash",
+            "type": "string"
+          },
+          "signature": {
+            "title": "Signature",
+            "type": "string"
+          },
+          "signature_note": {
+            "title": "Signature Note",
+            "type": "string"
+          },
+          "signed": {
+            "title": "Signed",
+            "type": "boolean"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entry_id",
+          "prev_hash",
+          "hash",
+          "signature",
+          "head",
+          "verified",
+          "signed",
+          "signature_note"
+        ],
+        "title": "LedgerRef",
+        "type": "object"
+      },
+      "LedgerReset": {
+        "additionalProperties": false,
+        "properties": {
+          "head": {
+            "title": "Head",
+            "type": "string"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "verified",
+          "head"
+        ],
+        "title": "LedgerReset",
+        "type": "object"
+      },
+      "LedgerState": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerEntry"
+            },
+            "title": "Entries",
+            "type": "array"
+          },
+          "eps_by_actor": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Eps By Actor",
+            "type": "object"
+          },
+          "head": {
+            "title": "Head",
+            "type": "string"
+          },
+          "total_eps_spent": {
+            "title": "Total Eps Spent",
+            "type": "number"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "verified",
+          "head",
+          "count",
+          "total_eps_spent",
+          "eps_by_actor",
+          "entries"
+        ],
+        "title": "LedgerState",
+        "type": "object"
+      },
+      "Measurements": {
+        "additionalProperties": false,
+        "properties": {
+          "attr_inference_accuracy": {
+            "title": "Attr Inference Accuracy",
+            "type": "number"
+          },
+          "attr_leakage_vs_conditional": {
+            "title": "Attr Leakage Vs Conditional",
+            "type": "number"
+          },
+          "audit_ceiling": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audit Ceiling"
+          },
+          "audit_p": {
+            "title": "Audit P",
+            "type": "number"
+          },
+          "audited_eps": {
+            "title": "Audited Eps",
+            "type": "number"
+          },
+          "audited_fit_proved_eps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Audited Fit Proved Eps"
+          },
+          "auditor": {
+            "enum": [
+              "one_run",
+              "paired"
+            ],
+            "title": "Auditor",
+            "type": "string"
+          },
+          "canary_fraction": {
+            "title": "Canary Fraction",
+            "type": "number"
+          },
+          "correlation_error": {
+            "title": "Correlation Error",
+            "type": "number"
+          },
+          "domias_auc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domias Auc"
+          },
+          "domias_tpr_at_1pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domias Tpr At 1Pct"
+          },
+          "linkability_excess": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linkability Excess"
+          },
+          "linkability_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linkability Rate"
+          },
+          "marginal_w1": {
+            "title": "Marginal W1",
+            "type": "number"
+          },
+          "mia_auc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mia Auc"
+          },
+          "pair_tvd": {
+            "title": "Pair Tvd",
+            "type": "number"
+          },
+          "proved_eps": {
+            "title": "Proved Eps",
+            "type": "number"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "singling_out_risk": {
+            "title": "Singling Out Risk",
+            "type": "number"
+          },
+          "structure_error_all": {
+            "title": "Structure Error All",
+            "type": "number"
+          },
+          "trtr_f1": {
+            "title": "Trtr F1",
+            "type": "number"
+          },
+          "tstr_f1": {
+            "title": "Tstr F1",
+            "type": "number"
+          },
+          "usefulness_multi": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usefulness Multi"
+          },
+          "utility_source": {
+            "enum": [
+              "clean_fit",
+              "audit_fit"
+            ],
+            "title": "Utility Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "proved_eps",
+          "audited_eps",
+          "audit_p",
+          "tstr_f1",
+          "marginal_w1",
+          "trtr_f1",
+          "usefulness_multi",
+          "mia_auc",
+          "domias_auc",
+          "domias_tpr_at_1pct",
+          "singling_out_risk",
+          "linkability_rate",
+          "linkability_excess",
+          "attr_inference_accuracy",
+          "attr_leakage_vs_conditional",
+          "correlation_error",
+          "structure_error_all",
+          "pair_tvd",
+          "reference",
+          "auditor",
+          "audit_ceiling",
+          "utility_source",
+          "canary_fraction"
+        ],
+        "title": "Measurements",
+        "type": "object"
+      },
+      "MechanismInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "blurb": {
+            "title": "Blurb",
+            "type": "string"
+          },
+          "family": {
+            "enum": [
+              "baseline",
+              "structured",
+              "control",
+              "deep"
+            ],
+            "title": "Family",
+            "type": "string"
+          },
+          "implemented": {
+            "title": "Implemented",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "unavailable_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable Reason"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "family",
+          "blurb",
+          "implemented",
+          "available",
+          "unavailable_reason"
+        ],
+        "title": "MechanismInfo",
+        "type": "object"
+      },
+      "Mechanisms": {
+        "additionalProperties": false,
+        "properties": {
+          "attacks_not_implemented": {
+            "items": {
+              "$ref": "#/components/schemas/NotImplementedAttack"
+            },
+            "title": "Attacks Not Implemented",
+            "type": "array"
+          },
+          "mechanisms": {
+            "items": {
+              "$ref": "#/components/schemas/MechanismInfo"
+            },
+            "title": "Mechanisms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "mechanisms",
+          "attacks_not_implemented"
+        ],
+        "title": "Mechanisms",
+        "type": "object"
+      },
+      "MembershipArm": {
+        "additionalProperties": false,
+        "properties": {
+          "appears_in": {
+            "$ref": "#/components/schemas/KOfN"
+          },
+          "appears_out": {
+            "$ref": "#/components/schemas/KOfN"
+          },
+          "arm": {
+            "enum": [
+              "default",
+              "public_range_fix"
+            ],
+            "title": "Arm",
+            "type": "string"
+          },
+          "delta_needed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta Needed"
+          },
+          "eps_ceiling": {
+            "title": "Eps Ceiling",
+            "type": "number"
+          },
+          "eps_lower_bound": {
+            "title": "Eps Lower Bound",
+            "type": "number"
+          },
+          "stated_epsilon": {
+            "title": "Stated Epsilon",
+            "type": "number"
+          }
+        },
+        "required": [
+          "arm",
+          "stated_epsilon",
+          "appears_in",
+          "appears_out",
+          "eps_lower_bound",
+          "eps_ceiling",
+          "delta_needed"
+        ],
+        "title": "MembershipArm",
+        "type": "object"
+      },
+      "MembershipTest": {
+        "additionalProperties": false,
+        "description": "W14f: a membership test against a library's default path (results/crc/).",
+        "properties": {
+          "arms": {
+            "items": {
+              "$ref": "#/components/schemas/MembershipArm"
+            },
+            "title": "Arms",
+            "type": "array"
+          },
+          "library": {
+            "title": "Library",
+            "type": "string"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/Outcome"
+            },
+            "title": "Predictions",
+            "type": "array"
+          },
+          "rows": {
+            "title": "Rows",
+            "type": "integer"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "targets": {
+            "title": "Targets",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "library",
+          "rows",
+          "targets",
+          "arms",
+          "predictions",
+          "source"
+        ],
+        "title": "MembershipTest",
+        "type": "object"
+      },
+      "NotImplementedAttack": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "reason"
+        ],
+        "title": "NotImplementedAttack",
+        "type": "object"
+      },
+      "Outcome": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "outcome"
+        ],
+        "title": "Outcome",
+        "type": "object"
+      },
+      "ReleaseEvaluation": {
+        "additionalProperties": false,
+        "description": "The sheet's own evaluation block (signed, channel C6). Nothing measured beyond it.",
+        "properties": {
+          "correlation_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlation Error"
+          },
+          "mia_auc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mia Auc"
+          },
+          "trtr_f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trtr F1"
+          },
+          "tstr_f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tstr F1"
+          }
+        },
+        "required": [
+          "tstr_f1",
+          "trtr_f1",
+          "mia_auc",
+          "correlation_error"
+        ],
+        "title": "ReleaseEvaluation",
+        "type": "object"
+      },
+      "ReleaseList": {
+        "additionalProperties": false,
+        "properties": {
+          "durable": {
+            "title": "Durable",
+            "type": "boolean"
+          },
+          "keep_per_principal": {
+            "title": "Keep Per Principal",
+            "type": "integer"
+          },
+          "max_mb_per_principal": {
+            "title": "Max Mb Per Principal",
+            "type": "integer"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "releases": {
+            "items": {
+              "$ref": "#/components/schemas/ReleaseSummary"
+            },
+            "title": "Releases",
+            "type": "array"
+          }
+        },
+        "required": [
+          "releases",
+          "durable",
+          "keep_per_principal",
+          "max_mb_per_principal",
+          "note"
+        ],
+        "title": "ReleaseList",
+        "type": "object"
+      },
+      "ReleasePreview": {
+        "additionalProperties": false,
+        "description": "The synthetic CSV's header and first 100 rows, as the strings the file holds.",
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "columns",
+          "rows"
+        ],
+        "title": "ReleasePreview",
+        "type": "object"
+      },
+      "ReleaseRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/Channel"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/ReleasePreview"
+          },
+          "sheet": {
+            "additionalProperties": true,
+            "title": "Sheet",
+            "type": "object"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ReleaseSummary"
+          }
+        },
+        "required": [
+          "summary",
+          "sheet",
+          "channels",
+          "preview"
+        ],
+        "title": "ReleaseRecord",
+        "type": "object"
+      },
+      "ReleaseRef": {
+        "additionalProperties": false,
+        "description": "What release history did with a completed release. `note` says why when not stored,\nand when it is kept in memory only.",
+        "properties": {
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "persisted": {
+            "anyOf": [
+              {
+                "enum": [
+                  "durable",
+                  "memory"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Persisted"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "stored": {
+            "title": "Stored",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "stored",
+          "release_id",
+          "persisted",
+          "note"
+        ],
+        "title": "ReleaseRef",
+        "type": "object"
+      },
+      "ReleaseSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "audit_ceiling": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audit Ceiling"
+          },
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset_name": {
+            "title": "Dataset Name",
+            "type": "string"
+          },
+          "delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta"
+          },
+          "domain_source": {
+            "title": "Domain Source",
+            "type": "string"
+          },
+          "eps_charged": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eps Charged"
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/ReleaseEvaluation"
+          },
+          "ledger_entry_id": {
+            "title": "Ledger Entry Id",
+            "type": "string"
+          },
+          "mechanism": {
+            "title": "Mechanism",
+            "type": "string"
+          },
+          "num_rows": {
+            "title": "Num Rows",
+            "type": "integer"
+          },
+          "persisted": {
+            "enum": [
+              "durable",
+              "memory"
+            ],
+            "title": "Persisted",
+            "type": "string"
+          },
+          "release_id": {
+            "title": "Release Id",
+            "type": "string"
+          },
+          "target_eps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Eps"
+          },
+          "total_audited_eps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Audited Eps"
+          },
+          "total_proved_eps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Proved Eps"
+          },
+          "verdicts": {
+            "$ref": "#/components/schemas/ReleaseVerdicts"
+          }
+        },
+        "required": [
+          "release_id",
+          "created_at",
+          "dataset_name",
+          "mechanism",
+          "num_rows",
+          "columns",
+          "delta",
+          "target_eps",
+          "total_proved_eps",
+          "total_audited_eps",
+          "audit_ceiling",
+          "domain_source",
+          "evaluation",
+          "verdicts",
+          "eps_charged",
+          "ledger_entry_id",
+          "bytes",
+          "persisted"
+        ],
+        "title": "ReleaseSummary",
+        "type": "object"
+      },
+      "ReleaseVerdicts": {
+        "additionalProperties": false,
+        "description": "How many of the release's channels have each verdict, recomputed from its sheet.",
+        "properties": {
+          "inside": {
+            "title": "Inside",
+            "type": "integer"
+          },
+          "leak": {
+            "title": "Leak",
+            "type": "integer"
+          },
+          "outside": {
+            "title": "Outside",
+            "type": "integer"
+          },
+          "unverifiable": {
+            "title": "Unverifiable",
+            "type": "integer"
+          },
+          "withheld": {
+            "title": "Withheld",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "leak",
+          "unverifiable",
+          "outside",
+          "inside",
+          "withheld"
+        ],
+        "title": "ReleaseVerdicts",
+        "type": "object"
+      },
+      "RunDoneFrame": {
+        "additionalProperties": false,
+        "properties": {
+          "attack": {
+            "$ref": "#/components/schemas/AttackResult"
+          },
+          "attacks_not_implemented": {
+            "items": {
+              "$ref": "#/components/schemas/NotImplementedAttack"
+            },
+            "title": "Attacks Not Implemented",
+            "type": "array"
+          },
+          "attacks_run": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Attacks Run",
+            "type": "array"
+          },
+          "audit": {
+            "$ref": "#/components/schemas/AuditResult"
+          },
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/Channel"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "cloud": {
+            "$ref": "#/components/schemas/Cloud"
+          },
+          "correlations": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Correlations"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diagnostics_withheld": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Diagnostics Withheld"
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/EvaluationContext"
+          },
+          "histograms": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Histogram"
+            },
+            "title": "Histograms",
+            "type": "object"
+          },
+          "ledger": {
+            "$ref": "#/components/schemas/LedgerRef"
+          },
+          "measurements": {
+            "$ref": "#/components/schemas/Measurements"
+          },
+          "release": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReleaseRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sample_records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sample Records",
+            "type": "array"
+          },
+          "sheet": {
+            "additionalProperties": true,
+            "title": "Sheet",
+            "type": "object"
+          },
+          "spends": {
+            "items": {
+              "$ref": "#/components/schemas/Spend"
+            },
+            "title": "Spends",
+            "type": "array"
+          }
+        },
+        "required": [
+          "measurements",
+          "sheet",
+          "sample_records",
+          "evaluation",
+          "audit",
+          "attack",
+          "attacks_run",
+          "attacks_not_implemented",
+          "cloud",
+          "histograms",
+          "correlations",
+          "spends",
+          "channels",
+          "ledger"
+        ],
+        "title": "DoneFrame",
+        "type": "object"
+      },
+      "RunRequest": {
+        "properties": {
+          "dataset": {
+            "default": "toy",
+            "description": "'toy', 'adult', or an upload id.",
+            "title": "Dataset",
+            "type": "string"
+          },
+          "delta": {
+            "default": 1e-05,
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Delta",
+            "type": "number"
+          },
+          "mechanism": {
+            "default": "pairwise",
+            "title": "Mechanism",
+            "type": "string"
+          },
+          "num_canaries": {
+            "default": 60,
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Num Canaries",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 2000,
+            "description": "Rows to release, declared in advance, and the subsample size.",
+            "maximum": 50000.0,
+            "minimum": 100.0,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Noise seed. Leave it out and a secret one is drawn: anyone who can guess the seed can replay the release and test whether a record was in the input.",
+            "title": "Seed"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Categorical column the utility evaluation predicts. Omitted: `income` if present, else the table's last categorical column.",
+            "title": "Target"
+          },
+          "target_eps": {
+            "default": 1.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 64.0,
+            "title": "Target Eps",
+            "type": "number"
+          }
+        },
+        "title": "RunRequest",
+        "type": "object"
+      },
+      "RunStartFrame": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_cols": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Correlation Cols",
+            "type": "array"
+          },
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetInfo"
+          },
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Job Id"
+          },
+          "job_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Job Token"
+          },
+          "mechanism": {
+            "title": "Mechanism",
+            "type": "string"
+          },
+          "mechanism_label": {
+            "title": "Mechanism Label",
+            "type": "string"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          },
+          "target_col": {
+            "title": "Target Col",
+            "type": "string"
+          },
+          "target_eps": {
+            "title": "Target Eps",
+            "type": "number"
+          }
+        },
+        "required": [
+          "dataset",
+          "mechanism",
+          "mechanism_label",
+          "target_eps",
+          "delta",
+          "seed",
+          "target_col",
+          "correlation_cols"
+        ],
+        "title": "StartFrame",
+        "type": "object"
+      },
+      "SimulateRequest": {
+        "properties": {
+          "publish": {
+            "items": {
+              "enum": [
+                "row_count",
+                "bounds",
+                "seed"
+              ],
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Publish",
+            "type": "array"
+          },
+          "trials": {
+            "default": 100,
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Trials",
+            "type": "integer"
+          }
+        },
+        "title": "SimulateRequest",
+        "type": "object"
+      },
+      "Spend": {
+        "additionalProperties": false,
+        "properties": {
+          "computed_eps": {
+            "title": "Computed Eps",
+            "type": "number"
+          },
+          "marginal_eps": {
+            "title": "Marginal Eps",
+            "type": "number"
+          },
+          "mechanism": {
+            "title": "Mechanism",
+            "type": "string"
+          },
+          "noise_scale": {
+            "title": "Noise Scale",
+            "type": "number"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "sensitivity": {
+            "title": "Sensitivity",
+            "type": "number"
+          },
+          "steps": {
+            "title": "Steps",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "run_id",
+          "mechanism",
+          "noise_scale",
+          "sensitivity",
+          "steps",
+          "marginal_eps",
+          "computed_eps"
+        ],
+        "title": "Spend",
+        "type": "object"
+      },
+      "TamperRequest": {
+        "properties": {
+          "attack_type": {
+            "default": "modify_eps",
+            "title": "Attack Type",
+            "type": "string"
+          },
+          "entry_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entry Id"
+          },
+          "eps_spent": {
+            "default": 0.01,
+            "title": "Eps Spent",
+            "type": "number"
+          }
+        },
+        "title": "TamperRequest",
+        "type": "object"
+      },
+      "TamperResult": {
+        "additionalProperties": false,
+        "properties": {
+          "attack_description": {
+            "title": "Attack Description",
+            "type": "string"
+          },
+          "attack_type": {
+            "title": "Attack Type",
+            "type": "string"
+          },
+          "broken_count": {
+            "title": "Broken Count",
+            "type": "integer"
+          },
+          "broken_from_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Broken From Index"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "tampered_entry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tampered Entry"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "verified",
+          "reason",
+          "attack_type",
+          "attack_description",
+          "tampered_entry",
+          "broken_from_index",
+          "broken_count",
+          "explanation"
+        ],
+        "title": "TamperResult",
+        "type": "object"
+      },
+      "TextCodeFinding": {
+        "additionalProperties": false,
+        "description": "A mostly-numeric column that also holds a few text codes (\"N\"). Operator-only.",
+        "properties": {
+          "code_rows": {
+            "title": "Code Rows",
+            "type": "integer"
+          },
+          "codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Codes",
+            "type": "array"
+          },
+          "column": {
+            "title": "Column",
+            "type": "string"
+          },
+          "numeric_fraction": {
+            "title": "Numeric Fraction",
+            "type": "number"
+          }
+        },
+        "required": [
+          "column",
+          "codes",
+          "numeric_fraction",
+          "code_rows"
+        ],
+        "title": "TextCodeFinding",
+        "type": "object"
+      },
+      "UploadPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/ColumnPreview"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "rows": {
+            "title": "Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rows",
+          "columns"
+        ],
+        "title": "UploadPreview",
+        "type": "object"
+      },
+      "UploadResult": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetInfo"
+          },
+          "domain_source": {
+            "title": "Domain Source",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "schema": {
+            "additionalProperties": true,
+            "title": "Schema",
+            "type": "object"
+          },
+          "schema_inferred": {
+            "title": "Schema Inferred",
+            "type": "boolean"
+          },
+          "text_codes": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TextCodeFinding"
+            },
+            "title": "Text Codes",
+            "type": "array"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          }
+        },
+        "required": [
+          "id",
+          "dataset",
+          "schema",
+          "schema_inferred",
+          "warning",
+          "domain_source"
+        ],
+        "title": "UploadResult",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Synthetic data that ships with its proof — console backend.",
+    "title": "SynthProof API"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Serves the built React console, falling back to a pointer at the dev server.",
+        "operationId": "_serve_index__get",
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": " Serve Index"
+      }
+    },
+    "/api/alice/challenge": {
+      "post": {
+        "operationId": "alice_challenge_api_alice_challenge_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AliceChallenge"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Alice Challenge"
+      }
+    },
+    "/api/alice/evidence": {
+      "get": {
+        "operationId": "alice_evidence_api_alice_evidence_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AliceEvidence"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Alice Evidence"
+      }
+    },
+    "/api/alice/guess": {
+      "post": {
+        "operationId": "alice_guess_api_alice_guess_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AliceVerdict"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Alice Guess"
+      }
+    },
+    "/api/alice/real-releases": {
+      "get": {
+        "description": "W14e, for the finale: the same channels measured in releases made by others.",
+        "operationId": "alice_real_releases_api_alice_real_releases_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrcEvidence"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Alice Real Releases"
+      }
+    },
+    "/api/alice/replay": {
+      "post": {
+        "operationId": "alice_replay_api_alice_replay_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeRef"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AliceReplay"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Alice Replay"
+      }
+    },
+    "/api/alice/simulate": {
+      "post": {
+        "operationId": "alice_simulate_api_alice_simulate_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AliceSimulation"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Alice Simulate"
+      }
+    },
+    "/api/audit/external": {
+      "post": {
+        "description": "Audits a release someone else made: its CSV, its data sheet, and the source if you hold it.\n\nMultipart fields: `release` (CSV, required, at most 25 MB), `sheet` (JSON, optional, at most\n1 MB) and `source` (CSV, optional, at most 25 MB); at most 52 MB and 3 parts in all, and at most\n200 000 rows and 500 columns per table (refused, never subsampled). A SynthProof Privacy Data\nSheet (or a Croissant record carrying one) gets the release-boundary audit and the channel\nreport; other JSON is reported as not recognised. With the source: exact row count, source\nextremes reproduced (column, side and whether at most `rare_threshold` people hold it, never\nthe value), per-column value-set copying and private singletons released. No chance control\nand no public range exist for an arbitrary upload, and the response says so.\n\nThe source is read in memory, analysed and dropped: never stored, logged or echoed.",
+        "operationId": "audit_external_route_api_audit_external_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_audit_external_api_audit_external_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalAuditReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Audit External Route"
+      }
+    },
+    "/api/capsule/export": {
+      "post": {
+        "description": "Exports a standalone HTML capsule carrying the data, the proofs and a verifier.",
+        "operationId": "export_capsule_endpoint_api_capsule_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CapsuleExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Capsule Endpoint"
+      }
+    },
+    "/api/capsule/verify": {
+      "post": {
+        "description": "Independently verifies an uploaded HTML capsule offline.",
+        "operationId": "verify_capsule_endpoint_api_capsule_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CapsuleVerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Verify Capsule Endpoint"
+      }
+    },
+    "/api/certificate/verify": {
+      "post": {
+        "description": "Independently verifies a Privacy Data Sheet or Croissant 1.1 record.",
+        "operationId": "verify_certificate_endpoint_api_certificate_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificateVerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Verify Certificate Endpoint"
+      }
+    },
+    "/api/channels/report": {
+      "post": {
+        "operationId": "channels_report_api_channels_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelReportResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Channels Report"
+      }
+    },
+    "/api/croissant/export": {
+      "post": {
+        "description": "Exports MLCommons Croissant 1.1 JSON-LD specification for a Privacy Data Sheet.",
+        "operationId": "export_croissant_endpoint_api_croissant_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CroissantExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Croissant Endpoint"
+      }
+    },
+    "/api/datasets": {
+      "get": {
+        "description": "Lists the datasets this service can synthesise from.\n\n`rows` is null for anything not yet loaded rather than a literal. A hardcoded 30162 would\nkeep being reported after the pinned artefact or the drop-missing convention changed, and\nthe console has no way to notice — which is the same class of defect as a fabricated\nmetric, just in metadata.\n\nEach entry carries `id`, `label`, `rows`, `kind` and a `note` naming what the table is\ngood for; the toy table's note says outright that its columns are independent, so utility\nnumbers measured on it mean little. Uploads are listed only to their owner\n(`context.request_owner`).",
+        "operationId": "datasets_api_datasets_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Datasets"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Datasets"
+      }
+    },
+    "/api/domain/cost": {
+      "post": {
+        "description": "What estimating a schema's DP domains would cost a release. Reads no data.\n\nEvery number is computed by the code a release runs (`frontier._cell.domain_cost`): the\nprofile/synthesis epsilon split, the delta split, the Laplace scale and the noisy count a\ncategory needs to survive the stability threshold. With `rows` (the row count the release\nwill be asked for) it also gives the rows the profiler sees after the holdout split and how\nmany categories of one column can each hold the threshold's worth of them.",
+        "operationId": "domain_cost_route_api_domain_cost_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DomainCostRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainCostResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Domain Cost Route"
+      }
+    },
+    "/api/health": {
+      "get": {
+        "description": "Readiness, and an honest statement of whether this service is protected.\n\nDeliberately unauthenticated: a readiness probe must not need a secret, and this is where\nan operator finds out whether the service is open. Reporting `auth: \"disabled\"` loudly is\nthe point — an open service that does not say so is worse than one that does.\n\nReturns `status`, `auth` (`required` | `disabled`), an `auth_note` spelling out the\nconsequence, `demo_mode`, `ledger_verified` and the ledger head.",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/api/jobs": {
+      "get": {
+        "description": "The caller's own jobs, newest first, at most 50. Lists nothing for a bare shared\nprincipal (no session on an unauthenticated or shared-key service).",
+        "operationId": "list_jobs_api_jobs_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Jobs"
+      },
+      "post": {
+        "description": "Submits a release. It is charged to the ledger now, before any row is read.\n\nThe charge is `release_budget_cap(target_eps)` in epsilon and `delta` in delta: the\nrequested budget covers the whole release. It fits twice on the same rows (the audited\nfit and the clean utility fit), each at half the request, and publishes both, so the\ncharge is their basic composition, an upper bound on the epsilon its sheet proves. It is\nnever refunded -- not on cancel, disconnect or failure. `job_token` is returned only\nhere; status, events and cancel need it in `X-Job-Token`. A retry with the same\n`Idempotency-Key` (per owner) and the same body returns the same job and charges once;\nthe same key with a different body is a 422. A caller that does not hold the table gets the\nrelease without its operator diagnostics, and may not choose the seed (docs/API.md).",
+        "operationId": "create_job_api_jobs_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobCreated"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "A configuration error, a malformed header, a seed chosen by a caller that does not hold the table, or an Idempotency-Key without a session on an unauthenticated or shared-key service."
+          },
+          "403": {
+            "description": "The release would take the caller past its epsilon cap."
+          },
+          "404": {
+            "description": "Unknown dataset (or another owner's upload)."
+          },
+          "422": {
+            "description": "An Idempotency-Key reused with a different request."
+          },
+          "429": {
+            "description": "Rate limit or job capacity; nothing was charged."
+          },
+          "503": {
+            "description": "The ledger cannot be charged, or the instance is full."
+          }
+        },
+        "summary": "Create Job"
+      }
+    },
+    "/api/jobs/{job_id}": {
+      "get": {
+        "description": "A job's status, including what it was charged. 404 unless it is yours and the token\nmatches.",
+        "operationId": "job_status_api_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-job-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Job-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job Status"
+      }
+    },
+    "/api/jobs/{job_id}/cancel": {
+      "post": {
+        "description": "Requests cancellation. A queued job stops at once, a running one at its next stage\nboundary. The epsilon charged at submission stays spent. 409 when it has already ended.",
+        "operationId": "cancel_job_api_jobs__job_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-job-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Job-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Job"
+      }
+    },
+    "/api/jobs/{job_id}/events": {
+      "get": {
+        "description": "Replays a job's events from index `from` (or after `Last-Event-ID`), then follows it live.\n\n`event: <name>`, `id: <index>`, `data: <json>` per frame; a `: keep-alive` comment every 15 s;\nthe stream ends after the terminal event (`done`, `error` or `cancelled`). Replay reads the\nstored events only: nothing is re-run and nothing is charged again. Not compressed, so each\nframe arrives when it is produced.",
+        "operationId": "job_events_api_jobs__job_id__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "in": "header",
+            "name": "last-event-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Last-Event-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-job-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Job-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "description": "Server-sent events with `id:` lines: `start`, then `stage` events, then exactly one of `done`, `error` or `cancelled`.",
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/RunStartFrame"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RunDoneFrame"
+                    },
+                    {
+                      "$ref": "#/components/schemas/JobCancelledFrame"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job Events"
+      }
+    },
+    "/api/ledger": {
+      "get": {
+        "description": "Returns the budget ledger and the result of verifying its chain.\n\n`verified` is the live result of re-hashing every entry and checking the signed head, not\na cached flag. The chain detects modification, insertion, reordering, replay and\ntruncation; it does not defend against an adversary holding the signing key.\n\nAn in-memory ledger signs with a per-process key; a file-backed one\n(SYNTHPROOF_LEDGER_DB) keeps its key in SYNTHPROOF_KEY_DIR, so its head verifies across\nrestarts. Each entry carries its `actor` -- the principal whose API key made the spend -- and\n`eps_by_actor` sums the spend per principal (naive sum: an upper bound, not a composition).\n\nNo entry ever shows a run seed: `seed` is always null and `run_id` has no `_seed<n>` part\n(docs/design/PUBLIC_RELEASE_BOUNDARY.md D5). An entry written before 2026-11 still stores\nits seed inside its hashed, signed bytes, so it is redacted in this response only: its\n`entry_id` reads `withheld-<position>` and its `hash` reads `withheld`, and `withheld` lists\nwhat is not shown as stored. Without its entry_id, a pre-fix entry's hash cannot be\nrecomputed from this response, which is deliberate: the displayed fields plus that hash\nwould let anyone brute-force a short seed. The stored chain is unchanged and `verified`\nstill checks every entry; a holder of the database and key directory can verify it all.",
+        "operationId": "get_ledger_api_ledger_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Ledger"
+      }
+    },
+    "/api/ledger/reset": {
+      "post": {
+        "description": "Clears the in-memory chain, so the tamper demo can be run again.",
+        "operationId": "reset_ledger_api_ledger_reset_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerReset"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reset Ledger"
+      }
+    },
+    "/api/ledger/tamper": {
+      "post": {
+        "description": "Runs an adversarial attack straight against the SQLite file, to show tamper-evidence.",
+        "operationId": "tamper_api_ledger_tamper_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TamperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TamperResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tamper"
+      }
+    },
+    "/api/mechanisms": {
+      "get": {
+        "description": "Mechanisms this build can actually run, plus honest notes on the ones it cannot.",
+        "operationId": "mechanisms_api_mechanisms_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mechanisms"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mechanisms"
+      }
+    },
+    "/api/releases": {
+      "get": {
+        "description": "Your own completed releases, newest first, with the store's policy.\n\nEach release is kept for its owner only. Without SYNTHPROOF_RELEASE_DB they live in memory\nand are lost on restart; with it, a release is written to disk unless its domain was read\nfrom the table or a channel reads as a leak, which stay in memory only.",
+        "operationId": "list_releases_api_releases_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Releases"
+      }
+    },
+    "/api/releases/{release_id}": {
+      "get": {
+        "description": "One of your releases: its summary, signed sheet, channel report and first 100 rows.",
+        "operationId": "get_release_api_releases__release_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "release_id",
+            "required": true,
+            "schema": {
+              "title": "Release Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No such release here, or it is not yours."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Release"
+      }
+    },
+    "/api/releases/{release_id}/capsule.html": {
+      "get": {
+        "description": "The self-verifying capsule, generated once when the release was stored, from the same\ntable as the CSV. Served as an attachment under `Content-Security-Policy: sandbox`.",
+        "operationId": "download_capsule_api_releases__release_id__capsule_html_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "release_id",
+            "required": true,
+            "schema": {
+              "title": "Release Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No such release here, or it is not yours."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Download Capsule"
+      }
+    },
+    "/api/releases/{release_id}/sheet.json": {
+      "get": {
+        "description": "The signed Privacy Data Sheet, the exact bytes stored. Verify it with its public key.",
+        "operationId": "download_sheet_api_releases__release_id__sheet_json_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "release_id",
+            "required": true,
+            "schema": {
+              "title": "Release Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No such release here, or it is not yours."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Download Sheet"
+      }
+    },
+    "/api/releases/{release_id}/synthetic.csv": {
+      "get": {
+        "description": "The synthetic table, as stored. Values are not altered: a cell that begins with '=' is\nserved as written, so open it in a spreadsheet with care (docs/API.md).",
+        "operationId": "download_csv_api_releases__release_id__synthetic_csv_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "release_id",
+            "required": true,
+            "schema": {
+              "title": "Release Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {}
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No such release here, or it is not yours."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Download Csv"
+      }
+    },
+    "/api/run": {
+      "post": {
+        "description": "Runs one release and streams every stage as server-sent events.\n\nThe release is submitted as a job (`/api/jobs`) and charged to the ledger BEFORE anything\nruns, so these refusals come back as plain HTTP statuses, not a stream: 429 over the rate\nlimit or the instance's job capacity, 403 when the release would take the caller past its\nepsilon cap, 503 when the ledger cannot be charged. A configuration error is a single SSE\n`error` frame. The stream then relays the job's events (no `id:` lines; a cancellation is\nan `error` frame). On disconnect the job keeps running and its charge stays; the start\nframe's `job_id` and `job_token` let the client reconnect through /api/jobs.",
+        "operationId": "run_api_run_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "description": "Server-sent events: one `start`, then `stage` events, then `done` (or `error`).",
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/RunStartFrame"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RunDoneFrame"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run"
+      }
+    },
+    "/api/upload": {
+      "post": {
+        "description": "Accepts a CSV, with an optional declared public schema, and registers it for this session.\n\n`schema_json` is a multipart FORM field (never a query parameter, so a schema does not\ntravel in a URL), in the wire shape of `synthproof.data.schema`: `{\"columns\": [{\"name\",\n\"kind\", \"lower\", \"upper\", \"categories\", \"domain\", \"missing_codes\"}]}`. With it the release\nsigns `declared`, or `dp-estimated` when any column says `domain: dp-estimate`. Without it\nthe column kinds, bounds and category lists are inferred FROM THE DATA, which leaks: the\nrelease signs `inferred-nonprivate` and the response says so.\n\n`text_codes` reports numeric-looking columns that carry text codes such as \"N\". With a\ndeclared schema such a token must be listed in that column's `missing_codes` (rows are kept,\na public `<col>__missing` indicator is added) or the upload is refused; it is never\nconverted silently.",
+        "operationId": "upload_api_upload_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-synthproof-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Synthproof-Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_api_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload"
+      }
+    },
+    "/api/upload/preview": {
+      "post": {
+        "description": "Previews a CSV for the upload wizard. Registers nothing and writes nothing.\n\nPer column: a suggested kind, the share of values that parse as numbers, any text codes, how\nmany distinct values do not parse as numbers (a count, so a column with more tokens than the\ntext-code list shows is not mistaken for a clean numeric one), and the first five raw cells\nof the uploader's own file. No minimum, maximum or category list is\nreturned, so nothing here can be accepted wholesale into a \"declared\" schema.",
+        "operationId": "upload_preview_api_upload_preview_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_preview_api_upload_preview_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload Preview"
+      }
+    }
+  }
+}

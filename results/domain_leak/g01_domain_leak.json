@@ -1,0 +1,331 @@
+{
+  "experiment": "g01_domain_leak",
+  "runner": "scripts/run_g01_domain_leak.py",
+  "mechanism": "independent",
+  "target_eps": 4.0,
+  "delta": 1e-05,
+  "rows": 600,
+  "text_code_rows": 25,
+  "release_rows": 2000,
+  "num_canaries": 10,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "arms": {
+    "inferred": {
+      "domain_source": "inferred-nonprivate",
+      "rows": 600,
+      "per_seed": [
+        {
+          "seed": 0,
+          "proved_eps": 3.99977730191259,
+          "income": {
+            "private_distinct": 575,
+            "private_singletons": 573,
+            "profile_levels": 575,
+            "profile_singletons": 573,
+            "released_private_singletons": 318,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "region": {
+            "private_distinct": 4,
+            "private_singletons": 1,
+            "profile_levels": 4,
+            "profile_singletons": 1,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 0
+        },
+        {
+          "seed": 1,
+          "proved_eps": 3.99977730191259,
+          "income": {
+            "private_distinct": 575,
+            "private_singletons": 573,
+            "profile_levels": 575,
+            "profile_singletons": 573,
+            "released_private_singletons": 293,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "region": {
+            "private_distinct": 4,
+            "private_singletons": 1,
+            "profile_levels": 4,
+            "profile_singletons": 1,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 0
+        },
+        {
+          "seed": 2,
+          "proved_eps": 3.99977730191259,
+          "income": {
+            "private_distinct": 575,
+            "private_singletons": 573,
+            "profile_levels": 575,
+            "profile_singletons": 573,
+            "released_private_singletons": 304,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "region": {
+            "private_distinct": 4,
+            "private_singletons": 1,
+            "profile_levels": 4,
+            "profile_singletons": 1,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 0
+        }
+      ]
+    },
+    "inferred-numeric": {
+      "domain_source": "inferred-nonprivate",
+      "rows": 575,
+      "per_seed": [
+        {
+          "seed": 0,
+          "proved_eps": 3.99977730191259,
+          "income": {
+            "private_distinct": 574,
+            "private_singletons": 573,
+            "profile_levels": null,
+            "profile_singletons": null,
+            "released_private_singletons": null,
+            "released_subset_of_private": null,
+            "range_endpoints_at_private_extreme": 2
+          },
+          "region": {
+            "private_distinct": 3,
+            "private_singletons": 0,
+            "profile_levels": 3,
+            "profile_singletons": 0,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 0
+        },
+        {
+          "seed": 1,
+          "proved_eps": 3.99977730191259,
+          "income": {
+            "private_distinct": 574,
+            "private_singletons": 573,
+            "profile_levels": null,
+            "profile_singletons": null,
+            "released_private_singletons": null,
+            "released_subset_of_private": null,
+            "range_endpoints_at_private_extreme": 2
+          },
+          "region": {
+            "private_distinct": 3,
+            "private_singletons": 0,
+            "profile_levels": 3,
+            "profile_singletons": 0,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 0
+        },
+        {
+          "seed": 2,
+          "proved_eps": 3.99977730191259,
+          "income": {
+            "private_distinct": 574,
+            "private_singletons": 573,
+            "profile_levels": null,
+            "profile_singletons": null,
+            "released_private_singletons": null,
+            "released_subset_of_private": null,
+            "range_endpoints_at_private_extreme": 2
+          },
+          "region": {
+            "private_distinct": 3,
+            "private_singletons": 0,
+            "profile_levels": 3,
+            "profile_singletons": 0,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 0
+        }
+      ]
+    },
+    "declared": {
+      "domain_source": "declared",
+      "rows": 600,
+      "per_seed": [
+        {
+          "seed": 0,
+          "proved_eps": 3.9997853881886734,
+          "income": {
+            "private_distinct": 575,
+            "private_singletons": 573,
+            "profile_levels": null,
+            "profile_singletons": null,
+            "released_private_singletons": null,
+            "released_subset_of_private": null,
+            "range_endpoints_at_private_extreme": 0
+          },
+          "region": {
+            "private_distinct": 4,
+            "private_singletons": 1,
+            "profile_levels": 4,
+            "profile_singletons": 0,
+            "released_private_singletons": 0,
+            "released_subset_of_private": false,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 0
+        },
+        {
+          "seed": 1,
+          "proved_eps": 3.9997853881886734,
+          "income": {
+            "private_distinct": 575,
+            "private_singletons": 573,
+            "profile_levels": null,
+            "profile_singletons": null,
+            "released_private_singletons": null,
+            "released_subset_of_private": null,
+            "range_endpoints_at_private_extreme": 0
+          },
+          "region": {
+            "private_distinct": 4,
+            "private_singletons": 1,
+            "profile_levels": 4,
+            "profile_singletons": 0,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 0
+        },
+        {
+          "seed": 2,
+          "proved_eps": 3.9997853881886734,
+          "income": {
+            "private_distinct": 575,
+            "private_singletons": 573,
+            "profile_levels": null,
+            "profile_singletons": null,
+            "released_private_singletons": null,
+            "released_subset_of_private": null,
+            "range_endpoints_at_private_extreme": 0
+          },
+          "region": {
+            "private_distinct": 4,
+            "private_singletons": 1,
+            "profile_levels": 4,
+            "profile_singletons": 0,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 0
+        }
+      ]
+    },
+    "dp-estimated": {
+      "domain_source": "dp-estimated",
+      "rows": 600,
+      "per_seed": [
+        {
+          "seed": 0,
+          "proved_eps": 3.808369058023434,
+          "income": {
+            "private_distinct": 575,
+            "private_singletons": 573,
+            "profile_levels": null,
+            "profile_singletons": null,
+            "released_private_singletons": null,
+            "released_subset_of_private": null,
+            "range_endpoints_at_private_extreme": 0
+          },
+          "region": {
+            "private_distinct": 4,
+            "private_singletons": 1,
+            "profile_levels": 3,
+            "profile_singletons": 0,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 2
+        },
+        {
+          "seed": 1,
+          "proved_eps": 3.808369058023434,
+          "income": {
+            "private_distinct": 575,
+            "private_singletons": 573,
+            "profile_levels": null,
+            "profile_singletons": null,
+            "released_private_singletons": null,
+            "released_subset_of_private": null,
+            "range_endpoints_at_private_extreme": 0
+          },
+          "region": {
+            "private_distinct": 4,
+            "private_singletons": 1,
+            "profile_levels": 3,
+            "profile_singletons": 0,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 2
+        },
+        {
+          "seed": 2,
+          "proved_eps": 3.808369058023434,
+          "income": {
+            "private_distinct": 575,
+            "private_singletons": 573,
+            "profile_levels": null,
+            "profile_singletons": null,
+            "released_private_singletons": null,
+            "released_subset_of_private": null,
+            "range_endpoints_at_private_extreme": 0
+          },
+          "region": {
+            "private_distinct": 4,
+            "private_singletons": 1,
+            "profile_levels": 3,
+            "profile_singletons": 0,
+            "released_private_singletons": 0,
+            "released_subset_of_private": true,
+            "range_endpoints_at_private_extreme": null
+          },
+          "singleton_region_released": 0,
+          "domain_events": 2
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 50.9
+}

@@ -1,0 +1,81 @@
+{
+  "dataset": "texas",
+  "dataset_label": "Texas Hospital Discharge (Stadler '22, healthcare)",
+  "n_rows": 99478,
+  "mechanisms": [
+    "independent"
+  ],
+  "eps_grid": [
+    8.0
+  ],
+  "seeds": [
+    3
+  ],
+  "reduced_run": true,
+  "full_dataset": true,
+  "target_col": "mortality_risk",
+  "corr_cols": [
+    "LENGTH_OF_STAY",
+    "TOTAL_CHARGES"
+  ],
+  "true_correlation": 0.5606886843839616,
+  "utility_measured_on": "clean_fit",
+  "elapsed_seconds": 31.5,
+  "cells": [
+    {
+      "dataset": "texas_hospital_discharge",
+      "mechanism": "independent",
+      "target_eps": 8.0,
+      "seeds": 1,
+      "proved_eps": {
+        "mean": 7.356075720804894,
+        "lo": 7.356075720804894,
+        "hi": 7.356075720804894,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audited_eps": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audit_p": {
+        "mean": 0.25947900159482595,
+        "lo": 0.25947900159482595,
+        "hi": 0.25947900159482595,
+        "sd": 0.0,
+        "n": 1
+      },
+      "tstr_f1": {
+        "mean": 0.4685489917789144,
+        "lo": 0.4685489917789144,
+        "hi": 0.4685489917789144,
+        "sd": 0.0,
+        "n": 1
+      },
+      "trtr_f1": {
+        "mean": 0.8325536653231929,
+        "lo": 0.8325536653231929,
+        "hi": 0.8325536653231929,
+        "sd": 0.0,
+        "n": 1
+      },
+      "mia_auc": {
+        "mean": 0.511225,
+        "lo": 0.511225,
+        "hi": 0.511225,
+        "sd": 0.0,
+        "n": 1
+      },
+      "correlation_error": {
+        "mean": 0.5461640389870186,
+        "lo": 0.5461640389870186,
+        "hi": 0.5461640389870186,
+        "sd": 0.0,
+        "n": 1
+      }
+    }
+  ]
+}

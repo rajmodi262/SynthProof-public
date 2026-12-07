@@ -1,0 +1,108 @@
+{
+ "public_uniform": {
+  "releases": 40,
+  "own_hits": 407,
+  "decoy_hits": 408,
+  "domain_given": true,
+  "p_value": 0.5279229903499368,
+  "verdict": "not detected",
+  "single_release_verdicts": {
+   "not detected": 40
+  }
+ },
+ "dp_histogram_public": {
+  "releases": 40,
+  "own_hits": 195,
+  "decoy_hits": 162,
+  "domain_given": true,
+  "p_value": 0.04509852697827566,
+  "verdict": "not detected",
+  "single_release_verdicts": {
+   "not detected": 40
+  }
+ },
+ "domain_from_data": {
+  "releases": 40,
+  "own_hits": 1246,
+  "decoy_hits": 0,
+  "domain_given": false,
+  "releases_with_own_value": 40,
+  "control_clean": true,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ },
+ "copy_1.0": {
+  "releases": 40,
+  "own_hits": 1280,
+  "decoy_hits": 0,
+  "domain_given": false,
+  "releases_with_own_value": 40,
+  "control_clean": true,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ },
+ "copy_0.5": {
+  "releases": 40,
+  "own_hits": 805,
+  "decoy_hits": 404,
+  "domain_given": false,
+  "releases_with_own_value": 40,
+  "control_clean": false,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ },
+ "copy_0.1": {
+  "releases": 40,
+  "own_hits": 501,
+  "decoy_hits": 404,
+  "domain_given": false,
+  "releases_with_own_value": 40,
+  "control_clean": false,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ },
+ "copy_0.02": {
+  "releases": 40,
+  "own_hits": 424,
+  "decoy_hits": 408,
+  "domain_given": false,
+  "releases_with_own_value": 40,
+  "control_clean": false,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ },
+ "copy_0.005": {
+  "releases": 40,
+  "own_hits": 407,
+  "decoy_hits": 407,
+  "domain_given": false,
+  "releases_with_own_value": 40,
+  "control_clean": false,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ },
+ "copy_0.001": {
+  "releases": 40,
+  "own_hits": 414,
+  "decoy_hits": 409,
+  "domain_given": false,
+  "releases_with_own_value": 40,
+  "control_clean": false,
+  "verdict": "copies",
+  "single_release_verdicts": {
+   "copies": 40
+  }
+ }
+}

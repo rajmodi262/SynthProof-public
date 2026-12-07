@@ -1,0 +1,11 @@
+[P1] The channel was first reported to maintainers in 2024, and it is still the default almost everywhere: 16 of 17 installable open-source Python DP tabular generators certify the leak, and 30 of the 32 DP releases in a public NIST archive that include an industry code already emit codes held by one person.
+
+[P2] In plain terms, if a value cannot appear without its owner, then seeing it in a release is evidence that the owner was in the data, and no amount of noise inside the mechanism can change that.
+
+[P3] Put simply, the auditor runs the generator many times, flips a coin in each run to decide whether the canary's record goes in, and counts how often the canary shows up in each case.
+
+[P4] The five steps below work with the libraries as they are today, and each one can be checked by the person who runs the release.
+
+[P5] A differential privacy guarantee covers the mechanism, not a category list read from the data before the mechanism runs, and the open-source Python libraries that release DP synthetic tables read that list on their default paths. A structural zero turns this into certified numbers from black-box runs, or from a published release alone. In preregistered studies, 16 of 17 tested generators certify the leak, every tested configuration with a data-derived list certifies a delta of at least 0.603 at a stated epsilon of 1, and values that one real patient or worker holds are released only when that person is in the input. The leak is already visible in public DP releases, and common privacy metrics mostly miss it. Suppressing rare values only moves the zero, and declaring the domain is necessary but, in DataSynthesizer, not enough. A list chosen by a noisy threshold closes the leak at a cost confined to the column it protects. Data holders should declare every domain or choose it privately, and test the pipeline, not only the mechanism, before they release.
+
+[P6] Each number we report is a one-sided confidence bound, so it is a certified lower bound rather than an estimate, and every study includes controls whose answer is known in advance.

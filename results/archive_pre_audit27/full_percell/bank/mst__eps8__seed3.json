@@ -1,0 +1,81 @@
+{
+  "dataset": "bank",
+  "dataset_label": "UCI Bank Marketing",
+  "n_rows": 45211,
+  "mechanisms": [
+    "mst"
+  ],
+  "eps_grid": [
+    8.0
+  ],
+  "seeds": [
+    3
+  ],
+  "reduced_run": true,
+  "full_dataset": true,
+  "target_col": "y",
+  "corr_cols": [
+    "age",
+    "balance"
+  ],
+  "true_correlation": 0.09778273937134752,
+  "utility_measured_on": "clean_fit",
+  "elapsed_seconds": 34.4,
+  "cells": [
+    {
+      "dataset": "uci_bank_marketing",
+      "mechanism": "mst",
+      "target_eps": 8.0,
+      "seeds": 1,
+      "proved_eps": {
+        "mean": 6.1614934069155005,
+        "lo": 6.1614934069155005,
+        "hi": 6.1614934069155005,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audited_eps": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audit_p": {
+        "mean": 0.740520998405174,
+        "lo": 0.740520998405174,
+        "hi": 0.740520998405174,
+        "sd": 0.0,
+        "n": 1
+      },
+      "tstr_f1": {
+        "mean": 0.47195622929388475,
+        "lo": 0.47195622929388475,
+        "hi": 0.47195622929388475,
+        "sd": 0.0,
+        "n": 1
+      },
+      "trtr_f1": {
+        "mean": 0.5356673547763354,
+        "lo": 0.5356673547763354,
+        "hi": 0.5356673547763354,
+        "sd": 0.0,
+        "n": 1
+      },
+      "mia_auc": {
+        "mean": 0.47948437499999996,
+        "lo": 0.47948437499999996,
+        "hi": 0.47948437499999996,
+        "sd": 0.0,
+        "n": 1
+      },
+      "correlation_error": {
+        "mean": 0.10526099959066587,
+        "lo": 0.10526099959066587,
+        "hi": 0.10526099959066587,
+        "sd": 0.0,
+        "n": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "dataset": "acs",
+  "dataset_label": "ACSIncome (CA 2018)",
+  "n_rows": 195665,
+  "mechanisms": [
+    "aim"
+  ],
+  "eps_grid": [
+    2.0
+  ],
+  "seeds": [
+    0
+  ],
+  "reduced_run": true,
+  "full_dataset": true,
+  "target_col": "income",
+  "corr_cols": [
+    "AGEP",
+    "WKHP"
+  ],
+  "true_correlation": 0.07415471371972693,
+  "utility_measured_on": "clean_fit",
+  "elapsed_seconds": 143.5,
+  "cells": [
+    {
+      "dataset": "acs_income_CA2018",
+      "mechanism": "aim",
+      "target_eps": 2.0,
+      "seeds": 1,
+      "proved_eps": {
+        "mean": 1.5762727717225564,
+        "lo": 1.5762727717225564,
+        "hi": 1.5762727717225564,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audited_eps": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audit_p": {
+        "mean": 0.740520998405174,
+        "lo": 0.740520998405174,
+        "hi": 0.740520998405174,
+        "sd": 0.0,
+        "n": 1
+      },
+      "tstr_f1": {
+        "mean": 0.48487308896287984,
+        "lo": 0.48487308896287984,
+        "hi": 0.48487308896287984,
+        "sd": 0.0,
+        "n": 1
+      },
+      "trtr_f1": {
+        "mean": 0.7580578508571182,
+        "lo": 0.7580578508571182,
+        "hi": 0.7580578508571182,
+        "sd": 0.0,
+        "n": 1
+      },
+      "mia_auc": {
+        "mean": 0.488734375,
+        "lo": 0.488734375,
+        "hi": 0.488734375,
+        "sd": 0.0,
+        "n": 1
+      },
+      "correlation_error": {
+        "mean": 0.0725144662715297,
+        "lo": 0.0725144662715297,
+        "hi": 0.0725144662715297,
+        "sd": 0.0,
+        "n": 1
+      }
+    }
+  ],
+  "fingerprint": {
+    "dataset": "acs_income",
+    "state": "CA",
+    "year": "2018",
+    "rows_raw": 378817,
+    "rows_after_task_filter": 195665,
+    "rows_used": 195665,
+    "content_sha256": "c6923000641437be757a54b891e297fb6ac55c5cbcfb8cbb5b81cadc5b1ae291"
+  }
+}

@@ -1,0 +1,153 @@
+# Python
+#
+# The build-artifact directories below are ANCHORED with a leading slash so they match only
+# at the repository root. Unanchored, `lib/` matches at any depth — which silently excluded
+# `web/src/lib/api.ts` from a commit and broke CI with an unresolvable import. Any generic
+# directory name in this file must stay anchored, or it will eventually eat real source.
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+/env/
+/venv/
+/.venv/
+/ENV/
+/build/
+/develop-eggs/
+/dist/
+/downloads/
+/eggs/
+/.eggs/
+/lib/
+/lib64/
+/parts/
+/sdist/
+/var/
+/wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data & Results
+data/raw/*
+data/processed/*
+!data/CHECKSUMS.txt
+results/synthetic/*
+*.pt
+*.ckpt
+
+# Environment & Keys
+.env
+.keys/
+
+# Test & coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+data/*
+!data/CHECKSUMS.txt
+
+.venv311/
+
+# Console: npm deps and build output (regenerate with `make console-build`)
+web/node_modules/
+synthproof/api/console/
+
+# Thesis figures are generated; regenerate with `make figures`. The PDFs are kept for
+# typesetting, the PNGs are not committed to avoid binary churn on every re-run.
+docs/thesis/figures/*.png
+
+# Per-cell grid checkpoints. Intermediate state; the aggregate is what gets committed.
+results/h1_cells/
+results/acs/h1_cells/
+results/acs/h2_cells/
+results/mst_cells/
+results/acs/mst_cells/
+results/bank/mst_cells/
+results/diabetes/h1_cells/
+# folktables downloads ACS microdata here; ~200 MB, re-fetchable
+data/acs/
+
+# vitest output
+web/coverage/
+
+# Built pitch decks. `web/pitch*/vite.config.ts` sets outDir here, so these ~5 MB of
+# assets are regenerable build output, not source. The sources live in web/pitch*/.
+synthproof/api/pitch/
+synthproof/api/pitch2/
+synthproof/api/pitch3/
+synthproof/api/pitch4/
+synthproof/api/pitch5/
+
+# Isolated env for the MLCommons Croissant reference validator. Built on demand by
+# scripts/validate_croissant.py --setup; kept out of the project env because mlcroissant
+# pins a numpy that breaks jax/mbi/private-PGM and therefore real AIM.
+.venv-croissant/
+
+# Playwright
+web/test-results/
+web/playwright-report/
+web/blob-report/
+web/.cache/
+
+# demo fixtures and keys, rebuildable with `python -m scripts.setup_demo`
+/demo/
+.demo_*.log
+
+# Re-fetchable PDF research corpora (kept on disk, out of git to avoid ~171MB bloat)
+research/papers_107_corpus/
+research/papers_58_curated/
+
+# Re-fetchable literature datasets & base-paper PDFs (kept on disk, out of git)
+research/scratch_datasets/
+research/litsurvey/datasets/
+research/litsurvey/literature surveys/
+
+research/litsurvey/literature with datasets/
+
+# Generated release bundles (contain a generated keypair); regenerate with scripts/build_release.py
+release/
+results/full/*_cells/
+results/full/*/cells/
+results/full/percell/
+
+# mutmut working copy (mutation testing)
+mutants/
+
+# Agent worktrees (local only)
+.claude/worktrees/
+
+# W14g planted tables: made-up data, committed (docs/prereg/W14g_cross_library_defaults.md)
+!data/planted/
+
+# LaTeX build artefacts for the tool paper (the PDF is rebuilt from main.tex)
+research/paper_tool/*.aux
+research/paper_tool/*.bbl
+research/paper_tool/*.blg
+research/paper_tool/*.log
+research/paper_tool/*.out
+research/paper_tool/*.pdf
+research/paper_tool/*.docx
+results/planted_bench/w15_locks/
+results/w17/w15_locks/
+results/w18/w15_locks/
+results/w18/queue.log
+results/w18/W17_W18_DONE
+research/paper_tool/figures/*.aux
+research/paper_tool/figures/*.log
+research/paper_tool/*.spl
+# never public (CONTEXT.md rule 8): private keys, corpus copies, W27 one-person values
+*.pem
+research/corpus_*/pdf/
+research/corpus_*/txt/
+results/w27/releases/
+results/w27/manifest*

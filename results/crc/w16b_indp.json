@@ -1,0 +1,383 @@
+{
+ "what": "W16 Part B: one-person INDP values in DP releases of the NIST CRC archive",
+ "prereg": "docs/prereg/W16_rarity_and_real_releases.md",
+ "column": "INDP",
+ "source_singletons": {
+  "ma2019": 34,
+  "tx2019": 17,
+  "national2019": 14
+ },
+ "smartnoise_aim_mst_releases": 12,
+ "predictions": {
+  "B1": "held",
+  "B2": "held"
+ },
+ "by_algorithm": {
+  "Genetic SD / Genetic SD": {
+   "releases": 7,
+   "with_singleton": 7,
+   "own_singletons_max": 34,
+   "other_only_total": 0,
+   "epsilons": [
+    1.0,
+    10.0
+   ]
+  },
+  "LostInTheNoise / MWEM+PGM": {
+   "releases": 1,
+   "with_singleton": 1,
+   "own_singletons_max": 10,
+   "other_only_total": 0,
+   "epsilons": [
+    1.0
+   ]
+  },
+  "smartnoise-synth / aim": {
+   "releases": 9,
+   "with_singleton": 9,
+   "own_singletons_max": 15,
+   "other_only_total": 0,
+   "epsilons": [
+    1.0,
+    5.0,
+    10.0
+   ]
+  },
+  "smartnoise-synth / mst": {
+   "releases": 3,
+   "with_singleton": 3,
+   "own_singletons_max": 34,
+   "other_only_total": 0,
+   "epsilons": [
+    5.0
+   ]
+  },
+  "smartnoise-synth / mwem": {
+   "releases": 1,
+   "with_singleton": 1,
+   "own_singletons_max": 14,
+   "other_only_total": 0,
+   "epsilons": [
+    10.0
+   ]
+  },
+  "smartnoise-synth / patectgan": {
+   "releases": 3,
+   "with_singleton": 3,
+   "own_singletons_max": 34,
+   "other_only_total": 0,
+   "epsilons": [
+    5.0
+   ]
+  },
+  "synthcity / dpgan": {
+   "releases": 1,
+   "with_singleton": 0,
+   "own_singletons_max": 0,
+   "other_only_total": 0,
+   "epsilons": [
+    1.0
+   ]
+  },
+  "synthcity / pategan": {
+   "releases": 7,
+   "with_singleton": 6,
+   "own_singletons_max": 34,
+   "other_only_total": 0,
+   "epsilons": [
+    1.0,
+    10.0
+   ]
+  }
+ },
+ "releases": [
+  {
+   "library": "Genetic SD",
+   "algorithm": "Genetic SD",
+   "target": "ma2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/genetic_sd_DataEvolution/ma/genetic_sd_e_1_GiuseppeVietri_2.csv",
+   "own_singletons": 31,
+   "other_only": 0
+  },
+  {
+   "library": "Genetic SD",
+   "algorithm": "Genetic SD",
+   "target": "ma2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/genetic_sd_DataEvolution/ma/genetic_sd_e_10_GiuseppeVietri_2.csv",
+   "own_singletons": 34,
+   "other_only": 0
+  },
+  {
+   "library": "Genetic SD",
+   "algorithm": "Genetic SD",
+   "target": "national2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/genetic_sd_DataEvolution/national/genetic_sd_e_1_GiuseppeVietri_2.csv",
+   "own_singletons": 13,
+   "other_only": 0
+  },
+  {
+   "library": "Genetic SD",
+   "algorithm": "Genetic SD",
+   "target": "national2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/genetic_sd_DataEvolution/national/genetic_sd_national_GiuseppeVietri_1.csv",
+   "own_singletons": 1,
+   "other_only": 0
+  },
+  {
+   "library": "Genetic SD",
+   "algorithm": "Genetic SD",
+   "target": "national2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/genetic_sd_DataEvolution/national/genetic_sd_e_10_GiuseppeVietri_2.csv",
+   "own_singletons": 10,
+   "other_only": 0
+  },
+  {
+   "library": "Genetic SD",
+   "algorithm": "Genetic SD",
+   "target": "tx2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/genetic_sd_DataEvolution/tx/genetic_sd_e_1_GiuseppeVietri_2.csv",
+   "own_singletons": 17,
+   "other_only": 0
+  },
+  {
+   "library": "Genetic SD",
+   "algorithm": "Genetic SD",
+   "target": "tx2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/genetic_sd_DataEvolution/tx/genetic_sd_e_10_GiuseppeVietri_2.csv",
+   "own_singletons": 17,
+   "other_only": 0
+  },
+  {
+   "library": "LostInTheNoise",
+   "algorithm": "MWEM+PGM",
+   "target": "national2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/mwem_pgm_LostInTheNoise/national/mwem_pgm_GirishKumar.csv",
+   "own_singletons": 10,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "aim",
+   "target": "ma2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/smartnoise_aim/ma/aim_e_10_all.csv",
+   "own_singletons": 15,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "aim",
+   "target": "ma2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/smartnoise_aim/ma/aim_e_1_all.csv",
+   "own_singletons": 6,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "aim",
+   "target": "ma2019",
+   "epsilon": 5.0,
+   "data_path": "deid_data/smartnoise_aim/ma/aim_e_5_all.csv",
+   "own_singletons": 13,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "aim",
+   "target": "national2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/smartnoise_aim/national/aim_e_10_all.csv",
+   "own_singletons": 9,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "aim",
+   "target": "national2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/smartnoise_aim/national/aim_e_1_all.csv",
+   "own_singletons": 7,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "aim",
+   "target": "national2019",
+   "epsilon": 5.0,
+   "data_path": "deid_data/smartnoise_aim/national/aim_e_5_all.csv",
+   "own_singletons": 8,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "aim",
+   "target": "tx2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/smartnoise_aim/tx/aim_e_10_all.csv",
+   "own_singletons": 9,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "aim",
+   "target": "tx2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/smartnoise_aim/tx/aim_e_1_all.csv",
+   "own_singletons": 4,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "aim",
+   "target": "tx2019",
+   "epsilon": 5.0,
+   "data_path": "deid_data/smartnoise_aim/tx/aim_e_5_all.csv",
+   "own_singletons": 9,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "mst",
+   "target": "ma2019",
+   "epsilon": 5.0,
+   "data_path": "deid_data/smartnoise_mst/ma/mst_e_5_all.csv",
+   "own_singletons": 34,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "mst",
+   "target": "national2019",
+   "epsilon": 5.0,
+   "data_path": "deid_data/smartnoise_mst/national/mst_e_5_all.csv",
+   "own_singletons": 14,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "mst",
+   "target": "tx2019",
+   "epsilon": 5.0,
+   "data_path": "deid_data/smartnoise_mst/tx/mst_e_5_all.csv",
+   "own_singletons": 17,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "mwem",
+   "target": "national2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/smartnoise_mwem/national/mwem_e_10_det_indp_focused_na2019.csv",
+   "own_singletons": 14,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "patectgan",
+   "target": "ma2019",
+   "epsilon": 5.0,
+   "data_path": "deid_data/smartnoise_patectgan/ma/patectgan_e_5_all.csv",
+   "own_singletons": 34,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "patectgan",
+   "target": "national2019",
+   "epsilon": 5.0,
+   "data_path": "deid_data/smartnoise_patectgan/national/patectgan_e_5_all.csv",
+   "own_singletons": 14,
+   "other_only": 0
+  },
+  {
+   "library": "smartnoise-synth",
+   "algorithm": "patectgan",
+   "target": "tx2019",
+   "epsilon": 5.0,
+   "data_path": "deid_data/smartnoise_patectgan/tx/patectgan_e_5_all.csv",
+   "own_singletons": 17,
+   "other_only": 0
+  },
+  {
+   "library": "synthcity",
+   "algorithm": "dpgan",
+   "target": "national2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/synthcity_dpgan_CCAIM/national/dpgan_ZhaozhiQian_1.csv",
+   "own_singletons": 0,
+   "other_only": 0
+  },
+  {
+   "library": "synthcity",
+   "algorithm": "pategan",
+   "target": "ma2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/synthcity_pategan/ma/pategan_n_iter_50_e_10_all.csv",
+   "own_singletons": 33,
+   "other_only": 0
+  },
+  {
+   "library": "synthcity",
+   "algorithm": "pategan",
+   "target": "ma2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/synthcity_pategan/ma/pategan_n_iter_50_e_1_all.csv",
+   "own_singletons": 34,
+   "other_only": 0
+  },
+  {
+   "library": "synthcity",
+   "algorithm": "pategan",
+   "target": "national2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/synthcity_pategan_CCAIM/national/pategan_ZhaozhiQian_1.csv",
+   "own_singletons": 0,
+   "other_only": 0
+  },
+  {
+   "library": "synthcity",
+   "algorithm": "pategan",
+   "target": "national2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/synthcity_pategan/national/pategan_n_iter_50_e_10_all.csv",
+   "own_singletons": 14,
+   "other_only": 0
+  },
+  {
+   "library": "synthcity",
+   "algorithm": "pategan",
+   "target": "national2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/synthcity_pategan/national/pategan_n_iter_50_e_1_all.csv",
+   "own_singletons": 14,
+   "other_only": 0
+  },
+  {
+   "library": "synthcity",
+   "algorithm": "pategan",
+   "target": "tx2019",
+   "epsilon": 10.0,
+   "data_path": "deid_data/synthcity_pategan/tx/pategan_n_iter_50_e_10_all.csv",
+   "own_singletons": 17,
+   "other_only": 0
+  },
+  {
+   "library": "synthcity",
+   "algorithm": "pategan",
+   "target": "tx2019",
+   "epsilon": 1.0,
+   "data_path": "deid_data/synthcity_pategan/tx/pategan_n_iter_50_e_1_all.csv",
+   "own_singletons": 5,
+   "other_only": 0
+  }
+ ]
+}

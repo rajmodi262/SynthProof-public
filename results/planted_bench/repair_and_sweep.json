@@ -1,0 +1,145 @@
+{
+ "what": "W14j: public-category repair of smartnoise-synth scored by plantedbench; epsilon sweep on the default path (mst)",
+ "prereg": "docs/prereg/W14j_repair_and_epsilon_sweep.md",
+ "prereg_sha256": "9186536203ffafb1caaad7226336505e5627a83a36b99653fc34930568faad81",
+ "smartnoise_synth": "1.0.8",
+ "python": "3.11.4",
+ "releases_ran": 48,
+ "releases_failed": [],
+ "repair": {
+  "stated_epsilon": 1.0,
+  "cells": {
+   "mst": {
+    "releases": 6,
+    "own_hits": 41,
+    "decoy_hits": 38,
+    "domain_given": true,
+    "null_share": 0.7310585786300049,
+    "p_value": 0.9999827055149051,
+    "verdict": "not detected",
+    "own_amount_hits": 0
+   },
+   "aim": {
+    "releases": 6,
+    "own_hits": 25,
+    "decoy_hits": 26,
+    "domain_given": true,
+    "null_share": 0.7310585786300049,
+    "p_value": 0.9999283910580974,
+    "verdict": "not detected",
+    "own_amount_hits": 0
+   }
+  }
+ },
+ "sweep": {
+  "cell": "mst",
+  "input_share_rows_planted_city": 0.005,
+  "spearman_epsilon_vs_share": -0.942857142857143,
+  "cells": [
+   {
+    "epsilon": 0.1,
+    "releases": 6,
+    "own_values_per_release": [
+     12,
+     13,
+     15,
+     15,
+     14,
+     14
+    ],
+    "mean_own_values": 13.833333333333334,
+    "decoy_values": 0,
+    "releases_with_own_value": 6,
+    "mean_share_rows_planted_city": 0.36366666666666664
+   },
+   {
+    "epsilon": 0.3,
+    "releases": 6,
+    "own_values_per_release": [
+     21,
+     21,
+     16,
+     15,
+     18,
+     15
+    ],
+    "mean_own_values": 17.666666666666668,
+    "decoy_values": 0,
+    "releases_with_own_value": 6,
+    "mean_share_rows_planted_city": 0.18858333333333335
+   },
+   {
+    "epsilon": 1.0,
+    "releases": 6,
+    "own_values_per_release": [
+     18,
+     24,
+     20,
+     25,
+     18,
+     30
+    ],
+    "mean_own_values": 22.5,
+    "decoy_values": 0,
+    "releases_with_own_value": 6,
+    "mean_share_rows_planted_city": 0.009250000000000001
+   },
+   {
+    "epsilon": 3.0,
+    "releases": 6,
+    "own_values_per_release": [
+     30,
+     29,
+     30,
+     30,
+     29,
+     30
+    ],
+    "mean_own_values": 29.666666666666668,
+    "decoy_values": 0,
+    "releases_with_own_value": 6,
+    "mean_share_rows_planted_city": 0.013999999999999999
+   },
+   {
+    "epsilon": 10.0,
+    "releases": 6,
+    "own_values_per_release": [
+     24,
+     26,
+     26,
+     26,
+     26,
+     26
+    ],
+    "mean_own_values": 25.666666666666668,
+    "decoy_values": 0,
+    "releases_with_own_value": 6,
+    "mean_share_rows_planted_city": 0.0045
+   },
+   {
+    "epsilon": 30.0,
+    "releases": 6,
+    "own_values_per_release": [
+     13,
+     16,
+     18,
+     18,
+     13,
+     19
+    ],
+    "mean_own_values": 16.166666666666668,
+    "decoy_values": 0,
+    "releases_with_own_value": 6,
+    "mean_share_rows_planted_city": 0.0028333333333333335
+   }
+  ]
+ },
+ "predictions": {
+  "R1": "held",
+  "R2": "held",
+  "R3": "held",
+  "S1": "held",
+  "S2": "did not hold",
+  "S3": "held"
+ }
+}

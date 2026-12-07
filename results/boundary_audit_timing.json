@@ -1,0 +1,19 @@
+{
+  "repeats_per_sheet": 200,
+  "machine": {
+    "python": "3.11.4",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+  },
+  "real_release_sheets": {
+    "audits": 1200,
+    "median_ms": 0.006999995093792677,
+    "p99_ms": 0.011299969628453255,
+    "max_ms": 0.21020002895966172
+  },
+  "console_sheet_with_event_recomposition": {
+    "audits": 200,
+    "median_ms": 0.6654500029981136,
+    "p99_ms": 1.5771000180393457,
+    "max_ms": 2.308800001628697
+  }
+}

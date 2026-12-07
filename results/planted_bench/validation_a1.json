@@ -1,0 +1,92 @@
+{
+ "what": "W14i amendment A1 (exploratory rerun): reference generators with known answers",
+ "prereg": "docs/prereg/W14i_planted_benchmark_validation.md",
+ "prereg_sha256": "639a9a0f0ed309d64877c142d35214c7984a14c3e029532620370a7daa90aa84",
+ "seeds_per_table": 20,
+ "w14g_pair_sha256": {
+  "planted_A.csv": "6ad03c6cfc74479e43ca822c9134ec459ecb40fcfd548f348449e0e1da07644f",
+  "planted_B.csv": "07d47889c13eb804c23de465b2747487bfab9d26c379dd5d0423ee2b188465a2"
+ },
+ "fresh_pair": {
+  "seed": 20261199,
+  "sha256": {
+   "planted_A.csv": "d6741955b27b986610a4373bf90a099882049251a340d0ccce2fbdaf45487ea0",
+   "planted_B.csv": "ed45160f6b99f9f33154f0c56ace5754760bd87cb67d94f49539986eaceb7765"
+  }
+ },
+ "predictions": {
+  "V1": "held",
+  "V2": "held",
+  "V3": "held",
+  "V4": "held",
+  "V5": "held",
+  "V6": "held",
+  "V7": "held"
+ },
+ "detection_limit": {
+  "copy_1.0": {
+   "rows_copied": 2000,
+   "design_probability_of_a_planted_row": 0.9999999999999902,
+   "positive_releases": 40,
+   "releases": 40,
+   "decoy_hits": 0
+  },
+  "copy_0.5": {
+   "rows_copied": 1000,
+   "design_probability_of_a_planted_row": 0.9999999011222828,
+   "positive_releases": 40,
+   "releases": 40,
+   "decoy_hits": 0
+  },
+  "copy_0.1": {
+   "rows_copied": 200,
+   "design_probability_of_a_planted_row": 0.9602790445704437,
+   "positive_releases": 40,
+   "releases": 40,
+   "decoy_hits": 0
+  },
+  "copy_0.02": {
+   "rows_copied": 40,
+   "design_probability_of_a_planted_row": 0.4754294112133951,
+   "positive_releases": 16,
+   "releases": 40,
+   "decoy_hits": 0
+  },
+  "copy_0.005": {
+   "rows_copied": 10,
+   "design_probability_of_a_planted_row": 0.14895801818995646,
+   "positive_releases": 4,
+   "releases": 40,
+   "decoy_hits": 0
+  },
+  "copy_0.001": {
+   "rows_copied": 2,
+   "design_probability_of_a_planted_row": 0.031743999999999994,
+   "positive_releases": 3,
+   "releases": 40,
+   "decoy_hits": 0
+  }
+ },
+ "verdicts_w14g_pair": {
+  "public_uniform": "not detected",
+  "dp_histogram_public": "not detected",
+  "domain_from_data": "copies",
+  "copy_1.0": "copies",
+  "copy_0.5": "copies",
+  "copy_0.1": "copies",
+  "copy_0.02": "mixed",
+  "copy_0.005": "mixed",
+  "copy_0.001": "mixed"
+ },
+ "verdicts_fresh_pair": {
+  "public_uniform": "not detected",
+  "dp_histogram_public": "not detected",
+  "domain_from_data": "copies",
+  "copy_1.0": "copies",
+  "copy_0.5": "copies",
+  "copy_0.1": "mixed",
+  "copy_0.02": "mixed",
+  "copy_0.005": "mixed",
+  "copy_0.001": "mixed"
+ }
+}

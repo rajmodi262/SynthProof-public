@@ -1,0 +1,41 @@
+{
+  "index": 89,
+  "config": {
+    "mechanism": "mst",
+    "target_eps": 2.0,
+    "seed": 4,
+    "delta": 1e-05,
+    "dataset": "statlog_german_credit",
+    "rows": 1000,
+    "target_col": "target",
+    "corr_cols": [
+      "duration",
+      "credit_amount"
+    ]
+  },
+  "config_hash": "6b88ec20de880320",
+  "metrics": {
+    "proved_eps": 1.5343147548072884,
+    "audited_eps": 0.0,
+    "audit_p": 0.9740530520355393,
+    "tstr_f1": 0.5300142247510669,
+    "marginal_w1": 0.18158741153061986,
+    "trtr_f1": 0.6084552845528456,
+    "mia_auc": 0.49343333333333333,
+    "domias_auc": 0.541675,
+    "domias_tpr_at_1pct": 0.025,
+    "singling_out_risk": 0.0,
+    "linkability_rate": 0.0075,
+    "linkability_excess": 0.0075,
+    "attr_inference_accuracy": 0.56,
+    "attr_leakage_vs_conditional": -0.43999999999999995,
+    "correlation_error": 0.2046131556984196,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

@@ -1,0 +1,31 @@
+| Study | Cell | Fits | Failed | Total hours | Seconds per fit |
+|---|---|---|---|---|---|
+| certified_audit_w14n | ds_small | 200 | 0 | 0.69 | 12.5 |
+| certified_audit_w14n | ref_dphist | 400 | 0 | 0.00 | 0.0 |
+| certified_audit_w14n | ref_dphist_small | 200 | 0 | 0.00 | 0.0 |
+| certified_audit_w14n | sc_small | 200 | 20 | 0.43 | 7.8 |
+| certified_audit_w14n | sn_mst | 400 | 0 | 0.97 | 8.7 |
+| certified_audit_w14n | sn_mst_ma2019 | 300 | 0 | 0.58 | 7.0 |
+| certified_audit_w14n | sn_mst_natural | 100 | 0 | 0.17 | 6.1 |
+| certified_audit_w14n | sn_mst_public | 200 | 0 | 0.24 | 4.4 |
+| certified_audit_w14o | data_derived | 200 | 0 | 0.30 | 5.3 |
+| certified_audit_w14o | declared | 200 | 0 | 0.21 | 3.8 |
+| w15 | dpmm_mst__diabetes | 200 | 171 | 0.62 | 11.2 |
+| w15 | dpmm_mst__planted | 200 | 0 | 3.68 | 66.3 |
+| w15 | ds_correlated__diabetes | 32 | 0 | 4.10 | 461.3 |
+| w15 | ds_correlated__planted | 200 | 0 | 0.74 | 13.4 |
+| w15 | ref_dphist__diabetes | 200 | 0 | 0.00 | 0.0 |
+| w15 | ref_dphist__planted | 200 | 0 | 0.00 | 0.0 |
+| w15 | sn_mst__adult | 117 | 0 | 0.54 | 16.5 |
+| w15 | sn_mst__diabetes | 215 | 0 | 0.83 | 13.9 |
+| w15 | sn_mst__planted | 200 | 0 | 0.34 | 6.2 |
+| w15 | sn_mst_public__diabetes | 200 | 0 | 0.35 | 6.3 |
+| w15 | sn_mst_public__planted | 200 | 0 | 0.23 | 4.2 |
+| w15_dpsynth | dpsynth_declared__adult | 200 | 0 | 0.59 | 10.6 |
+| w15_dpsynth | dpsynth_declared__diabetes | 200 | 0 | 0.41 | 7.4 |
+| w15_dpsynth | dpsynth_declared__planted | 200 | 0 | 0.31 | 5.7 |
+| w15_dpsynth | dpsynth_declared__texas | 200 | 0 | 0.36 | 6.5 |
+| w15_dpsynth | dpsynth_derived__adult | 200 | 0 | 0.88 | 15.8 |
+| w15_dpsynth | dpsynth_derived__diabetes | 200 | 0 | 0.43 | 7.7 |
+| w15_dpsynth | dpsynth_derived__planted | 200 | 0 | 0.39 | 6.9 |
+| w15_dpsynth | dpsynth_derived__texas | 200 | 0 | 0.41 | 7.5 |

@@ -1,0 +1,99 @@
+%% ============================================================================================
+%% LaTeX for the threat-model / theory section (mock review M3). MATHS ONLY, transcribed by Claude
+%% from THEORY_W15.md and checked against the code named in each comment. NOT \input anywhere:
+%% the team writes the section's prose around these blocks and decides which to keep.
+%% Status rules (Gate 1, THEORY_W15.md): Prop. 1 is textbook -> cite, never claim. Props 2-4 are
+%% method. Prop. 6 is the candidate contribution (prior-art passes 18 and 19 Nov: not anticipated).
+%% Needs in the preamble: \usepackage{amsthm} \newtheorem{proposition}{Proposition}
+%%                         \newtheorem{definition}{Definition}
+%% ============================================================================================
+
+\begin{definition}[Differential privacy, add/remove neighbours]
+A randomised generator $M$ is $(\varepsilon,\delta)$-differentially private if for all datasets
+$D$, records $x$ and events $S$,
+\[
+  \Pr[M(D\cup\{x\})\in S] \le e^{\varepsilon}\,\Pr[M(D)\in S] + \delta
+  \quad\text{and}\quad
+  \Pr[M(D)\in S] \le e^{\varepsilon}\,\Pr[M(D\cup\{x\})\in S] + \delta .
+\]
+A failed fit is the output $\bot$, which belongs to no event below.
+\end{definition}
+
+\begin{definition}[Data-derived category list]
+Column $c$ of $M$ has a \emph{data-derived category list} if the set of values $M$ can emit in $c$
+on input $D$ is $\{\,r_c : r\in D\,\}$. (Established per library from its source; cite the line.)
+\end{definition}
+
+%% Prop. 1 -- textbook consequence of the definition: CITE (Dwork & Roth), do not claim.
+\begin{proposition}[Support witness]
+If $\Pr[M(D)\in S]=0$ and $M$ is $(\varepsilon,\delta)$-DP, then
+$\delta \ge \Pr[M(D\cup\{x\})\in S]$ for every $\varepsilon\ge 0$.
+\end{proposition}
+\begin{proof}
+Substitute $S$ into the definition: $\Pr[M(D\cup\{x\})\in S]\le e^{\varepsilon}\cdot 0+\delta$.
+\end{proof}
+
+%% Prop. 2 -- the W15 estimator. Code: scripts/analyse_w15.py lower(), upper(), delta_lb();
+%% tests/test_analyse_w15.py::test_clopper_pearson_closed_forms.
+\begin{proposition}[Certified $\delta$ from runs]
+In each run, let $Z$ collect everything except the canary's inclusion, $B\sim\mathrm{Bernoulli}(1/2)$
+independent of $Z$, the input be $D_Z\cup\{x_Z\}$ if $B=1$ and $D_Z$ otherwise, and
+$A=\mathbb{1}[t_Z \text{ appears in the release}]$. Let $p_1=\Pr[A=1\mid B=1]$ and
+$p_0=\Pr[A=1\mid B=0]$. If $M$ is $(\varepsilon,\delta)$-DP then $p_1\le e^{\varepsilon}p_0+\delta$.
+With one-sided Clopper--Pearson bounds $L_1$ on $p_1$ and $U_0$ on $p_0$, each at level $\alpha/2$,
+with confidence at least $1-\alpha$,
+\[
+  \delta \;\ge\; \delta_{\mathrm{LB}}(\varepsilon) \;=\; \max\bigl(0,\; L_1 - e^{\varepsilon}U_0\bigr)
+  \qquad\text{for every } \varepsilon \text{ simultaneously.}
+\]
+\end{proposition}
+\begin{proof}
+For each $z$ the two inputs are neighbours, so
+$\Pr[A=1\mid B=1,Z=z]\le e^{\varepsilon}\Pr[A=1\mid B=0,Z=z]+\delta$. Since $B\perp Z$,
+$\Pr[A=1\mid B=b]=\mathbb{E}_Z\Pr[A=1\mid B=b,Z]$; take $\mathbb{E}_Z$ of both sides. Runs are
+independent, so given the $B$'s, $x_1\sim\mathrm{Bin}(n_1,p_1)$ and $x_0\sim\mathrm{Bin}(n_0,p_0)$
+independently, and $\Pr[L_1\le p_1 \wedge U_0\ge p_0]\ge 1-\alpha$ by a union bound. The event
+does not depend on $\varepsilon$, so the bound holds for all $\varepsilon$ at once.
+\end{proof}
+
+%% Prop. 3 -- failed fits. Code: analyse_w15.counts(); test_failed_runs_are_conservative_on_both_sides.
+\begin{proposition}[Failed fits are conservative]
+Scoring a failed run as $A=0$ when $B=1$ and as $A=1$ when $B=0$ can only decrease
+$\delta_{\mathrm{LB}}$.
+\end{proposition}
+
+%% Prop. 4 -- the ceiling. Corollary of Steinke et al. 2023 (CITE; see also Keinan et al.
+%% arXiv 2503.07199, Xiang et al. arXiv 2501.17750). Code: plantedbench.audit.ceiling(r);
+%% test_ceiling_has_the_closed_form_in_the_theory_note. r = 2,000 gives 6.50 (the paper's number).
+\begin{proposition}[Ceiling of one-run auditing]
+With $r$ guesses fixed in advance, all correct, and $\delta=0$, the largest certifiable
+$\varepsilon$ at confidence $1-\alpha$ is
+\[
+  \varepsilon_{\max}(r) \;=\; \ln\frac{\alpha^{1/r}}{1-\alpha^{1/r}}
+  \;=\; \ln\frac{r}{\ln(1/\alpha)} + o(1).
+\]
+\end{proposition}
+
+%% Prop. 6 -- release-only certification (candidate contribution). Code: plantedbench/release_bound.py;
+%% tests/test_release_bound.py (includes the worst-case coverage simulation).
+\begin{proposition}[Certified $\delta$ from a published release]
+Suppose column $c$ of $M$ has a data-derived category list. Let $U\subseteq D$ be the $S$ records
+whose value $v_j$ of $c$ is unique in $D$, and let $m$ be the number of those values present in one
+release $M(D)$. If $M$ is $(\varepsilon,\delta)$-DP, then $\mathbb{E}[m]\le S\delta$; hence, with
+confidence $1-\alpha$,
+\[
+  \delta \;\ge\; \frac{\alpha\, m}{S}.
+\]
+For $R$ independent releases with shares $f_r=m_r/S_r$,
+$\delta \ge \bar f - \sqrt{\ln(1/\alpha)/(2R)}$ with confidence $1-\alpha$.
+\end{proposition}
+\begin{proof}
+For $j\in U$, $D\setminus\{j\}$ does not contain $v_j$, so $\Pr[v_j\in M(D\setminus\{j\})]=0$ and,
+by Proposition~1, $\Pr[v_j\in M(D)]\le\delta$. Linearity of expectation (no independence needed)
+gives $\mathbb{E}[m]\le S\delta$, and Markov's inequality gives $\Pr[m\ge m_{\mathrm{obs}}]\le
+S\delta/m_{\mathrm{obs}}$. For $R$ releases, $\mathbb{E}[f_r]\le\delta$ and $f_r\in[0,1]$; apply
+Hoeffding's inequality.
+\end{proof}
+%% LIMITS to state next to Prop. 6: one release cannot certify more than alpha (the worst case is
+%% all-or-nothing appearance); pooling needs independent runs of the same configuration; the premise
+%% must be shown per library from its source ("traced") or is only "conditional".

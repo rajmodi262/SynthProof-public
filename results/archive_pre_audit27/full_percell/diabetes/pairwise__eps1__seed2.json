@@ -1,0 +1,81 @@
+{
+  "dataset": "diabetes",
+  "dataset_label": "UCI Diabetes 130 (healthcare)",
+  "n_rows": 99492,
+  "mechanisms": [
+    "pairwise"
+  ],
+  "eps_grid": [
+    1.0
+  ],
+  "seeds": [
+    2
+  ],
+  "reduced_run": true,
+  "full_dataset": true,
+  "target_col": "readmitted",
+  "corr_cols": [
+    "time_in_hospital",
+    "num_medications"
+  ],
+  "true_correlation": 0.4663935471046457,
+  "utility_measured_on": "clean_fit",
+  "elapsed_seconds": 55.7,
+  "cells": [
+    {
+      "dataset": "uci_diabetes_130",
+      "mechanism": "pairwise",
+      "target_eps": 1.0,
+      "seeds": 1,
+      "proved_eps": {
+        "mean": 0.9156452483665097,
+        "lo": 0.9156452483665097,
+        "hi": 0.9156452483665097,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audited_eps": {
+        "mean": 0.008224175881724185,
+        "lo": 0.008224175881724185,
+        "hi": 0.008224175881724185,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audit_p": {
+        "mean": 0.04623049053646187,
+        "lo": 0.04623049053646187,
+        "hi": 0.04623049053646187,
+        "sd": 0.0,
+        "n": 1
+      },
+      "tstr_f1": {
+        "mean": 0.48530324442719047,
+        "lo": 0.48530324442719047,
+        "hi": 0.48530324442719047,
+        "sd": 0.0,
+        "n": 1
+      },
+      "trtr_f1": {
+        "mean": 0.4870822199738847,
+        "lo": 0.4870822199738847,
+        "hi": 0.4870822199738847,
+        "sd": 0.0,
+        "n": 1
+      },
+      "mia_auc": {
+        "mean": 0.5125625,
+        "lo": 0.5125625,
+        "hi": 0.5125625,
+        "sd": 0.0,
+        "n": 1
+      },
+      "correlation_error": {
+        "mean": 0.3792841336493331,
+        "lo": 0.3792841336493331,
+        "hi": 0.3792841336493331,
+        "sd": 0.0,
+        "n": 1
+      }
+    }
+  ]
+}

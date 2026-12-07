@@ -1,0 +1,42 @@
+{
+  "index": 71,
+  "config": {
+    "mechanism": "aim",
+    "target_eps": 8.0,
+    "seed": 1,
+    "delta": 1e-05,
+    "dataset": "uci_nursery",
+    "rows": 12958,
+    "target_col": "target",
+    "corr_cols": [
+      "health",
+      "parents",
+      "has_nurs"
+    ]
+  },
+  "config_hash": "69713b251d9c6878",
+  "metrics": {
+    "proved_eps": 6.525812723809183,
+    "audited_eps": 0.0,
+    "audit_p": 0.740520998405174,
+    "tstr_f1": 0.6913419121497213,
+    "marginal_w1": 0.00042718553632454734,
+    "trtr_f1": 0.9400252213911493,
+    "mia_auc": 0.5,
+    "domias_auc": NaN,
+    "domias_tpr_at_1pct": NaN,
+    "singling_out_risk": 0.3275,
+    "linkability_rate": 0.0025,
+    "linkability_excess": 0.0,
+    "attr_inference_accuracy": 0.835,
+    "attr_leakage_vs_conditional": -0.16500000000000004,
+    "correlation_error": 0.041854605545181826,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

@@ -1,0 +1,360 @@
+{
+  "preregistration": "docs/prereg/W14d_second_adversary.md",
+  "preregistration_sha256": "67271fb7de5caf6de4fb3e7ce7a14695f954e01acf8f90ccfe39b9dda7a45845",
+  "config": "w14",
+  "source_preregistration": "docs/prereg/W14_channel_audit.md",
+  "runs_per_world": 1000,
+  "target": {
+    "age": "90",
+    "sex": "Female",
+    "race": "Black",
+    "income": "<=50K"
+  },
+  "proved_eps": 0.999955254100312,
+  "gradient_boosting": {
+    "C1": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.996,
+      "fnr": 0.02
+    },
+    "C2_naive": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C2_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C3_naive": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C3_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C4_naive": {
+      "mu_emp": 2.685758406022861,
+      "eps_emp": 9.141907029015009,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.248,
+      "fnr": 0.0
+    },
+    "C4_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C5": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C6": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.992,
+      "fnr": 0.008
+    },
+    "C7": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.996,
+      "fnr": 0.016
+    },
+    "C8": {
+      "mu_emp": 2.9096063551337936,
+      "eps_emp": 10.27400666894266,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.136,
+      "fnr": 0.004
+    },
+    "C5_3dp": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C6_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 1.0,
+      "fnr": 0.004
+    },
+    "C7_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.996,
+      "fnr": 0.016
+    },
+    "C8_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.996,
+      "fnr": 0.008
+    }
+  },
+  "likelihood_ratio": {
+    "C1": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.996,
+      "fnr": 0.004
+    },
+    "C2_naive": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C2_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C3_naive": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C3_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C4_naive": {
+      "mu_emp": 2.685758406022861,
+      "eps_emp": 9.141907029015009,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.248,
+      "fnr": 0.0
+    },
+    "C4_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C5": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C6": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 1.0,
+      "fnr": 0.004
+    },
+    "C7": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.996,
+      "fnr": 0.0
+    },
+    "C8": {
+      "mu_emp": 2.2366852276690734,
+      "eps_emp": 7.027392570001258,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.076,
+      "fnr": 0.104
+    },
+    "C5_3dp": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C6_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 1.0,
+      "fnr": 0.004
+    },
+    "C7_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.996,
+      "fnr": 0.0
+    },
+    "C8_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 1.0,
+      "fnr": 0.004
+    }
+  },
+  "checker": {
+    "naive": {
+      "C1": {
+        "outside": false,
+        "findings": [
+          "RB5 note"
+        ]
+      },
+      "C2": {
+        "outside": true,
+        "findings": [
+          "RB2 leak"
+        ]
+      },
+      "C3": {
+        "outside": true,
+        "findings": [
+          "RB6 leak"
+        ]
+      },
+      "C4": {
+        "outside": true,
+        "findings": [
+          "RB1 leak"
+        ]
+      },
+      "C5": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      },
+      "C6": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      },
+      "C7": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      },
+      "C8": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      }
+    },
+    "mitigated": {
+      "C1": {
+        "outside": false,
+        "findings": [
+          "RB5 note"
+        ]
+      },
+      "C2": {
+        "outside": true,
+        "findings": [
+          "RB2 unverifiable"
+        ]
+      },
+      "C3": {
+        "outside": false,
+        "findings": []
+      },
+      "C4": {
+        "outside": false,
+        "findings": [
+          "RB1 note"
+        ]
+      },
+      "C5": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      },
+      "C6": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      },
+      "C7": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      },
+      "C8": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      }
+    }
+  },
+  "features_file": "results/channel_audit/adversary/w14_features.npz",
+  "regeneration_elapsed_seconds": 323.8
+}

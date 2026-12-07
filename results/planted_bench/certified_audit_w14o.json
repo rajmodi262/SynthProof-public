@@ -1,0 +1,89 @@
+{
+ "what": "W14o: DPSynth, declared (open-set) domain against a data-derived category list",
+ "prereg": "docs/prereg/W14o_dpsynth_two_arms.md",
+ "prereg_sha256": "c2e9c864af14b4ad2feac10d998d89fcc7c93e0657ad3c65105bcfdac79765a2",
+ "alpha": 0.05,
+ "stated_epsilon": 1.0,
+ "delta": 1e-06,
+ "cells": {
+  "declared": {
+   "library": "dpsynth",
+   "versions": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "dpsynth": "0.5.0",
+    "jax": "0.11.0",
+    "mbi": "2.1.0",
+    "dp-accounting": "0.7.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "installed_from_git": [
+     "dp-accounting @ git+https://github.com/google/differential-privacy.git@95c78d929b1d4e7ff1ab54e6c4977db1c38d5f69#subdirectory=python/dp_accounting",
+     "dpsynth @ git+https://github.com/google-parfait/dpsynth.git@c3acc070fb5b2a8f1918eddbb0938c8f064e4146",
+     "mbi @ git+https://github.com/ryan112358/mbi.git@5f97065a17b3e53cfefc7a8ce3e293fd153dd064"
+    ]
+   },
+   "runs_planned": 200,
+   "k": 5,
+   "runs_recorded": 200,
+   "runs_ran": 200,
+   "runs_failed": 0,
+   "errors": [],
+   "included_canaries": 3022,
+   "excluded_canaries": 2978,
+   "appeared_included": 0,
+   "mean_release_rows": 1980.5,
+   "seconds_total": 755.9,
+   "runs": 200,
+   "guesses": 1000,
+   "correct": 0,
+   "alpha": 0.05,
+   "delta": 1e-06,
+   "epsilon_lower_bound": 0.0,
+   "ceiling": 5.80233704065056,
+   "appeared_excluded": 0
+  },
+  "data_derived": {
+   "library": "dpsynth",
+   "versions": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "dpsynth": "0.5.0",
+    "jax": "0.11.0",
+    "mbi": "2.1.0",
+    "dp-accounting": "0.7.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "installed_from_git": [
+     "dp-accounting @ git+https://github.com/google/differential-privacy.git@95c78d929b1d4e7ff1ab54e6c4977db1c38d5f69#subdirectory=python/dp_accounting",
+     "dpsynth @ git+https://github.com/google-parfait/dpsynth.git@c3acc070fb5b2a8f1918eddbb0938c8f064e4146",
+     "mbi @ git+https://github.com/ryan112358/mbi.git@5f97065a17b3e53cfefc7a8ce3e293fd153dd064"
+    ]
+   },
+   "runs_planned": 200,
+   "k": 5,
+   "runs_recorded": 200,
+   "runs_ran": 200,
+   "runs_failed": 0,
+   "errors": [],
+   "included_canaries": 3051,
+   "excluded_canaries": 2949,
+   "appeared_included": 2958,
+   "mean_release_rows": 1977.0,
+   "seconds_total": 1069.5,
+   "runs": 200,
+   "guesses": 1000,
+   "correct": 1000,
+   "alpha": 0.05,
+   "delta": 1e-06,
+   "epsilon_lower_bound": 5.80233704065056,
+   "ceiling": 5.80233704065056,
+   "appeared_excluded": 0
+  }
+ },
+ "predictions": {
+  "O1": "held",
+  "O2": "held",
+  "O3": "held"
+ }
+}

@@ -1,0 +1,81 @@
+{
+  "dataset": "adult",
+  "dataset_label": "UCI Adult",
+  "n_rows": 30162,
+  "mechanisms": [
+    "independent"
+  ],
+  "eps_grid": [
+    4.0
+  ],
+  "seeds": [
+    4
+  ],
+  "reduced_run": true,
+  "full_dataset": true,
+  "target_col": "income",
+  "corr_cols": [
+    "age",
+    "hours_per_week"
+  ],
+  "true_correlation": 0.10159875929548425,
+  "utility_measured_on": "clean_fit",
+  "elapsed_seconds": 18.6,
+  "cells": [
+    {
+      "dataset": "uci_adult",
+      "mechanism": "independent",
+      "target_eps": 4.0,
+      "seeds": 1,
+      "proved_eps": {
+        "mean": 3.663710008556676,
+        "lo": 3.663710008556676,
+        "hi": 3.663710008556676,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audited_eps": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audit_p": {
+        "mean": 0.9863299330659611,
+        "lo": 0.9863299330659611,
+        "hi": 0.9863299330659611,
+        "sd": 0.0,
+        "n": 1
+      },
+      "tstr_f1": {
+        "mean": 0.4093302785979405,
+        "lo": 0.4093302785979405,
+        "hi": 0.4093302785979405,
+        "sd": 0.0,
+        "n": 1
+      },
+      "trtr_f1": {
+        "mean": 0.7065189267556261,
+        "lo": 0.7065189267556261,
+        "hi": 0.7065189267556261,
+        "sd": 0.0,
+        "n": 1
+      },
+      "mia_auc": {
+        "mean": 0.51139375,
+        "lo": 0.51139375,
+        "hi": 0.51139375,
+        "sd": 0.0,
+        "n": 1
+      },
+      "correlation_error": {
+        "mean": 0.10188706152963203,
+        "lo": 0.10188706152963203,
+        "hi": 0.10188706152963203,
+        "sd": 0.0,
+        "n": 1
+      }
+    }
+  ]
+}

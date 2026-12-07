@@ -1,0 +1,41 @@
+{
+  "index": 0,
+  "config": {
+    "mechanism": "aim",
+    "target_eps": 8.0,
+    "seed": 0,
+    "delta": 1e-05,
+    "dataset": "uci_adult",
+    "rows": 30162,
+    "target_col": "income",
+    "corr_cols": [
+      "age",
+      "hours_per_week"
+    ]
+  },
+  "config_hash": "4ce88f09788b8fff",
+  "metrics": {
+    "proved_eps": 6.5426925748221745,
+    "audited_eps": 0.0,
+    "audit_p": 0.18314700335164552,
+    "tstr_f1": 0.5476025645040555,
+    "marginal_w1": 0.3216614291217785,
+    "trtr_f1": 0.6963699195081184,
+    "mia_auc": 0.499571875,
+    "domias_auc": 0.522303125,
+    "domias_tpr_at_1pct": 0.0225,
+    "singling_out_risk": 0.0,
+    "linkability_rate": 0.0,
+    "linkability_excess": 0.0,
+    "attr_inference_accuracy": 0.7275,
+    "attr_leakage_vs_conditional": -0.24749999999999994,
+    "correlation_error": 0.011231453268541608,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

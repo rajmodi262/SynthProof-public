@@ -1,0 +1,39 @@
+{
+ "prereg": "docs/prereg/W23_mostlyai_diagnostic.md",
+ "n_columns": 5,
+ "splits": 6,
+ "conditions": {
+  "C0_default": {
+   "fits": 30,
+   "in_codes": 8,
+   "appeared": 8,
+   "appeared_not_in_codes": 0,
+   "value_protection_epsilon": 1.0,
+   "implied_rate": 0.256708559516296
+  },
+  "C1_vp_eps10": {
+   "fits": 30,
+   "in_codes": 0,
+   "appeared": 0,
+   "appeared_not_in_codes": 0,
+   "value_protection_epsilon": 10.0,
+   "implied_rate": 0.0006363169006699039
+  },
+  "C2_vp_eps025": {
+   "fits": 30,
+   "in_codes": 14,
+   "appeared": 14,
+   "appeared_not_in_codes": 0,
+   "value_protection_epsilon": 0.25,
+   "implied_rate": 0.42324086244530706
+  },
+  "C3_no_protection": {
+   "fits": 30,
+   "in_codes": 30,
+   "appeared": 30,
+   "appeared_not_in_codes": 0,
+   "value_protection_epsilon": null,
+   "implied_rate": 1.0
+  }
+ }
+}

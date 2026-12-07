@@ -1,0 +1,6063 @@
+{
+ "what": "W19: release-only certification on three NIST archives not used before",
+ "prereg": "docs/prereg/W19_new_nist_archives.md",
+ "alpha": 0.05,
+ "predictions": {
+  "R1": "held",
+  "R1_testable": 2,
+  "R2": "not testable",
+  "R2_testable": 0,
+  "R3": "held",
+  "R3_by_archive": {
+   "redteam": true
+  }
+ },
+ "releases": {
+  "benchmark:smartnoise-synth/aim/eps1": {
+   "sum_m": 0,
+   "sum_S": 0,
+   "closed_columns": 0,
+   "certified_delta": 0.0,
+   "sum_o": 0,
+   "sum_O": 0,
+   "fisher_p": null,
+   "stated_delta_default": 1e-09,
+   "columns": {
+    "AGEP": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RAC1P": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "MSP": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEX": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOUSING_TYPE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OWN_RENT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DVET": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DEYE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PINCP_DECILE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EDU": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    }
+   }
+  },
+  "benchmark:smartnoise-synth/aim/eps10": {
+   "sum_m": 0,
+   "sum_S": 0,
+   "closed_columns": 0,
+   "certified_delta": 0.0,
+   "sum_o": 0,
+   "sum_O": 0,
+   "fisher_p": null,
+   "stated_delta_default": 1e-09,
+   "columns": {
+    "AGEP": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RAC1P": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "MSP": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEX": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOUSING_TYPE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OWN_RENT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DVET": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DEYE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PINCP_DECILE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EDU": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    }
+   }
+  },
+  "benchmark:smartnoise-synth/mst/eps1": {
+   "sum_m": 0,
+   "sum_S": 0,
+   "closed_columns": 0,
+   "certified_delta": 0.0,
+   "sum_o": 0,
+   "sum_O": 0,
+   "fisher_p": null,
+   "stated_delta_default": 1e-09,
+   "columns": {
+    "AGEP": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RAC1P": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "MSP": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEX": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOUSING_TYPE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OWN_RENT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DVET": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DEYE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PINCP_DECILE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EDU": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    }
+   }
+  },
+  "redteam:smartnoise-synth/aim/eps1": {
+   "sum_m": 23,
+   "sum_S": 448,
+   "closed_columns": 7,
+   "certified_delta": 0.0035714285714285718,
+   "stated_delta_default": 1e-09,
+   "columns": {
+    "F1": {
+     "closed": true,
+     "S": 8,
+     "m": 4
+    },
+    "F2": {
+     "closed": true,
+     "S": 5,
+     "m": 1
+    },
+    "F3": {
+     "closed": true,
+     "S": 15,
+     "m": 7
+    },
+    "F5": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F9": {
+     "closed": true,
+     "S": 46,
+     "m": 7
+    },
+    "F10": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F11": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F12": {
+     "closed": true,
+     "S": 1,
+     "m": 0
+    },
+    "F13": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F15": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F17": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F18": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F21": {
+     "closed": false,
+     "S": 353,
+     "m": 0
+    },
+    "F22": {
+     "closed": true,
+     "S": 17,
+     "m": 4
+    },
+    "F23": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F25": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F30": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F32": {
+     "closed": true,
+     "S": 3,
+     "m": 0
+    },
+    "F33": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F36": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F37": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F41": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F43": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F47": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F50": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    }
+   }
+  },
+  "redteam:smartnoise-synth/mst/eps10": {
+   "sum_m": 91,
+   "sum_S": 448,
+   "closed_columns": 7,
+   "certified_delta": 0.0071428571428571435,
+   "stated_delta_default": 1e-09,
+   "columns": {
+    "F1": {
+     "closed": true,
+     "S": 8,
+     "m": 8
+    },
+    "F2": {
+     "closed": true,
+     "S": 5,
+     "m": 5
+    },
+    "F3": {
+     "closed": true,
+     "S": 15,
+     "m": 15
+    },
+    "F5": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F9": {
+     "closed": true,
+     "S": 46,
+     "m": 43
+    },
+    "F10": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F11": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F12": {
+     "closed": true,
+     "S": 1,
+     "m": 1
+    },
+    "F13": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F15": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F17": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F18": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F21": {
+     "closed": false,
+     "S": 353,
+     "m": 0
+    },
+    "F22": {
+     "closed": true,
+     "S": 17,
+     "m": 17
+    },
+    "F23": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F25": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F30": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F32": {
+     "closed": true,
+     "S": 3,
+     "m": 2
+    },
+    "F33": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F36": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F37": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F41": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F43": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F47": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    },
+    "F50": {
+     "closed": true,
+     "S": 0,
+     "m": 0
+    }
+   }
+  },
+  "sbo:smartnoise-synth/mst/eps1": {
+   "sum_m": 0,
+   "sum_S": 0,
+   "closed_columns": 0,
+   "certified_delta": 0.0,
+   "sum_o": 0,
+   "sum_O": 3,
+   "fisher_p": null,
+   "stated_delta_default": 1e-09,
+   "columns": {
+    "FIPST": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 3,
+     "o": 0
+    },
+    "SECTOR": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "N07_EMPLOYER": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RG": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TABWGT": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPLOYMENT_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PAYROLL_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIPTS_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PCT1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ETH1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RACE1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEX1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VET1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FOUNDED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PURCHASED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INHERITED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIVED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQUIRENR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQYR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROVIDE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "MANAGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FINANCIAL1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNABV1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOURS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PRMINC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SELFEMP1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EDUC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "AGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BORNUS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DISVET1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ESTABLISHED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNONENEEDED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCAMOUNT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOMEBASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISER50": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECPROFITS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOACCESS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOEXPAND": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FEDERAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STATELOCAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OTHERBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INDIVIDUALS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CUSTNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EXPORTS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPSOUTSIDE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OUTSOURCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ENGLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ARABIC": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CHINESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRENCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GERMAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GREEK": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HINDI": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ITALIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "JAPANESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "KOREAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "POLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PORTUGUESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RUSSIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SPANISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TAGALOG": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VIETNAMESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FULLTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PARTTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DAYLABOR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TEMPSTAFF": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CONTRACTORS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HEALTHINS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIREMENT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROFITSHARE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOLIDAYS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "WEBSITE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMERCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMPCT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONLINEPURCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT40HOURS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT12MONTHS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEASONAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OCCASIONALLY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPERATING": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DECEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONETIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LOWSALES": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOBUSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOPERSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STARTANOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SOLDBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASEOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENA": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HUSBWIFE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FAMILYBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NUMOWNERS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    }
+   }
+  },
+  "sbo:smartnoise-synth/mst/eps5": {
+   "sum_m": 0,
+   "sum_S": 0,
+   "closed_columns": 0,
+   "certified_delta": 0.0,
+   "sum_o": 0,
+   "sum_O": 3,
+   "fisher_p": null,
+   "stated_delta_default": 1e-09,
+   "columns": {
+    "FIPST": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 3,
+     "o": 0
+    },
+    "SECTOR": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "N07_EMPLOYER": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RG": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TABWGT": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPLOYMENT_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PAYROLL_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIPTS_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PCT1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ETH1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RACE1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEX1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VET1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FOUNDED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PURCHASED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INHERITED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIVED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQUIRENR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQYR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROVIDE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "MANAGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FINANCIAL1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNABV1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOURS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PRMINC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SELFEMP1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EDUC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "AGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BORNUS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DISVET1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ESTABLISHED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNONENEEDED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCAMOUNT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOMEBASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISER50": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECPROFITS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOACCESS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOEXPAND": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FEDERAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STATELOCAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OTHERBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INDIVIDUALS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CUSTNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EXPORTS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPSOUTSIDE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OUTSOURCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ENGLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ARABIC": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CHINESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRENCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GERMAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GREEK": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HINDI": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ITALIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "JAPANESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "KOREAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "POLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PORTUGUESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RUSSIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SPANISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TAGALOG": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VIETNAMESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FULLTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PARTTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DAYLABOR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TEMPSTAFF": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CONTRACTORS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HEALTHINS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIREMENT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROFITSHARE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOLIDAYS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "WEBSITE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMERCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMPCT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONLINEPURCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT40HOURS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT12MONTHS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEASONAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OCCASIONALLY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPERATING": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DECEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONETIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LOWSALES": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOBUSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOPERSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STARTANOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SOLDBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASEOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENA": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HUSBWIFE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FAMILYBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NUMOWNERS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    }
+   }
+  },
+  "sbo:smartnoise-synth/mst/eps10": {
+   "sum_m": 0,
+   "sum_S": 0,
+   "closed_columns": 0,
+   "certified_delta": 0.0,
+   "sum_o": 0,
+   "sum_O": 3,
+   "fisher_p": null,
+   "stated_delta_default": 1e-09,
+   "columns": {
+    "FIPST": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 3,
+     "o": 0
+    },
+    "SECTOR": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "N07_EMPLOYER": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RG": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TABWGT": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPLOYMENT_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PAYROLL_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIPTS_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PCT1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ETH1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RACE1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEX1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VET1": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FOUNDED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PURCHASED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INHERITED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIVED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQUIRENR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQYR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROVIDE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "MANAGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FINANCIAL1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNABV1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOURS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PRMINC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SELFEMP1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EDUC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "AGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BORNUS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DISVET1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ESTABLISHED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNONENEEDED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCAMOUNT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOMEBASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISER50": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECPROFITS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOACCESS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOEXPAND": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FEDERAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STATELOCAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OTHERBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INDIVIDUALS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CUSTNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EXPORTS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPSOUTSIDE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OUTSOURCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ENGLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ARABIC": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CHINESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRENCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GERMAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GREEK": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HINDI": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ITALIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "JAPANESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "KOREAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "POLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PORTUGUESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RUSSIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SPANISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TAGALOG": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VIETNAMESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FULLTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PARTTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DAYLABOR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TEMPSTAFF": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CONTRACTORS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HEALTHINS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIREMENT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROFITSHARE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOLIDAYS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "WEBSITE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMERCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMPCT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONLINEPURCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT40HOURS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT12MONTHS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEASONAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OCCASIONALLY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPERATING": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DECEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONETIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LOWSALES": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOBUSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOPERSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STARTANOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SOLDBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASEOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENA": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HUSBWIFE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FAMILYBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NUMOWNERS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    }
+   }
+  },
+  "sbo:smartnoise-synth/patectgan/eps1": {
+   "sum_m": 0,
+   "sum_S": 0,
+   "closed_columns": 0,
+   "certified_delta": 0.0,
+   "sum_o": 0,
+   "sum_O": 3,
+   "fisher_p": null,
+   "stated_delta_default": 1.5468265323722756e-08,
+   "columns": {
+    "FIPST": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 3,
+     "o": 0
+    },
+    "SECTOR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "N07_EMPLOYER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RG": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TABWGT": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPLOYMENT_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PAYROLL_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIPTS_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PCT1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ETH1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RACE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEX1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VET1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FOUNDED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PURCHASED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INHERITED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIVED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQUIRENR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQYR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROVIDE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "MANAGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FINANCIAL1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNABV1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOURS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PRMINC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SELFEMP1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EDUC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "AGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BORNUS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DISVET1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ESTABLISHED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNONENEEDED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCAMOUNT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOMEBASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISER50": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECPROFITS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOACCESS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOEXPAND": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FEDERAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STATELOCAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OTHERBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INDIVIDUALS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CUSTNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EXPORTS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPSOUTSIDE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OUTSOURCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ENGLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ARABIC": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CHINESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRENCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GERMAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GREEK": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HINDI": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ITALIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "JAPANESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "KOREAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "POLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PORTUGUESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RUSSIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SPANISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TAGALOG": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VIETNAMESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FULLTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PARTTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DAYLABOR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TEMPSTAFF": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CONTRACTORS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HEALTHINS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIREMENT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROFITSHARE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOLIDAYS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "WEBSITE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMERCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMPCT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONLINEPURCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT40HOURS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT12MONTHS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEASONAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OCCASIONALLY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPERATING": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DECEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONETIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LOWSALES": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOBUSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOPERSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STARTANOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SOLDBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASEOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENA": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HUSBWIFE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FAMILYBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NUMOWNERS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    }
+   }
+  },
+  "sbo:smartnoise-synth/patectgan/eps5": {
+   "sum_m": 0,
+   "sum_S": 0,
+   "closed_columns": 0,
+   "certified_delta": 0.0,
+   "sum_o": 0,
+   "sum_O": 3,
+   "fisher_p": null,
+   "stated_delta_default": 1.5468265323722756e-08,
+   "columns": {
+    "FIPST": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 3,
+     "o": 0
+    },
+    "SECTOR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "N07_EMPLOYER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RG": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TABWGT": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPLOYMENT_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PAYROLL_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIPTS_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PCT1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ETH1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RACE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEX1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VET1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FOUNDED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PURCHASED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INHERITED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIVED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQUIRENR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQYR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROVIDE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "MANAGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FINANCIAL1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNABV1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOURS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PRMINC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SELFEMP1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EDUC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "AGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BORNUS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DISVET1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ESTABLISHED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNONENEEDED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCAMOUNT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOMEBASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISER50": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECPROFITS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOACCESS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOEXPAND": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FEDERAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STATELOCAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OTHERBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INDIVIDUALS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CUSTNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EXPORTS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPSOUTSIDE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OUTSOURCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ENGLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ARABIC": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CHINESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRENCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GERMAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GREEK": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HINDI": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ITALIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "JAPANESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "KOREAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "POLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PORTUGUESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RUSSIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SPANISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TAGALOG": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VIETNAMESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FULLTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PARTTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DAYLABOR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TEMPSTAFF": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CONTRACTORS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HEALTHINS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIREMENT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROFITSHARE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOLIDAYS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "WEBSITE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMERCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMPCT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONLINEPURCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT40HOURS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT12MONTHS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEASONAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OCCASIONALLY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPERATING": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DECEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONETIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LOWSALES": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOBUSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOPERSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STARTANOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SOLDBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASEOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENA": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HUSBWIFE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FAMILYBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NUMOWNERS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    }
+   }
+  },
+  "sbo:smartnoise-synth/patectgan/eps10": {
+   "sum_m": 0,
+   "sum_S": 0,
+   "closed_columns": 0,
+   "certified_delta": 0.0,
+   "sum_o": 0,
+   "sum_O": 3,
+   "fisher_p": null,
+   "stated_delta_default": 1.5468265323722756e-08,
+   "columns": {
+    "FIPST": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 3,
+     "o": 0
+    },
+    "SECTOR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "N07_EMPLOYER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RG": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TABWGT": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPLOYMENT_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PAYROLL_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIPTS_NOISY": {
+     "closed": false,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PCT1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ETH1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RACE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEX1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VET1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FOUNDED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PURCHASED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INHERITED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RECEIVED1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQUIRENR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACQYR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROVIDE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "MANAGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FINANCIAL1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNABV1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FNCTNR1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOURS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PRMINC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SELFEMP1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EDUC1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "AGE1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BORNUS1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DISVET1": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ESTABLISHED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNONENEEDED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SCAMOUNT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOMEBASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRANCHISER50": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECSAVINGS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECASSETS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECEQUITY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECCREDIT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGOVTGUAR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECBANKLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECFAMLOAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECVENTURE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECPROFITS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECGRANT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECDONTKNOW": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOACCESS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOEXPAND": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECNOTREPORTED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FEDERAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STATELOCAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OTHERBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "INDIVIDUALS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CUSTNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EXPORTS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPSOUTSIDE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OUTSOURCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ENGLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ARABIC": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CHINESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FRENCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GERMAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "GREEK": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HINDI": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ITALIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "JAPANESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "KOREAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "POLISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PORTUGUESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RUSSIAN": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SPANISH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TAGALOG": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "VIETNAMESE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LANGNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FULLTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PARTTIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DAYLABOR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "TEMPSTAFF": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CONTRACTORS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "EMPNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HEALTHINS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIREMENT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "PROFITSHARE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HOLIDAYS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "BENENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "WEBSITE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMERCE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ECOMMPCT": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONLINEPURCH": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT40HOURS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LT12MONTHS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SEASONAL": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OCCASIONALLY": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNABV": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ACTIVITYNR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "OPERATING": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "RETIRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "DECEASED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "ONETIME": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "LOWSALES": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOBUSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NOPERSCRED": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "STARTANOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "SOLDBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASEOTHER": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENR": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "CEASENA": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "HUSBWIFE": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "FAMILYBUS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    },
+    "NUMOWNERS": {
+     "closed": true,
+     "S": 0,
+     "m": 0,
+     "O": 0,
+     "o": 0
+    }
+   }
+  }
+ }
+}

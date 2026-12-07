@@ -1,0 +1,41 @@
+{
+  "index": 0,
+  "config": {
+    "mechanism": "aim",
+    "target_eps": 1.0,
+    "seed": 4,
+    "delta": 1e-05,
+    "dataset": "texas_hospital_discharge",
+    "rows": 99478,
+    "target_col": "mortality_risk",
+    "corr_cols": [
+      "LENGTH_OF_STAY",
+      "TOTAL_CHARGES"
+    ]
+  },
+  "config_hash": "86d222f8f30737b5",
+  "metrics": {
+    "proved_eps": 0.7781666629073183,
+    "audited_eps": 0.0,
+    "audit_p": 0.3494417138100029,
+    "tstr_f1": 0.7815099956052148,
+    "marginal_w1": 0.17044142568077247,
+    "trtr_f1": 0.8287899348265843,
+    "mia_auc": 0.5082125000000001,
+    "domias_auc": 0.48651875,
+    "domias_tpr_at_1pct": 0.01,
+    "singling_out_risk": 0.0,
+    "linkability_rate": 0.0,
+    "linkability_excess": 0.0,
+    "attr_inference_accuracy": 0.895,
+    "attr_leakage_vs_conditional": -0.10499999999999998,
+    "correlation_error": 0.5602889403377945,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

@@ -1,0 +1,4 @@
+{
+  "about": "Reviewed npm advisories with no available fix, read by scripts/check-audit.mjs. Production dependencies may not appear here. Each entry expires; renew only after re-checking for a fix.",
+  "advisories": []
+}

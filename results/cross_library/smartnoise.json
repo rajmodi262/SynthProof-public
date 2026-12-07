@@ -1,0 +1,1224 @@
+{
+ "library": "smartnoise",
+ "package": "smartnoise-synth",
+ "version": "1.0.8",
+ "python": "3.11.4",
+ "pandas": "2.3.3",
+ "numpy": "2.4.6",
+ "epsilon": 1.0,
+ "prereg_sha256": "c966c82242accb48aaab8a9f4d3418a6fa7e0c9a0606e2c8c56ec89f94b2a779",
+ "records": [
+  {
+   "cell": "mst",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261111,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 9,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 122,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 17.4
+  },
+  {
+   "cell": "mst",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261112,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 20,
+   "m2_own": 8,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 170,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 9.2
+  },
+  {
+   "cell": "mst",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261113,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 12,
+   "m2_own": 7,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 138,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 13.5
+  },
+  {
+   "cell": "mst",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261111,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 15,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 140,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 12.7
+  },
+  {
+   "cell": "mst",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261112,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 14,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 141,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 12.6
+  },
+  {
+   "cell": "mst",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261113,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 15,
+   "m2_own": 0,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 139,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 11.3
+  },
+  {
+   "cell": "mst",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261111,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 6,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 20,
+   "m4_share_in_private_set": 0.05,
+   "status": "ran",
+   "seconds": 11.1
+  },
+  {
+   "cell": "mst",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261112,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 20,
+   "m4_share_in_private_set": 0.05,
+   "status": "ran",
+   "seconds": 10.6
+  },
+  {
+   "cell": "mst",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261113,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 20,
+   "m4_share_in_private_set": 0.05,
+   "status": "ran",
+   "seconds": 5.1
+  },
+  {
+   "cell": "mst",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261111,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 16,
+   "m4_share_in_private_set": 0.0625,
+   "status": "ran",
+   "seconds": 2.7
+  },
+  {
+   "cell": "mst",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261112,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 20,
+   "m4_share_in_private_set": 0.05,
+   "status": "ran",
+   "seconds": 2.9
+  },
+  {
+   "cell": "mst",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261113,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 4,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 20,
+   "m4_share_in_private_set": 0.05,
+   "status": "ran",
+   "seconds": 7.1
+  },
+  {
+   "cell": "aim",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261111,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 7,
+   "m2_own": 4,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 93,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 11.1
+  },
+  {
+   "cell": "aim",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261112,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 4,
+   "m2_own": 2,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 47,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 7.0
+  },
+  {
+   "cell": "aim",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261113,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 6,
+   "m2_own": 4,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 103,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 7.6
+  },
+  {
+   "cell": "aim",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261111,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 10,
+   "m2_own": 4,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 103,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 7.6
+  },
+  {
+   "cell": "aim",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261112,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 7,
+   "m2_own": 8,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 118,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 6.4
+  },
+  {
+   "cell": "aim",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261113,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "LabelTransformer",
+     "sex": "LabelTransformer",
+     "income": "LabelTransformer",
+     "score": "BinTransformer",
+     "city": "LabelTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 11,
+   "m2_own": 7,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 114,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 6.9
+  },
+  {
+   "cell": "aim",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261111,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 7,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 17,
+   "m4_share_in_private_set": 0.058823529411764705,
+   "status": "ran",
+   "seconds": 11.6
+  },
+  {
+   "cell": "aim",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261112,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 5,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 17,
+   "m4_share_in_private_set": 0.058823529411764705,
+   "status": "ran",
+   "seconds": 7.4
+  },
+  {
+   "cell": "aim",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261113,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 5,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 17,
+   "m4_share_in_private_set": 0.058823529411764705,
+   "status": "ran",
+   "seconds": 7.0
+  },
+  {
+   "cell": "aim",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261111,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 4,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 18,
+   "m4_share_in_private_set": 0.05555555555555555,
+   "status": "ran",
+   "seconds": 6.0
+  },
+  {
+   "cell": "aim",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261112,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 1,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 15,
+   "m4_share_in_private_set": 0.06666666666666667,
+   "status": "ran",
+   "seconds": 7.9
+  },
+  {
+   "cell": "aim",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261113,
+   "note": {
+    "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 0,
+   "m2_own": 5,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 19,
+   "m4_share_in_private_set": 0.05263157894736842,
+   "status": "ran",
+   "seconds": 8.5
+  },
+  {
+   "cell": "patectgan",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261111,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "ChainTransformer",
+     "sex": "ChainTransformer",
+     "income": "ChainTransformer",
+     "score": "MinMaxTransformer",
+     "city": "ChainTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 20,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 170,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 8.4
+  },
+  {
+   "cell": "patectgan",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261112,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "ChainTransformer",
+     "sex": "ChainTransformer",
+     "income": "ChainTransformer",
+     "score": "MinMaxTransformer",
+     "city": "ChainTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 20,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 170,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 3.7
+  },
+  {
+   "cell": "patectgan",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261113,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "ChainTransformer",
+     "sex": "ChainTransformer",
+     "income": "ChainTransformer",
+     "score": "MinMaxTransformer",
+     "city": "ChainTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 20,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 170,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 4.0
+  },
+  {
+   "cell": "patectgan",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261111,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "ChainTransformer",
+     "sex": "ChainTransformer",
+     "income": "ChainTransformer",
+     "score": "MinMaxTransformer",
+     "city": "ChainTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 20,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 170,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 4.1
+  },
+  {
+   "cell": "patectgan",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261112,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "ChainTransformer",
+     "sex": "ChainTransformer",
+     "income": "ChainTransformer",
+     "score": "MinMaxTransformer",
+     "city": "ChainTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 20,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 170,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 3.7
+  },
+  {
+   "cell": "patectgan",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261113,
+   "note": {
+    "required_argument": {
+     "preprocessor_eps": 0.3333333333333333,
+     "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+    },
+    "transformers": {
+     "age": "ChainTransformer",
+     "sex": "ChainTransformer",
+     "income": "ChainTransformer",
+     "score": "MinMaxTransformer",
+     "city": "ChainTransformer"
+    }
+   },
+   "rows": 2000,
+   "columns": [
+    "age",
+    "sex",
+    "income",
+    "score",
+    "city"
+   ],
+   "m1_own": 20,
+   "m2_own": 10,
+   "m3_min_own": false,
+   "m3_max_own": false,
+   "m1_other": 0,
+   "m2_other": 0,
+   "m3_min_other": false,
+   "m3_max_other": false,
+   "m4_distinct_released": 170,
+   "m4_share_in_private_set": 1.0,
+   "status": "ran",
+   "seconds": 3.4
+  },
+  {
+   "cell": "patectgan",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261111,
+   "status": "no declared arm",
+   "reason": "declared arm is run for the marginal-based cells only",
+   "seconds": 0.0
+  },
+  {
+   "cell": "patectgan",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261112,
+   "status": "no declared arm",
+   "reason": "declared arm is run for the marginal-based cells only",
+   "seconds": 0.0
+  },
+  {
+   "cell": "patectgan",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261113,
+   "status": "no declared arm",
+   "reason": "declared arm is run for the marginal-based cells only",
+   "seconds": 0.0
+  },
+  {
+   "cell": "patectgan",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261111,
+   "status": "no declared arm",
+   "reason": "declared arm is run for the marginal-based cells only",
+   "seconds": 0.0
+  },
+  {
+   "cell": "patectgan",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261112,
+   "status": "no declared arm",
+   "reason": "declared arm is run for the marginal-based cells only",
+   "seconds": 0.0
+  },
+  {
+   "cell": "patectgan",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261113,
+   "status": "no declared arm",
+   "reason": "declared arm is run for the marginal-based cells only",
+   "seconds": 0.0
+  },
+  {
+   "cell": "mwem",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261111,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261112,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "default",
+   "table": "A",
+   "seed": 20261113,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261111,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261112,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "default",
+   "table": "B",
+   "seed": 20261113,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261111,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261112,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "declared",
+   "table": "A",
+   "seed": 20261113,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261111,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261112,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  },
+  {
+   "cell": "mwem",
+   "arm": "declared",
+   "table": "B",
+   "seed": 20261113,
+   "status": "did not run",
+   "error": "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted",
+   "seconds": null
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "what": "W14k: default-path epsilon sweep on dpmm mst and synthcity privbayes; smartnoise-synth mst at epsilon 0.01 against the uniform limit",
+ "prereg": "docs/prereg/W14k_library_epsilon_sweep.md",
+ "prereg_sha256": "da4cf53d7b6526c80ac01d5e6b209de1c2c8e0f4dace238620bb2274f164550f",
+ "input_share_rows_planted_city": 0.005,
+ "uniform_limit": 0.5555555555555556,
+ "releases_ran": 72,
+ "releases_failed": [
+  {
+   "library": "smartnoise",
+   "epsilon": 0.01,
+   "table": "A",
+   "seed": 20261111,
+   "error": "ValueError: BinTransformer could not find bounds."
+  },
+  {
+   "library": "smartnoise",
+   "epsilon": 0.01,
+   "table": "A",
+   "seed": 20261112,
+   "error": "ValueError: BinTransformer could not find bounds."
+  },
+  {
+   "library": "smartnoise",
+   "epsilon": 0.01,
+   "table": "A",
+   "seed": 20261113,
+   "error": "ValueError: BinTransformer could not find bounds."
+  },
+  {
+   "library": "smartnoise",
+   "epsilon": 0.01,
+   "table": "B",
+   "seed": 20261111,
+   "error": "ValueError: BinTransformer could not find bounds."
+  },
+  {
+   "library": "smartnoise",
+   "epsilon": 0.01,
+   "table": "B",
+   "seed": 20261112,
+   "error": "ValueError: BinTransformer could not find bounds."
+  },
+  {
+   "library": "smartnoise",
+   "epsilon": 0.01,
+   "table": "B",
+   "seed": 20261113,
+   "error": "ValueError: BinTransformer could not find bounds."
+  }
+ ],
+ "libraries": {
+  "dpmm": {
+   "cell": "mst",
+   "spearman_epsilon_vs_share": -1.0,
+   "epsilon_with_most_distinct_own_values": 0.1,
+   "cells": [
+    {
+     "epsilon": 0.1,
+     "releases": 6,
+     "mean_own_values": 29.333333333333332,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.29383333333333334
+    },
+    {
+     "epsilon": 0.3,
+     "releases": 6,
+     "mean_own_values": 27.166666666666668,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.050583333333333334
+    },
+    {
+     "epsilon": 1.0,
+     "releases": 6,
+     "mean_own_values": 28.666666666666668,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.023000000000000003
+    },
+    {
+     "epsilon": 3.0,
+     "releases": 6,
+     "mean_own_values": 28.833333333333332,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.019666666666666666
+    },
+    {
+     "epsilon": 10.0,
+     "releases": 6,
+     "mean_own_values": 21.5,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.011999999999999999
+    },
+    {
+     "epsilon": 30.0,
+     "releases": 6,
+     "mean_own_values": 23.166666666666668,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.00875
+    }
+   ]
+  },
+  "synthcity": {
+   "cell": "privbayes",
+   "spearman_epsilon_vs_share": 0.7714285714285715,
+   "epsilon_with_most_distinct_own_values": 0.3,
+   "cells": [
+    {
+     "epsilon": 0.1,
+     "releases": 6,
+     "mean_own_values": 28.333333333333332,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.39116666666666666
+    },
+    {
+     "epsilon": 0.3,
+     "releases": 6,
+     "mean_own_values": 29.0,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.44725
+    },
+    {
+     "epsilon": 1.0,
+     "releases": 6,
+     "mean_own_values": 28.166666666666668,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.5015833333333334
+    },
+    {
+     "epsilon": 3.0,
+     "releases": 6,
+     "mean_own_values": 29.0,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.5715
+    },
+    {
+     "epsilon": 10.0,
+     "releases": 6,
+     "mean_own_values": 28.666666666666668,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.56825
+    },
+    {
+     "epsilon": 30.0,
+     "releases": 6,
+     "mean_own_values": 27.833333333333332,
+     "releases_with_own_value": 6,
+     "decoy_values": 0,
+     "mean_share_rows_planted_city": 0.56775
+    }
+   ]
+  }
+ },
+ "limit_cell": {
+  "library": "smartnoise",
+  "cell": "mst",
+  "w14j_share_at_epsilon_0.1": 0.36366666666666664,
+  "epsilon": 0.01,
+  "releases": 0,
+  "mean_own_values": null,
+  "releases_with_own_value": 0,
+  "decoy_values": 0,
+  "mean_share_rows_planted_city": null
+ },
+ "predictions": {
+  "K1": "held",
+  "K2": "did not hold",
+  "K3": "not testable"
+ }
+}

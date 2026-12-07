@@ -1,0 +1,231 @@
+{
+  "manifest_version": 1,
+  "generated_at": "2026-10-11T16:01:17.988245+00:00",
+  "git": {
+    "commit": "66d145dcb72c2476ed070f011b471ab250c1c24c",
+    "branch": "fix/brutal-audit",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.11.4",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64"
+  },
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0",
+    "dp-accounting": "0.6.0",
+    "mbi": "1.3.0",
+    "autodp": "0.2.3.1"
+  },
+  "datasets": {
+    "adult_sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb"
+  },
+  "experiments": {
+    "h1": {
+      "n_rows": 6000,
+      "eps_grid": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "datasets": {
+        "adult": {
+          "target_col": "income",
+          "corr_cols": [
+            "age",
+            "hours_per_week"
+          ]
+        },
+        "acs": {
+          "target_col": "income",
+          "corr_cols": [
+            "AGEP",
+            "WKHP"
+          ]
+        },
+        "bank": {
+          "target_col": "y",
+          "corr_cols": [
+            "age",
+            "balance"
+          ]
+        },
+        "diabetes": {
+          "target_col": "readmitted",
+          "corr_cols": [
+            "time_in_hospital",
+            "num_medications"
+          ]
+        },
+        "mushroom": {
+          "target_col": "target",
+          "corr_cols": [
+            "odor",
+            "gill_color",
+            "cap_color"
+          ]
+        },
+        "nursery": {
+          "target_col": "target",
+          "corr_cols": [
+            "health",
+            "parents",
+            "has_nurs"
+          ]
+        },
+        "german": {
+          "target_col": "target",
+          "corr_cols": [
+            "duration",
+            "credit_amount"
+          ]
+        },
+        "wine": {
+          "target_col": "quality",
+          "corr_cols": [
+            "total_sulfur_dioxide",
+            "free_sulfur_dioxide"
+          ]
+        },
+        "bcw": {
+          "target_col": "diagnosis",
+          "corr_cols": [
+            "radius",
+            "area"
+          ]
+        },
+        "texas": {
+          "target_col": "mortality_risk",
+          "corr_cols": [
+            "LENGTH_OF_STAY",
+            "TOTAL_CHARGES"
+          ]
+        },
+        "fire": {
+          "target_col": "als_unit",
+          "corr_cols": [
+            "call_type_group",
+            "priority",
+            "battalion"
+          ]
+        }
+      }
+    },
+    "h2": {
+      "n_rows": 6000,
+      "eps_grid": [
+        1.0,
+        8.0
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "mechanism": "pairwise",
+      "total_canaries": 400,
+      "attributes": {
+        "adult": [
+          "sex",
+          "race"
+        ],
+        "acs": [
+          "SEX",
+          "RAC1P"
+        ]
+      }
+    },
+    "detection_floor": {
+      "n_rows": 3000,
+      "canary_counts": [
+        10,
+        25,
+        50,
+        100,
+        200,
+        400,
+        800
+      ],
+      "leak_fractions": [
+        0.0,
+        0.01,
+        0.05,
+        0.25,
+        1.0
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "h3": {
+      "n_rows": 6000,
+      "eps_grid": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "priority_weight": 4.0,
+      "weights_source": "declared-public",
+      "datasets": {
+        "adult": {
+          "target_col": "income",
+          "priority_cols": [
+            "income",
+            "education",
+            "hours_per_week",
+            "occupation"
+          ]
+        },
+        "acs": {
+          "target_col": "income",
+          "priority_cols": [
+            "income",
+            "SCHL",
+            "WKHP",
+            "OCCP"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "results/h1_all_families.json": "b222711fdcbf54dd2f7a52fd56283c5073cc9b054880673d9ef8bfb3de776837",
+    "results/acs/h1_all_families.json": "f4f217d903e5dab54f3cfea92a9bef0bb997db9af33eb38b0186b80b526b80a0",
+    "results/h2_subgroups.json": "0072495d534915b91aea57fb1e7b93ad77d9b1d0f6f85342c1a9ac1d67066842",
+    "results/h2_analysis.json": "5e34a97a732997a58feacfce2dbeb46bf93f792100395fb925ebd7669239e99c",
+    "results/acs/h2_subgroups.json": "561c53c668554dfe361ddb4a9ce82ee76a2585c58c63ec89c60987ff690aefd0",
+    "results/acs/h2_analysis.json": "043ca06ae0ee886afc9d80fee4faeeee92908b50fa07afd4fa88b4d9eff69dde",
+    "results/h3_allocation.json": "e763dceefde3e1ec641b61e72661b0dc9c48c8dbc3bed6197ccfa0e84118382c",
+    "results/acs/h3_allocation.json": "b0c07215a3cb526f382f0d83c727c15a571a796b60b9a9f11897db066fe604b5",
+    "results/detection_floor.json": "1bb59d07222093dc5d31f09a2d2edd7cdd624da730dfa1adeedf9b79fa14c6af",
+    "results/fairness.json": "2f631e4ec27a36ca421222b3ac5d29d315e6bbc3c2f13a8d22adebc8d0edcc8d",
+    "results/acs/fairness.json": "5e7cd30b364067e39fa5bf82a018a1dff84cd625d34f0e508cb4ec5783018843",
+    "results/gdp_audit.json": "d59ffeb71eb13fb2e566966556a3b68d4a484c822dd5f90ebf475ff3754e3343"
+  },
+  "manifest_hash": "7f63ab94912cbd8b5b6d3b3034fe32675c31f4dee2710a0dbe77a6f03253bd7e"
+}

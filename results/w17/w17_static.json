@@ -1,0 +1,1219 @@
+{
+ "what": "W17 Part 1: static check of every PyPI release",
+ "prereg": "docs/prereg/W17_version_history.md",
+ "checked_on": "2026-11-18",
+ "libraries": {
+  "smartnoise-synth": {
+   "files": {
+    "0.2.0": {
+     "file": "smartnoise_synth-0.2.0-py3-none-any.whl",
+     "sha256": "3069f26d96709f0e46c684dbd48beaf49bf55c94b23aebd2938baeee47cb7c51"
+    },
+    "0.2.1": {
+     "file": "smartnoise_synth-0.2.1-py3-none-any.whl",
+     "sha256": "65d8549b06605ec7c48a8ae9b23e1df3ba94acfdd31749041683877eca841555"
+    },
+    "0.2.2": {
+     "file": "smartnoise_synth-0.2.2-py3-none-any.whl",
+     "sha256": "aef6e6258110bcff9d62f1980c41b67b8204e21a4c3335de458072135ac7b8d4"
+    },
+    "0.2.3": {
+     "file": "smartnoise_synth-0.2.3-py3-none-any.whl",
+     "sha256": "d47960d8a9d5a39c489794e9cd5b45458d5fabc4fa0ab6a5e3aab6c3d8a89aae"
+    },
+    "0.2.4": {
+     "file": "smartnoise_synth-0.2.4-py3-none-any.whl",
+     "sha256": "e2ac928ab5eb461bf956c07d83f549022da365db2a1952bd4a1d67c6b7e71673"
+    },
+    "0.2.5": {
+     "file": "smartnoise_synth-0.2.5-py3-none-any.whl",
+     "sha256": "cacd3e9440c9c982544b42a829c5aa1346012f1598f84f0312090ca5379b30ea"
+    },
+    "0.2.6": {
+     "file": "smartnoise_synth-0.2.6-py3-none-any.whl",
+     "sha256": "0b5b232f2f6007729b32d3a374f6b31ade27cf32856ba011a976808527635a1f"
+    },
+    "0.2.7": {
+     "file": "smartnoise_synth-0.2.7-py3-none-any.whl",
+     "sha256": "8c3b9d743a70259303670127950ac8f3c3e7d71d5f09fb536ba02a5517b8baf4"
+    },
+    "0.2.7.dev1": {
+     "file": "smartnoise_synth-0.2.7.dev1-py3-none-any.whl",
+     "sha256": "19c1cf2baebc389e2fb43715ec608f990b06e0eb3d2db7d0249233a1369255af"
+    },
+    "0.2.8": {
+     "file": "smartnoise_synth-0.2.8-py3-none-any.whl",
+     "sha256": "ce18dc828516ac8fbca89e9c73dcff1f2463bfab91be64721446b484d19802b2"
+    },
+    "0.2.8.1": {
+     "file": "smartnoise_synth-0.2.8.1-py3-none-any.whl",
+     "sha256": "226b091ac7d64d37e16027fdf7947ca1adc1d550d0579cf6d2c53bacc1170fc8"
+    },
+    "0.3.0": {
+     "file": "smartnoise_synth-0.3.0-py3-none-any.whl",
+     "sha256": "9d99a05af9758fe7053f6527b15bfaa7ddf327611acc473bd07612aa5de2ba62"
+    },
+    "0.3.0.1": {
+     "file": "smartnoise_synth-0.3.0.1-py3-none-any.whl",
+     "sha256": "a128d0aa337a971737f0c5245cf4effd153c3a80aac0c86578e1ca3bb0926daf"
+    },
+    "0.3.0.2": {
+     "file": "smartnoise_synth-0.3.0.2-py3-none-any.whl",
+     "sha256": "af1b2ad6920590024eb6515b8016cc66b021d19f9f9c981f7d5238372660fc66"
+    },
+    "0.3.1": {
+     "file": "smartnoise_synth-0.3.1-py3-none-any.whl",
+     "sha256": "8cdc36398d49270f9ff0550badca6f2bdcbef19f64cb528486900acaef8baf9c"
+    },
+    "0.3.2": {
+     "file": "smartnoise_synth-0.3.2-py3-none-any.whl",
+     "sha256": "22330617a3409f061948c9ef1c5f767e1c148e57c26f14af380f46cf7d47bdfd"
+    },
+    "0.3.3": {
+     "file": "smartnoise_synth-0.3.3-py3-none-any.whl",
+     "sha256": "03b46cfca53dc52702a6340089a913c7695172053938dc6e97564a0bd6933054"
+    },
+    "0.3.4": {
+     "file": "smartnoise_synth-0.3.4-py3-none-any.whl",
+     "sha256": "aed5fe87e647d26e6099a4c0da505b1b1141ccb56f515fc954d7ca2053feb129"
+    },
+    "0.3.5": {
+     "file": "smartnoise_synth-0.3.5-py3-none-any.whl",
+     "sha256": "78abbc38edcc26155043097b03080e8dfa00c15f79185026dcba8d3df22dcec9"
+    },
+    "0.3.5.1": {
+     "file": "smartnoise_synth-0.3.5.1-py3-none-any.whl",
+     "sha256": "7c13f86e7d5593145fb2a3eb8d16fbc2b89a647e68f5393f8311fe3dc5d58e90"
+    },
+    "0.3.6": {
+     "file": "smartnoise_synth-0.3.6-py3-none-any.whl",
+     "sha256": "cf60cb5fc03effec6e684e2e53cdd74fab88811deade8c0ef33aed323359de30"
+    },
+    "0.3.6.1": {
+     "file": "smartnoise_synth-0.3.6.1-py3-none-any.whl",
+     "sha256": "341dfe3701b01cdddf266844ae2b5f7d01d54a1a1b81b53c68c88ccc34988ce2"
+    },
+    "0.3.6.2": {
+     "file": "smartnoise_synth-0.3.6.2-py3-none-any.whl",
+     "sha256": "8e70602b008211e509acdda3d579c661954e544a100f7017c974eab637e097ec"
+    },
+    "0.3.7": {
+     "file": "smartnoise_synth-0.3.7-py3-none-any.whl",
+     "sha256": "3c2d015c8fd9c0b3332cd3da0814a072644d7d698c3fc1fedba26c837a64e339"
+    },
+    "1.0.0": {
+     "file": "smartnoise_synth-1.0.0-py3-none-any.whl",
+     "sha256": "f85add7be7580939949357c819d728f3e28c7133fecaafad66bbd152089b3954"
+    },
+    "1.0.1": {
+     "file": "smartnoise_synth-1.0.1-py3-none-any.whl",
+     "sha256": "534ee4ee8574f4818a73f2266bd8a4909021c3565de2865fa941b15afb3b72cf"
+    },
+    "1.0.2": {
+     "file": "smartnoise_synth-1.0.2-py3-none-any.whl",
+     "sha256": "4597f2d0afe73db6ab8949fb2d38e581e4f389bb9e8bd71a02b8e073cb769261"
+    },
+    "1.0.3": {
+     "file": "smartnoise_synth-1.0.3-py3-none-any.whl",
+     "sha256": "5759bb700f0ee591def2fe40073f7d3c2793e3155a0b3080f81f9ae370c2f87d"
+    },
+    "1.0.4": {
+     "file": "smartnoise_synth-1.0.4-py3-none-any.whl",
+     "sha256": "79a62916a11d81e9975977bc32fa196b8ebc14dddff0d523fe9a45c00b1dcfcb"
+    },
+    "1.0.5": {
+     "file": "smartnoise_synth-1.0.5-py3-none-any.whl",
+     "sha256": "dcdd0bda68e94016829b74c45d68e8dd5a11085875e33420402f5077c704a27f"
+    },
+    "1.0.6": {
+     "file": "smartnoise_synth-1.0.6-py3-none-any.whl",
+     "sha256": "93de7410298fada6889ce20b26e56cbca1bbe10b629eaad4cb6d31a24bb54ece"
+    },
+    "1.0.8": {
+     "file": "smartnoise_synth-1.0.8-py3-none-any.whl",
+     "sha256": "daf05e0750d8d803e3f2fb716e848b5994ac0923bcc1e04cbf9e99baa9e85375"
+    }
+   },
+   "signatures": {
+    "label_fit": {
+     "V1": "did not hold",
+     "versions": 32,
+     "present": 21,
+     "absent": [
+      "0.2.0",
+      "0.2.1",
+      "0.2.2",
+      "0.2.3",
+      "0.2.4",
+      "0.2.5",
+      "0.2.6",
+      "0.2.7",
+      "0.2.7.dev1",
+      "0.2.8",
+      "0.2.8.1"
+     ],
+     "no_module": [],
+     "first_present": "0.3.0",
+     "first_present_uploaded": "2022-10-09",
+     "newest": "1.0.8",
+     "newest_status": "present",
+     "change_points": [
+      {
+       "before": "0.2.8.1",
+       "after": "0.3.0",
+       "before_lines": [],
+       "after_lines": [
+        "self.categories[self.category] = val"
+       ],
+       "before_status": "absent",
+       "after_status": "present"
+      }
+     ],
+     "per_version": [
+      {
+       "version": "0.2.0",
+       "uploaded": "2021-10-02",
+       "status": "absent",
+       "lines": [],
+       "public_option": false
+      },
+      {
+       "version": "0.2.1",
+       "uploaded": "2021-10-08",
+       "status": "absent",
+       "lines": [],
+       "public_option": false
+      },
+      {
+       "version": "0.2.2",
+       "uploaded": "2021-11-02",
+       "status": "absent",
+       "lines": [],
+       "public_option": false
+      },
+      {
+       "version": "0.2.3",
+       "uploaded": "2021-11-06",
+       "status": "absent",
+       "lines": [],
+       "public_option": false
+      },
+      {
+       "version": "0.2.4",
+       "uploaded": "2021-11-16",
+       "status": "absent",
+       "lines": [],
+       "public_option": false
+      },
+      {
+       "version": "0.2.5",
+       "uploaded": "2021-11-20",
+       "status": "absent",
+       "lines": [],
+       "public_option": false
+      },
+      {
+       "version": "0.2.6",
+       "uploaded": "2022-07-01",
+       "status": "absent",
+       "lines": [],
+       "public_option": true
+      },
+      {
+       "version": "0.2.7",
+       "uploaded": "2022-08-10",
+       "status": "absent",
+       "lines": [],
+       "public_option": true
+      },
+      {
+       "version": "0.2.7.dev1",
+       "uploaded": "2022-07-31",
+       "status": "absent",
+       "lines": [],
+       "public_option": true
+      },
+      {
+       "version": "0.2.8",
+       "uploaded": "2022-09-09",
+       "status": "absent",
+       "lines": [],
+       "public_option": true
+      },
+      {
+       "version": "0.2.8.1",
+       "uploaded": "2022-10-02",
+       "status": "absent",
+       "lines": [],
+       "public_option": true
+      },
+      {
+       "version": "0.3.0",
+       "uploaded": "2022-10-09",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.0.1",
+       "uploaded": "2022-10-12",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.0.2",
+       "uploaded": "2022-10-13",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.1",
+       "uploaded": "2022-10-13",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.2",
+       "uploaded": "2022-10-28",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.3",
+       "uploaded": "2022-11-30",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.4",
+       "uploaded": "2022-12-02",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.5",
+       "uploaded": "2023-01-02",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.5.1",
+       "uploaded": "2023-01-13",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.6",
+       "uploaded": "2023-02-18",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.6.1",
+       "uploaded": "2023-02-19",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.6.2",
+       "uploaded": "2023-03-01",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.3.7",
+       "uploaded": "2023-04-03",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "1.0.0",
+       "uploaded": "2023-05-12",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "1.0.1",
+       "uploaded": "2023-07-27",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "1.0.2",
+       "uploaded": "2023-11-05",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "1.0.3",
+       "uploaded": "2023-12-01",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "1.0.4",
+       "uploaded": "2024-07-30",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "1.0.5",
+       "uploaded": "2025-01-18",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "1.0.6",
+       "uploaded": "2026-02-19",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "1.0.8",
+       "uploaded": "2026-04-15",
+       "status": "present",
+       "lines": [
+        "self.categories[self.category] = val"
+       ],
+       "public_option": true
+      }
+     ]
+    }
+   }
+  },
+  "DataSynthesizer": {
+   "files": {
+    "0.1.0": {
+     "file": "DataSynthesizer-0.1.0-py2.py3-none-any.whl",
+     "sha256": "5919876360c9182f8ac6084b673560ac03f3c033e5726ef2189bc33063798259"
+    },
+    "0.1.1": {
+     "file": "DataSynthesizer-0.1.1-py2.py3-none-any.whl",
+     "sha256": "71b6a585b3afa022c40cad59af700d31452299f95b34b2f2cd3740ddebc796c7"
+    },
+    "0.1.2": {
+     "file": "DataSynthesizer-0.1.2-py2.py3-none-any.whl",
+     "sha256": "6786e5e0994b83b70ef79582df85173d17af6082003b40145b69b741d20d5bf2"
+    },
+    "0.1.3": {
+     "file": "DataSynthesizer-0.1.3-py2.py3-none-any.whl",
+     "sha256": "1f01b2358565a813c3e578799cb502908e2ce6f1906681db450b338b65bff7d0"
+    },
+    "0.1.4": {
+     "file": "DataSynthesizer-0.1.4-py2.py3-none-any.whl",
+     "sha256": "b41c9e228211aa563419dbcf1d07b2288ce5f213765fd3d53fdc1aafe2308ff0"
+    },
+    "0.1.5": {
+     "file": "DataSynthesizer-0.1.5-py2.py3-none-any.whl",
+     "sha256": "ad915213ddaea44ea1bdff6c3a6950a00478593754dcd24778612ae42ddddc81"
+    },
+    "0.1.6": {
+     "file": "DataSynthesizer-0.1.6-py2.py3-none-any.whl",
+     "sha256": "4d52a72f437463cef9e773051220f4c19a557ed5b82cb416e7a00553a73160af"
+    },
+    "0.1.7": {
+     "file": "DataSynthesizer-0.1.7-py2.py3-none-any.whl",
+     "sha256": "19ef5a8cd156b2e47657fb02ad34b8aecf7b3c8ce17bce1f037e7223b77e1cf1"
+    },
+    "0.1.8": {
+     "file": "DataSynthesizer-0.1.8-py2.py3-none-any.whl",
+     "sha256": "a0658b5c4c662600c945df237b0835e83548d5d307fb24d113c855a41570c63e"
+    },
+    "0.1.9": {
+     "file": "DataSynthesizer-0.1.9-py2.py3-none-any.whl",
+     "sha256": "0e420dcf103e7749fa82d24b60c692ea4aef34347d3997f8c0dbfe97bb47dc5e"
+    },
+    "0.1.10": {
+     "file": "DataSynthesizer-0.1.10-py2.py3-none-any.whl",
+     "sha256": "07a4b1ce6b8ca701ad16e3c0d4f9fa067dac66af39fa49056862b1ba212e9a11"
+    },
+    "0.1.11": {
+     "file": "DataSynthesizer-0.1.11-py2.py3-none-any.whl",
+     "sha256": "a19c4b0818928381b68bf43c0f62ab5296a803b3798c7f0b7a4ca04f3b725f6a"
+    },
+    "0.1.12": {
+     "file": "DataSynthesizer-0.1.12-py2.py3-none-any.whl",
+     "sha256": "4358ef83c4371a12594170b2fe5d99d4b6bf2fb12d2a790b798c04452a03a818"
+    },
+    "0.1.13": {
+     "file": "DataSynthesizer-0.1.13-py2.py3-none-any.whl",
+     "sha256": "3d90b3b97c61ed08c9025a6c9bd76504394ab94a2728f8fef7bba024c2debfd4"
+    }
+   },
+   "signatures": {
+    "unique_bins": {
+     "V1": "held",
+     "versions": 14,
+     "present": 14,
+     "absent": [],
+     "no_module": [],
+     "first_present": "0.1.0",
+     "first_present_uploaded": "2020-06-12",
+     "newest": "0.1.13",
+     "newest_status": "present",
+     "change_points": [],
+     "per_version": [
+      {
+       "version": "0.1.0",
+       "uploaded": "2020-06-12",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.1",
+       "uploaded": "2020-07-05",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.2",
+       "uploaded": "2020-07-19",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.3",
+       "uploaded": "2020-09-14",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.4",
+       "uploaded": "2021-01-15",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.5",
+       "uploaded": "2021-03-11",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.6",
+       "uploaded": "2021-03-11",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.7",
+       "uploaded": "2021-04-01",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.8",
+       "uploaded": "2021-04-09",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.9",
+       "uploaded": "2021-07-18",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.10",
+       "uploaded": "2021-11-15",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.11",
+       "uploaded": "2022-04-01",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.12",
+       "uploaded": "2023-10-18",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.13",
+       "uploaded": "2023-10-18",
+       "status": "present",
+       "lines": [
+        "self.distribution_bins = self.data_dropna.unique()"
+       ],
+       "public_option": true
+      }
+     ]
+    }
+   }
+  },
+  "dpmm": {
+   "files": {
+    "0.1.1": {
+     "file": "dpmm-0.1.1-py3-none-any.whl",
+     "sha256": "b2e6e311b49eed71ad5dd78ff465294f7d64488dd39a972532a078ed74274f6c"
+    },
+    "0.1.2": {
+     "file": "dpmm-0.1.2-py3-none-any.whl",
+     "sha256": "e682d0841b91cc7637cd0e5b75bfbe2f3f2e734ec6c6342bfdee0591ab432bb5"
+    },
+    "0.1.3": {
+     "file": "dpmm-0.1.3-py3-none-any.whl",
+     "sha256": "5d61ddb3ac37de3f6136aab0c0d2b8b9746333f91849098865ceee4df4b5a1e7"
+    },
+    "0.1.4": {
+     "file": "dpmm-0.1.4-py3-none-any.whl",
+     "sha256": "7e3c022a85dc6a36b7561296283c9fd2ba4754547514a46c7648637cac0da7de"
+    },
+    "0.1.5": {
+     "file": "dpmm-0.1.5-py3-none-any.whl",
+     "sha256": "a6203818b7864598c59d9407a521aa954a97b23d3f3ae3fc2da0148c62db825d"
+    },
+    "0.1.6": {
+     "file": "dpmm-0.1.6-py3-none-any.whl",
+     "sha256": "b0312b1247beaee69ea186e238d72bf77deb592a9e708461d008396e227ebca2"
+    },
+    "0.1.7": {
+     "file": "dpmm-0.1.7-py3-none-any.whl",
+     "sha256": "371b9606b065d6bb71756351ea2943a5bdd49805d43c01319e8c4dd1d4412826"
+    },
+    "0.1.8": {
+     "file": "dpmm-0.1.8-py3-none-any.whl",
+     "sha256": "92fcef28cae38f13e664cd7e43435d8de623beb54ac5a7211ae20a315cbd58be"
+    },
+    "0.1.9": {
+     "file": "dpmm-0.1.9-py3-none-any.whl",
+     "sha256": "fbd71d26caa51733cf1d8382f140faa755d7157e7d471191fee2c4a862a2f51b"
+    }
+   },
+   "signatures": {
+    "pipeline": {
+     "V1": "held",
+     "versions": 9,
+     "present": 9,
+     "absent": [],
+     "no_module": [],
+     "first_present": "0.1.1",
+     "first_present_uploaded": "2025-06-03",
+     "newest": "0.1.9",
+     "newest_status": "present",
+     "change_points": [],
+     "per_version": [
+      {
+       "version": "0.1.1",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "categories = series.unique().tolist()"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.2",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "categories = series.unique().tolist()"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.3",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "categories = series.unique().tolist()"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.4",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "categories = series.unique().tolist()"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.5",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "categories = series.unique().tolist()"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.6",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "categories = series.unique().tolist()"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.7",
+       "uploaded": "2025-07-23",
+       "status": "present",
+       "lines": [
+        "categories = series.unique().tolist()"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.8",
+       "uploaded": "2025-08-05",
+       "status": "present",
+       "lines": [
+        "categories = series.unique().tolist()"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.9",
+       "uploaded": "2025-08-28",
+       "status": "present",
+       "lines": [
+        "categories = series.unique().tolist()"
+       ],
+       "public_option": false
+      }
+     ]
+    },
+    "model": {
+     "V1": "held",
+     "versions": 9,
+     "present": 9,
+     "absent": [],
+     "no_module": [],
+     "first_present": "0.1.1",
+     "first_present_uploaded": "2025-06-03",
+     "newest": "0.1.9",
+     "newest_status": "present",
+     "change_points": [],
+     "per_version": [
+      {
+       "version": "0.1.1",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "_domain = (df.astype(int).max(axis=0) + 1).to_dict()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.2",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "_domain = (df.astype(int).max(axis=0) + 1).to_dict()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.3",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "_domain = (df.astype(int).max(axis=0) + 1).to_dict()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.4",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "_domain = (df.astype(int).max(axis=0) + 1).to_dict()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.5",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "_domain = (df.astype(int).max(axis=0) + 1).to_dict()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.6",
+       "uploaded": "2025-06-03",
+       "status": "present",
+       "lines": [
+        "_domain = (df.astype(int).max(axis=0) + 1).to_dict()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.7",
+       "uploaded": "2025-07-23",
+       "status": "present",
+       "lines": [
+        "_domain = (df.astype(int).max(axis=0) + 1).to_dict()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.8",
+       "uploaded": "2025-08-05",
+       "status": "present",
+       "lines": [
+        "_domain = (df.astype(int).max(axis=0) + 1).to_dict()"
+       ],
+       "public_option": true
+      },
+      {
+       "version": "0.1.9",
+       "uploaded": "2025-08-28",
+       "status": "present",
+       "lines": [
+        "_domain = (df.astype(int).max(axis=0) + 1).to_dict()"
+       ],
+       "public_option": true
+      }
+     ]
+    }
+   }
+  },
+  "synthcity": {
+   "files": {
+    "0.0.1": {
+     "file": "synthcity-0.0.1-py3-none-any.whl",
+     "sha256": "a724b8339af9ae994c739cec7f7373708e594ae3424c2db620f70b28ea2446b5"
+    },
+    "0.0.2": {
+     "file": "synthcity-0.0.2-py3-none-any.whl",
+     "sha256": "6e534d156e3efbe5dec629d50aa6c39c2f01ed094a5e67e0f38c0db21f172da8"
+    },
+    "0.0.3": {
+     "file": "synthcity-0.0.3-py3-none-any.whl",
+     "sha256": "5d0c94dc6a5a06d0c37e1110032b5bccfce243b478e35f2dfbb5e4b739448bb1"
+    },
+    "0.1.1": {
+     "file": "synthcity-0.1.1-py3-none-any.whl",
+     "sha256": "f95041dd70f8d6439f70f5db4635f8f486f6f791e4779dc6d410226dc0608713"
+    },
+    "0.1.2": {
+     "file": "synthcity-0.1.2-py3-none-any.whl",
+     "sha256": "bbb2a5c54fee19cb79fa2608d034dcb19ceac70c12e96e562e5d23ae0f5f4fef"
+    },
+    "0.1.3": {
+     "file": "synthcity-0.1.3-py3-none-any.whl",
+     "sha256": "da3ebfc171b348e8d784d2969040236960b233a0071f57c1063a5c0a94d761fa"
+    },
+    "0.1.4": {
+     "file": "synthcity-0.1.4-py3-none-any.whl",
+     "sha256": "e807f876d895e71aff3c24ab2e9f687d27a455370e298aae2217ff2cfeff0de1"
+    },
+    "0.1.5": {
+     "file": "synthcity-0.1.5-py3-none-any.whl",
+     "sha256": "8e11efdaf0463fb56fda16bda5a84cb7b6d2be5c6fa6b5036b71ec204dec25d1"
+    },
+    "0.1.6": {
+     "file": "synthcity-0.1.6-py3-none-any.whl",
+     "sha256": "0fb0ead9a0c6183786299e89323676059d4ba1a8fef532824962c98aa57399c6"
+    },
+    "0.1.7": {
+     "file": "synthcity-0.1.7-py3-none-any.whl",
+     "sha256": "933255a085e5b319102b2373408b18eb62d32a7853832d71e7dcbfc9fe973d7f"
+    },
+    "0.1.8": {
+     "file": "synthcity-0.1.8-py3-none-any.whl",
+     "sha256": "d8d74ced3a89818e2162008133f753e335395a73fbe375659a210d5a1898bf5a"
+    },
+    "0.1.9": {
+     "file": "synthcity-0.1.9-py3-none-any.whl",
+     "sha256": "cdc6fc5b66311da7cce1160f10f78979cc1c20cc33d418a93cdc1badb7d12d97"
+    },
+    "0.2.1": {
+     "file": "synthcity-0.2.1-py3-none-any.whl",
+     "sha256": "514d80f7bb98c535522ab90d168beaec7f380524938aee208fe18fd5398f3e12"
+    },
+    "0.2.2": {
+     "file": "synthcity-0.2.2-py3-none-any.whl",
+     "sha256": "5df456e00430ffba7777a25a6ec0855863f6e4c27c21f1016e8349b84c28a0aa"
+    },
+    "0.2.3": {
+     "file": "synthcity-0.2.3-py3-none-any.whl",
+     "sha256": "a8558ef8502db5afea7ddd7932bb58c0f9c474246cb3f4066287929ed1c1e00a"
+    },
+    "0.2.4": {
+     "file": "synthcity-0.2.4-py3-none-any.whl",
+     "sha256": "424448d420331743458bf63558a06a5fbefbad19392718cd0a755d4a4878476c"
+    },
+    "0.2.5": {
+     "file": "synthcity-0.2.5-py3-none-any.whl",
+     "sha256": "f98a8dec16c2e3c02f675e929e5222a44366f011b54eac4c6342d15529177c86"
+    },
+    "0.2.6": {
+     "file": "synthcity-0.2.6-py3-none-any.whl",
+     "sha256": "be8f9e59909df8a93c0df08f75d50de489ae231f9797a6ba0fc410344db6f8a6"
+    },
+    "0.2.7": {
+     "file": "synthcity-0.2.7-py3-none-any.whl",
+     "sha256": "9abfe684c0ffc42e7f06d9c316aaa38935ace8c9f91b7849b60fcd6bf6ab7c53"
+    },
+    "0.2.8": {
+     "file": "synthcity-0.2.8-py3-none-any.whl",
+     "sha256": "f7a3478266c51a63877b1af37816ad433993bf949a369e51bf2d6f43aa87d7b6"
+    },
+    "0.2.9": {
+     "file": "synthcity-0.2.9-py3-none-any.whl",
+     "sha256": "c45f92af99e2763988fda94674dbafbb2aa09eb13b2e34aafa99e48241abac12"
+    },
+    "0.2.10": {
+     "file": "synthcity-0.2.10-py3-none-any.whl",
+     "sha256": "38ed176e190f1d8fca8299ae1f9b9d44498e33501fc0f1ea90ae55f56a473a1f"
+    },
+    "0.2.11": {
+     "file": "synthcity-0.2.11-py3-none-any.whl",
+     "sha256": "c85b5dea379d648a1b69a01aaa4238aa187ce6ae564afe08fa374601651d2a12"
+    },
+    "0.2.12": {
+     "file": "synthcity-0.2.12-py3-none-any.whl",
+     "sha256": "7421a1f98d76f302967f32274b552323e9d63db0419fb652ac978fe96e860b3b"
+    }
+   },
+   "signatures": {
+    "privbayes": {
+     "V1": "held",
+     "versions": 24,
+     "present": 21,
+     "absent": [],
+     "no_module": [
+      "0.0.1",
+      "0.0.2",
+      "0.0.3"
+     ],
+     "first_present": "0.1.1",
+     "first_present_uploaded": "2023-01-11",
+     "newest": "0.2.12",
+     "newest_status": "present",
+     "change_points": [
+      {
+       "before": "0.0.3",
+       "after": "0.1.1",
+       "before_lines": [],
+       "after_lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "before_status": "no module",
+       "after_status": "present"
+      }
+     ],
+     "per_version": [
+      {
+       "version": "0.0.1",
+       "uploaded": "2022-12-17",
+       "status": "no module",
+       "lines": [],
+       "public_option": false
+      },
+      {
+       "version": "0.0.2",
+       "uploaded": "2023-01-08",
+       "status": "no module",
+       "lines": [],
+       "public_option": false
+      },
+      {
+       "version": "0.0.3",
+       "uploaded": "2023-01-08",
+       "status": "no module",
+       "lines": [],
+       "public_option": false
+      },
+      {
+       "version": "0.1.1",
+       "uploaded": "2023-01-11",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.2",
+       "uploaded": "2023-01-11",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.3",
+       "uploaded": "2023-01-12",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.4",
+       "uploaded": "2023-01-17",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.5",
+       "uploaded": "2023-01-17",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.6",
+       "uploaded": "2023-01-19",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.7",
+       "uploaded": "2023-01-20",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.8",
+       "uploaded": "2023-01-20",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.1.9",
+       "uploaded": "2023-01-25",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.1",
+       "uploaded": "2023-02-27",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.2",
+       "uploaded": "2023-03-06",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.3",
+       "uploaded": "2023-03-15",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.4",
+       "uploaded": "2023-03-24",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.5",
+       "uploaded": "2023-04-04",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.6",
+       "uploaded": "2023-04-27",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.7",
+       "uploaded": "2023-08-15",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.8",
+       "uploaded": "2023-09-06",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.9",
+       "uploaded": "2023-09-12",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.10",
+       "uploaded": "2024-03-01",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.11",
+       "uploaded": "2024-09-04",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      },
+      {
+       "version": "0.2.12",
+       "uploaded": "2025-05-08",
+       "status": "present",
+       "lines": [
+        "\"model\": LabelEncoder().fit(data[col]),"
+       ],
+       "public_option": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

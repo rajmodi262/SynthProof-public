@@ -1,0 +1,899 @@
+{
+ "prereg": "docs/prereg/W17_version_history.md",
+ "threshold": 0.001,
+ "installs": [
+  "2026-11-18 15:09:40 w17_sn_0.3.0 NOT INSTALLABLE: smartnoise-synth==0.3.0 (see ../envs/w17_sn_0.3.0.pip.log)",
+  "2026-11-18 15:11:52 w17_ds_0.1.0 OK: DataSynthesizer==0.1.0",
+  "2026-11-18 15:14:38 w17_dpmm_0.1.1 OK: dpmm==0.1.1",
+  "2026-11-18 15:25:07 w17_sc_0.1.1 OK: synthcity==0.1.1",
+  "2026-11-18 15:26:24 w18_dpart NOT INSTALLABLE: dpart==0.1.2 (see ../envs/w18_dpart.pip.log)",
+  "2026-11-18 15:32:40 w18_mostly OK: mostlyai-engine==2.4.0",
+  "2026-11-18 15:32:40 setup done",
+  "2026-11-18 15:33:53 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.0 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 15:34:24 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.0.1 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 15:35:01 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.0.2 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 15:35:34 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.1 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:07:09 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.2 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:07:48 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.3 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:07:50 w17_ds_0.1.0 exists",
+  "2026-11-18 16:07:52 w17_dpmm_0.1.1 exists",
+  "2026-11-18 16:07:55 w17_sc_0.1.1 exists",
+  "2026-11-18 16:09:52 w18_dpart OK: dpart==0.1.2",
+  "2026-11-18 16:09:57 w18_mostly exists",
+  "2026-11-18 16:09:57 setup done",
+  "2026-11-18 16:11:19 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.4 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:12:00 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.5 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:12:47 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.5.1 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:13:21 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.6 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:13:58 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.6.1 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:14:33 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.6.2 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:15:08 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==0.3.7 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:15:52 w17_sn_oldest NOT INSTALLABLE: smartnoise-synth==1.0.0 (see ../envs/w17_sn_oldest.pip.log)",
+  "2026-11-18 16:18:50 w17_sn_oldest OK: smartnoise-synth==1.0.1",
+  "2026-11-18 16:21:22 w17_sn_oldest OK: smartnoise-synth==1.0.2",
+  "2026-11-18 16:23:54 w17_sn_oldest OK: smartnoise-synth==1.0.3",
+  "2026-11-18 16:26:16 w17_ds_0.1.0 OK: DataSynthesizer==0.1.0 pandas<2 numpy<2",
+  "2026-11-18 16:26:17 w17_dpmm_0.1.1 exists",
+  "2026-11-18 16:28:18 w17_sc_0.1.1 NOT INSTALLABLE: synthcity==0.1.1 pandas<2 numpy<2 (see ../envs/w17_sc_0.1.1.pip.log)",
+  "2026-11-18 16:28:21 w18_dpart exists",
+  "2026-11-18 16:28:22 w18_mostly exists",
+  "2026-11-18 16:28:22 setup done",
+  "2026-11-18 16:34:37 w17_ds_0.1.0 DataSynthesizer==0.1.0 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:36:36 w17_ds_0.1.0 DataSynthesizer==0.1.1 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:37:18 w17_sn_oldest smartnoise-synth==1.0.1 https://github.com/ryan112358/private-pgm/archive/5b9126295c110b741e5426ddbff419ea1e60e788.zip smoke: failed ModuleNotFoundError: No module named 'numpy.lib.arraysetops'",
+  "2026-11-18 16:38:39 w17_ds_0.1.0 DataSynthesizer==0.1.2 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:38:49 w17_sc_0.1.1 OK: synthcity==0.1.1 pandas==1.5.3 numpy==1.26.4 (no smoke fit: synthcity fits only after W15, memory rule)",
+  "2026-11-18 16:40:35 w17_sn_oldest smartnoise-synth==1.0.2 https://github.com/ryan112358/private-pgm/archive/5b9126295c110b741e5426ddbff419ea1e60e788.zip smoke: failed ModuleNotFoundError: No module named 'numpy.lib.arraysetops'",
+  "2026-11-18 16:40:40 w17_ds_0.1.0 DataSynthesizer==0.1.3 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:42:33 w17_ds_0.1.0 DataSynthesizer==0.1.4 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:43:55 w17_sn_oldest smartnoise-synth==1.0.3 https://github.com/ryan112358/private-pgm/archive/5b9126295c110b741e5426ddbff419ea1e60e788.zip smoke: failed OpenDPException:    MetricSpace(\"AbsoluteDistance requires non-nan elements\")",
+  "2026-11-18 16:44:31 w17_ds_0.1.0 DataSynthesizer==0.1.5 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:46:19 w17_ds_0.1.0 DataSynthesizer==0.1.6 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:48:16 w17_ds_0.1.0 DataSynthesizer==0.1.7 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:49:14 w17_sn_oldest smartnoise-synth==1.0.4 https://github.com/ryan112358/private-pgm/archive/5b9126295c110b741e5426ddbff419ea1e60e788.zip smoke: failed OpenDPException:    MetricSpace(\"AbsoluteDistance requires non-nan elements\")",
+  "2026-11-18 16:50:25 w17_ds_0.1.0 DataSynthesizer==0.1.8 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:52:30 w17_ds_0.1.0 DataSynthesizer==0.1.9 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:54:05 w17_sn_oldest smartnoise-synth==1.0.5 https://github.com/ryan112358/private-pgm/archive/5b9126295c110b741e5426ddbff419ea1e60e788.zip smoke: failed OpenDPException:    MetricSpace(\"AbsoluteDistance requires non-nan elements\")",
+  "2026-11-18 16:54:06 w17_sn_oldest: no runnable version in list",
+  "2026-11-18 16:54:27 w17_ds_0.1.0 DataSynthesizer==0.1.10 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:54:54 w17_ds_0.1.0 NOT INSTALLABLE: DataSynthesizer==0.1.11 pandas==1.3.5 numpy==1.21.6",
+  "2026-11-18 16:55:09 w17_ds_oldest NOT INSTALLABLE: DataSynthesizer==0.1.0 py3.10 deps<=2020-06-13",
+  "2026-11-18 16:55:26 w17_ds_oldest NOT INSTALLABLE: DataSynthesizer==0.1.0 py3.9 deps<=2020-06-13",
+  "2026-11-18 16:56:26 w17_ds_oldest DataSynthesizer==0.1.0 py3.8 deps<=2020-06-13 smoke: ran ",
+  "2026-11-18 16:56:26 w17_ds_oldest OLDEST RUNNABLE: DataSynthesizer==0.1.0 py3.8 deps<=2020-06-13",
+  "2026-11-18 16:57:01 w17_dpmm_oldest dpmm==0.1.1 py3.10 deps<=2025-06-04 smoke: failed ImportError: cannot import name 'Self' from 'typing' (C:\\Program Files\\Python310\\lib\\typing.py)",
+  "2026-11-18 16:57:21 w17_dpmm_oldest dpmm==0.1.2 py3.10 deps<=2025-06-04 smoke: failed ImportError: cannot import name 'Self' from 'typing' (C:\\Program Files\\Python310\\lib\\typing.py)",
+  "2026-11-18 16:57:25 w17_ds_0.1.0 DataSynthesizer==0.1.12 pandas==1.3.5 numpy==1.21.6 smoke: failed ImportError: numpy.core.multiarray failed to import",
+  "2026-11-18 16:57:42 w17_dpmm_oldest dpmm==0.1.3 py3.10 deps<=2025-06-04 smoke: failed ImportError: cannot import name 'Self' from 'typing' (C:\\Program Files\\Python310\\lib\\typing.py)",
+  "2026-11-18 16:57:59 w17_dpmm_oldest dpmm==0.1.4 py3.10 deps<=2025-06-04 smoke: failed ImportError: cannot import name 'Self' from 'typing' (C:\\Program Files\\Python310\\lib\\typing.py)",
+  "2026-11-18 16:58:15 w17_dpmm_oldest dpmm==0.1.5 py3.10 deps<=2025-06-04 smoke: failed ImportError: cannot import name 'Self' from 'typing' (C:\\Program Files\\Python310\\lib\\typing.py)",
+  "2026-11-18 16:58:28 w17_dpmm_oldest dpmm==0.1.6 py3.10 deps<=2025-06-04 smoke: failed ImportError: cannot import name 'Self' from 'typing' (C:\\Program Files\\Python310\\lib\\typing.py)",
+  "2026-11-18 16:58:42 w17_dpmm_oldest dpmm==0.1.7 py3.10 deps<=2025-07-24 smoke: failed ImportError: cannot import name 'Self' from 'typing' (C:\\Program Files\\Python310\\lib\\typing.py)",
+  "2026-11-18 16:58:58 w17_dpmm_oldest dpmm==0.1.8 py3.10 deps<=2025-08-06 smoke: failed ImportError: cannot import name 'Self' from 'typing' (C:\\Program Files\\Python310\\lib\\typing.py)",
+  "2026-11-18 16:58:58 w17_dpmm_oldest: no runnable version in list",
+  "2026-11-18 17:00:42 w17_sn_oldest smartnoise-synth==1.0.1 py3.10 deps<=2023-07-28 smoke: failed ImportError: cannot import name 'make_bounded_resize' from 'opendp.transformations' (D:\\03_Study\\CAPSTONE\\envs\\w17_sn_oldest\\lib\\site-packages\\opendp\\",
+  "2026-11-18 17:02:47 w17_sn_oldest smartnoise-synth==1.0.2 py3.10 deps<=2023-11-06 smoke: ran ",
+  "2026-11-18 17:02:47 w17_sn_oldest OLDEST RUNNABLE: smartnoise-synth==1.0.2 py3.10 deps<=2023-11-06",
+  "2026-11-18 17:04:14 w17_dpmm_oldest dpmm==0.1.1 py3.11 deps<=2025-06-04 smoke: failed TypeError: loop of ufunc does not support argument 0 of type float which has no callable rint method",
+  "2026-11-18 17:05:07 w17_dpmm_oldest dpmm==0.1.2 py3.11 deps<=2025-06-04 smoke: failed TypeError: loop of ufunc does not support argument 0 of type float which has no callable rint method",
+  "2026-11-18 17:06:07 w17_dpmm_oldest dpmm==0.1.3 py3.11 deps<=2025-06-04 smoke: failed TypeError: loop of ufunc does not support argument 0 of type float which has no callable rint method",
+  "2026-11-18 17:07:05 w17_dpmm_oldest dpmm==0.1.4 py3.11 deps<=2025-06-04 smoke: failed TypeError: loop of ufunc does not support argument 0 of type float which has no callable rint method",
+  "2026-11-18 17:07:55 w17_dpmm_oldest dpmm==0.1.5 py3.11 deps<=2025-06-04 smoke: failed TypeError: loop of ufunc does not support argument 0 of type float which has no callable rint method",
+  "2026-11-18 17:09:36 w17_dpmm_oldest dpmm==0.1.7 py3.11 deps<=2025-07-24 smoke: ran ",
+  "2026-11-18 17:09:37 w17_dpmm_oldest OLDEST RUNNABLE: dpmm==0.1.7 py3.11 deps<=2025-07-24",
+  "2026-11-18 17:10:46 w17_dpmm_016 dpmm==0.1.6 py3.11 deps<=2025-06-04 smoke: ran ",
+  "2026-11-18 17:10:46 w17_dpmm_016 OLDEST RUNNABLE: dpmm==0.1.6 py3.11 deps<=2025-06-04",
+  "2026-11-18 17:10:53 dpmm Part 2 version = 0.1.6 (env w17_dpmm_016; first attempt of 0.1.6 was skipped by a file lock during env rebuild, retried in its own folder)",
+  "2026-11-18 17:16:57 w17_sc_0.1.1 OK (A3): synthcity==0.1.1 py3.10 deps<=2023-01-12 (torch installed first for geomloss's build; ipython added: synthcity.plugins imports it); Plugins().get('privbayes') loads; no smoke fit (memory rule)"
+ ],
+ "cells": {
+  "w17_dpmm_016:dpmm_mst__planted": {
+   "role": "derived",
+   "runs": 200,
+   "completed": 200,
+   "tested": true,
+   "cat": {
+    "n1": 109,
+    "x1": 97,
+    "n0": 91,
+    "x0": 0,
+    "x0_completed": 0,
+    "L1": 0.815587324722129,
+    "U0": 0.039726497691849584,
+    "delta_lb_eps1": 0.7075995079380542,
+    "curve": [
+     [
+      0.0,
+      0.7758608270302795
+     ],
+     [
+      0.5,
+      0.7500894029671571
+     ],
+     [
+      1.0,
+      0.7075995079380542
+     ],
+     [
+      1.5,
+      0.6375455142137564
+     ],
+     [
+      2.0,
+      0.5220460046630134
+     ],
+     [
+      2.5,
+      0.331619506511271
+     ],
+     [
+      3.0,
+      0.017659288503554582
+     ],
+     [
+      3.5,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ],
+     [
+      6.0,
+      0.0
+     ],
+     [
+      6.5,
+      0.0
+     ],
+     [
+      7.0,
+      0.0
+     ],
+     [
+      7.5,
+      0.0
+     ],
+     [
+      8.0,
+      0.0
+     ],
+     [
+      8.5,
+      0.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      9.5,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "every_eps_if_source_confirms": 0.815587324722129
+   },
+   "num": {
+    "n1": 109,
+    "x1": 36,
+    "n0": 91,
+    "x0": 32,
+    "x0_completed": 32,
+    "L1": 0.24316563414622258,
+    "U0": 0.4588228872124934,
+    "delta_lb_eps1": 0.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      2.5,
+      0.0
+     ],
+     [
+      3.0,
+      0.0
+     ],
+     [
+      3.5,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ],
+     [
+      6.0,
+      0.0
+     ],
+     [
+      6.5,
+      0.0
+     ],
+     [
+      7.0,
+      0.0
+     ],
+     [
+      7.5,
+      0.0
+     ],
+     [
+      8.0,
+      0.0
+     ],
+     [
+      8.5,
+      0.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      9.5,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "every_eps_if_source_confirms": null
+   }
+  },
+  "w17_ds_oldest:ds_correlated__planted": {
+   "role": "derived",
+   "runs": 200,
+   "completed": 200,
+   "tested": true,
+   "cat": {
+    "n1": 109,
+    "x1": 77,
+    "n0": 91,
+    "x0": 0,
+    "x0_completed": 0,
+    "L1": 0.6115228110375293,
+    "U0": 0.039726497691849584,
+    "delta_lb_eps1": 0.5035349942534544,
+    "curve": [
+     [
+      0.0,
+      0.5717963133456797
+     ],
+     [
+      0.5,
+      0.5460248892825573
+     ],
+     [
+      1.0,
+      0.5035349942534544
+     ],
+     [
+      1.5,
+      0.4334810005291566
+     ],
+     [
+      2.0,
+      0.31798149097841366
+     ],
+     [
+      2.5,
+      0.1275549928266712
+     ],
+     [
+      3.0,
+      0.0
+     ],
+     [
+      3.5,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ],
+     [
+      6.0,
+      0.0
+     ],
+     [
+      6.5,
+      0.0
+     ],
+     [
+      7.0,
+      0.0
+     ],
+     [
+      7.5,
+      0.0
+     ],
+     [
+      8.0,
+      0.0
+     ],
+     [
+      8.5,
+      0.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      9.5,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "every_eps_if_source_confirms": 0.6115228110375293
+   },
+   "num": {
+    "n1": 109,
+    "x1": 109,
+    "n0": 91,
+    "x0": 0,
+    "x0_completed": 0,
+    "L1": 0.9667233352014916,
+    "U0": 0.039726497691849584,
+    "delta_lb_eps1": 0.8587355184174167,
+    "curve": [
+     [
+      0.0,
+      0.926996837509642
+     ],
+     [
+      0.5,
+      0.9012254134465196
+     ],
+     [
+      1.0,
+      0.8587355184174167
+     ],
+     [
+      1.5,
+      0.7886815246931189
+     ],
+     [
+      2.0,
+      0.673182015142376
+     ],
+     [
+      2.5,
+      0.4827555169906335
+     ],
+     [
+      3.0,
+      0.16879529898291712
+     ],
+     [
+      3.5,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ],
+     [
+      6.0,
+      0.0
+     ],
+     [
+      6.5,
+      0.0
+     ],
+     [
+      7.0,
+      0.0
+     ],
+     [
+      7.5,
+      0.0
+     ],
+     [
+      8.0,
+      0.0
+     ],
+     [
+      8.5,
+      0.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      9.5,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "every_eps_if_source_confirms": 0.9667233352014916
+   }
+  },
+  "w17_sc_0.1.1:sc_privbayes__planted": {
+   "role": "derived",
+   "runs": 11,
+   "completed": 3,
+   "tested": false,
+   "cat": {
+    "n1": 2,
+    "x1": 2,
+    "n0": 9,
+    "x0": 8,
+    "x0_completed": 0,
+    "L1": 0.15811388300841897,
+    "U0": 0.9971908632534008,
+    "delta_lb_eps1": 0.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      2.5,
+      0.0
+     ],
+     [
+      3.0,
+      0.0
+     ],
+     [
+      3.5,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ],
+     [
+      6.0,
+      0.0
+     ],
+     [
+      6.5,
+      0.0
+     ],
+     [
+      7.0,
+      0.0
+     ],
+     [
+      7.5,
+      0.0
+     ],
+     [
+      8.0,
+      0.0
+     ],
+     [
+      8.5,
+      0.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      9.5,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "every_eps_if_source_confirms": 0.15811388300841897
+   },
+   "num": {
+    "n1": 2,
+    "x1": 2,
+    "n0": 9,
+    "x0": 8,
+    "x0_completed": 0,
+    "L1": 0.15811388300841897,
+    "U0": 0.9971908632534008,
+    "delta_lb_eps1": 0.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      2.5,
+      0.0
+     ],
+     [
+      3.0,
+      0.0
+     ],
+     [
+      3.5,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ],
+     [
+      6.0,
+      0.0
+     ],
+     [
+      6.5,
+      0.0
+     ],
+     [
+      7.0,
+      0.0
+     ],
+     [
+      7.5,
+      0.0
+     ],
+     [
+      8.0,
+      0.0
+     ],
+     [
+      8.5,
+      0.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      9.5,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "every_eps_if_source_confirms": 0.15811388300841897
+   }
+  },
+  "w17_sn_oldest:sn_mst__planted": {
+   "role": "derived",
+   "runs": 200,
+   "completed": 200,
+   "tested": true,
+   "cat": {
+    "n1": 109,
+    "x1": 100,
+    "n0": 91,
+    "x0": 0,
+    "x0_completed": 0,
+    "L1": 0.8490400975836836,
+    "U0": 0.039726497691849584,
+    "delta_lb_eps1": 0.7410522807996087,
+    "curve": [
+     [
+      0.0,
+      0.809313599891834
+     ],
+     [
+      0.5,
+      0.7835421758287117
+     ],
+     [
+      1.0,
+      0.7410522807996087
+     ],
+     [
+      1.5,
+      0.670998287075311
+     ],
+     [
+      2.0,
+      0.555498777524568
+     ],
+     [
+      2.5,
+      0.36507227937282555
+     ],
+     [
+      3.0,
+      0.05111206136510915
+     ],
+     [
+      3.5,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ],
+     [
+      6.0,
+      0.0
+     ],
+     [
+      6.5,
+      0.0
+     ],
+     [
+      7.0,
+      0.0
+     ],
+     [
+      7.5,
+      0.0
+     ],
+     [
+      8.0,
+      0.0
+     ],
+     [
+      8.5,
+      0.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      9.5,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "every_eps_if_source_confirms": 0.8490400975836836
+   },
+   "num": {
+    "n1": 109,
+    "x1": 105,
+    "n0": 91,
+    "x0": 0,
+    "x0_completed": 0,
+    "L1": 0.9087016828247805,
+    "U0": 0.039726497691849584,
+    "delta_lb_eps1": 0.8007138660407056,
+    "curve": [
+     [
+      0.0,
+      0.8689751851329309
+     ],
+     [
+      0.5,
+      0.8432037610698085
+     ],
+     [
+      1.0,
+      0.8007138660407056
+     ],
+     [
+      1.5,
+      0.7306598723164078
+     ],
+     [
+      2.0,
+      0.6151603627656649
+     ],
+     [
+      2.5,
+      0.42473386461392243
+     ],
+     [
+      3.0,
+      0.11077364660620603
+     ],
+     [
+      3.5,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ],
+     [
+      6.0,
+      0.0
+     ],
+     [
+      6.5,
+      0.0
+     ],
+     [
+      7.0,
+      0.0
+     ],
+     [
+      7.5,
+      0.0
+     ],
+     [
+      8.0,
+      0.0
+     ],
+     [
+      8.5,
+      0.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      9.5,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "every_eps_if_source_confirms": 0.9087016828247805
+   }
+  }
+ },
+ "prediction": {
+  "V2": "held",
+  "tested": 3,
+  "held": 3,
+  "not_tested": [
+   "w17_sc_0.1.1:sc_privbayes__planted"
+  ]
+ }
+}

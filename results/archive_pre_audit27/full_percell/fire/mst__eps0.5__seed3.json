@@ -1,0 +1,82 @@
+{
+  "dataset": "fire",
+  "dataset_label": "SF Fire Calls (Annamalai '24, McKenna/AIM '22)",
+  "n_rows": 305119,
+  "mechanisms": [
+    "mst"
+  ],
+  "eps_grid": [
+    0.5
+  ],
+  "seeds": [
+    3
+  ],
+  "reduced_run": true,
+  "full_dataset": true,
+  "target_col": "als_unit",
+  "corr_cols": [
+    "call_type_group",
+    "priority",
+    "battalion"
+  ],
+  "true_correlation": 0.051670586895251495,
+  "utility_measured_on": "clean_fit",
+  "elapsed_seconds": 89.6,
+  "cells": [
+    {
+      "dataset": "sf_fire_calls",
+      "mechanism": "mst",
+      "target_eps": 0.5,
+      "seeds": 1,
+      "proved_eps": {
+        "mean": 0.37719285201287456,
+        "lo": 0.37719285201287456,
+        "hi": 0.37719285201287456,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audited_eps": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audit_p": {
+        "mean": 0.6505582861899971,
+        "lo": 0.6505582861899971,
+        "hi": 0.6505582861899971,
+        "sd": 0.0,
+        "n": 1
+      },
+      "tstr_f1": {
+        "mean": 0.6425060138325414,
+        "lo": 0.6425060138325414,
+        "hi": 0.6425060138325414,
+        "sd": 0.0,
+        "n": 1
+      },
+      "trtr_f1": {
+        "mean": 0.665274036581782,
+        "lo": 0.665274036581782,
+        "hi": 0.665274036581782,
+        "sd": 0.0,
+        "n": 1
+      },
+      "mia_auc": {
+        "mean": 0.5,
+        "lo": 0.5,
+        "hi": 0.5,
+        "sd": 0.0,
+        "n": 1
+      },
+      "correlation_error": {
+        "mean": 0.07301132359066774,
+        "lo": 0.07301132359066774,
+        "hi": 0.07301132359066774,
+        "sd": 0.0,
+        "n": 1
+      }
+    }
+  ]
+}

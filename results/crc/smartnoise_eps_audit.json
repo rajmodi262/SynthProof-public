@@ -1,0 +1,244 @@
+{
+ "what": "W14f: membership test against the smartnoise-synth MST default path",
+ "prereg": "docs/prereg/W14f_smartnoise_eps_audit.md",
+ "prereg_sha256": "30dda7ea6b65640c11496a9e4a39ff520311967dc5cfc09c2b68731c64687c12",
+ "archive_sha256": "c32803acee479d1b2682856e54b43b0aaecf186bcc2a22fbfc8d9aeb3c408d45",
+ "smartnoise_synth": "1.0.8",
+ "mbi": "1.1.0",
+ "pandas": "2.3.3",
+ "numpy": "2.4.6",
+ "python": "3.11.4",
+ "columns": [
+  "AGEP",
+  "SEX",
+  "PINCP",
+  "POVPIP",
+  "WGTP"
+ ],
+ "rows_in_table": 7634,
+ "targets": [
+  {
+   "value": 1341000.0,
+   "row": 4561
+  },
+  {
+   "value": 77400.0,
+   "row": 5922
+  },
+  {
+   "value": 631300.0,
+   "row": 1469
+  },
+  {
+   "value": 33800.0,
+   "row": 6341
+  },
+  {
+   "value": 650800.0,
+   "row": 2362
+  }
+ ],
+ "main_arm_runs_halved": false,
+ "fits_on_disk": 2400,
+ "arms": [
+  {
+   "arm": "default",
+   "stated_epsilon": 1.0,
+   "preprocessor_eps": 0.3,
+   "runs_per_cell_planned": 100,
+   "failed_fits": 0,
+   "per_target": [
+    {
+     "target": 0,
+     "value": 1341000.0,
+     "n_in": 100,
+     "x_in": 89,
+     "n_out": 100,
+     "x_out": 0
+    },
+    {
+     "target": 1,
+     "value": 77400.0,
+     "n_in": 100,
+     "x_in": 94,
+     "n_out": 100,
+     "x_out": 0
+    },
+    {
+     "target": 2,
+     "value": 631300.0,
+     "n_in": 100,
+     "x_in": 92,
+     "n_out": 100,
+     "x_out": 0
+    },
+    {
+     "target": 3,
+     "value": 33800.0,
+     "n_in": 100,
+     "x_in": 89,
+     "n_out": 100,
+     "x_out": 0
+    },
+    {
+     "target": 4,
+     "value": 650800.0,
+     "n_in": 100,
+     "x_in": 90,
+     "n_out": 100,
+     "x_out": 0
+    }
+   ],
+   "n_in": 500,
+   "x_in": 454,
+   "n_out": 500,
+   "x_out": 0,
+   "rate_in": 0.908,
+   "rate_out": 0.0,
+   "p_in_lo": 0.8791929673892575,
+   "p_out_hi": 0.007350610051907784,
+   "delta_bound_at_stated_eps": 0.8592119376570682,
+   "eps_lb": 4.784209720010615,
+   "eps_lb_ceiling": 4.91296196889216,
+   "delta_for_eps_lb": 1e-05,
+   "target_value_absent_from_categories_in_every_out_run": true,
+   "structural_delta_bound": 0.8791929673892575
+  },
+  {
+   "arm": "default",
+   "stated_epsilon": 10.0,
+   "preprocessor_eps": 3.0,
+   "runs_per_cell_planned": 100,
+   "failed_fits": 0,
+   "per_target": [
+    {
+     "target": 0,
+     "value": 1341000.0,
+     "n_in": 100,
+     "x_in": 81,
+     "n_out": 100,
+     "x_out": 0
+    },
+    {
+     "target": 1,
+     "value": 77400.0,
+     "n_in": 100,
+     "x_in": 68,
+     "n_out": 100,
+     "x_out": 0
+    },
+    {
+     "target": 2,
+     "value": 631300.0,
+     "n_in": 100,
+     "x_in": 70,
+     "n_out": 100,
+     "x_out": 0
+    },
+    {
+     "target": 3,
+     "value": 33800.0,
+     "n_in": 100,
+     "x_in": 83,
+     "n_out": 100,
+     "x_out": 0
+    },
+    {
+     "target": 4,
+     "value": 650800.0,
+     "n_in": 100,
+     "x_in": 70,
+     "n_out": 100,
+     "x_out": 0
+    }
+   ],
+   "n_in": 500,
+   "x_in": 372,
+   "n_out": 500,
+   "x_out": 0,
+   "rate_in": 0.744,
+   "rate_out": 0.0,
+   "p_in_lo": 0.7033729897312782,
+   "p_out_hi": 0.007350610051907784,
+   "delta_bound_at_stated_eps": -161.20458788957797,
+   "eps_lb": 4.561089792367794,
+   "eps_lb_ceiling": 4.91296196889216,
+   "delta_for_eps_lb": 1e-05,
+   "target_value_absent_from_categories_in_every_out_run": true,
+   "structural_delta_bound": 0.7033729897312782
+  },
+  {
+   "arm": "fix",
+   "stated_epsilon": 1.0,
+   "preprocessor_eps": 0.0,
+   "runs_per_cell_planned": 40,
+   "failed_fits": 0,
+   "per_target": [
+    {
+     "target": 0,
+     "value": 1341000.0,
+     "n_in": 40,
+     "x_in": 0,
+     "n_out": 40,
+     "x_out": 0
+    },
+    {
+     "target": 1,
+     "value": 77400.0,
+     "n_in": 40,
+     "x_in": 0,
+     "n_out": 40,
+     "x_out": 0
+    },
+    {
+     "target": 2,
+     "value": 631300.0,
+     "n_in": 40,
+     "x_in": 0,
+     "n_out": 40,
+     "x_out": 0
+    },
+    {
+     "target": 3,
+     "value": 33800.0,
+     "n_in": 40,
+     "x_in": 0,
+     "n_out": 40,
+     "x_out": 0
+    },
+    {
+     "target": 4,
+     "value": 650800.0,
+     "n_in": 40,
+     "x_in": 0,
+     "n_out": 40,
+     "x_out": 0
+    }
+   ],
+   "n_in": 200,
+   "x_in": 0,
+   "n_out": 200,
+   "x_out": 0,
+   "rate_in": 0.0,
+   "rate_out": 0.0,
+   "p_in_lo": 0.0,
+   "p_out_hi": 0.018275340355136237,
+   "delta_bound_at_stated_eps": -0.04967752559627111,
+   "eps_lb": 0.0,
+   "eps_lb_ceiling": 4.002192649385658,
+   "delta_for_eps_lb": 1e-05,
+   "target_value_absent_from_categories_in_every_out_run": null,
+   "structural_delta_bound": null
+  }
+ ],
+ "predictions": {
+  "P1": "held",
+  "P2": "held",
+  "P3": "held",
+  "P4": "held",
+  "P5": "held",
+  "P6_eps1": "held",
+  "P6_eps10": "not testable",
+  "P7": "held"
+ }
+}

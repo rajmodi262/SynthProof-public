@@ -1,0 +1,90 @@
+{
+  "dataset": "acs",
+  "dataset_label": "ACSIncome (CA 2018)",
+  "n_rows": 195665,
+  "mechanisms": [
+    "aim"
+  ],
+  "eps_grid": [
+    4.0
+  ],
+  "seeds": [
+    3
+  ],
+  "reduced_run": true,
+  "full_dataset": true,
+  "target_col": "income",
+  "corr_cols": [
+    "AGEP",
+    "WKHP"
+  ],
+  "true_correlation": 0.07415471371972693,
+  "utility_measured_on": "clean_fit",
+  "elapsed_seconds": 282.0,
+  "cells": [
+    {
+      "dataset": "acs_income_CA2018",
+      "mechanism": "aim",
+      "target_eps": 4.0,
+      "seeds": 1,
+      "proved_eps": {
+        "mean": 3.201143027606534,
+        "lo": 3.201143027606534,
+        "hi": 3.201143027606534,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audited_eps": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "sd": 0.0,
+        "n": 1
+      },
+      "audit_p": {
+        "mean": 0.0775009520016303,
+        "lo": 0.0775009520016303,
+        "hi": 0.0775009520016303,
+        "sd": 0.0,
+        "n": 1
+      },
+      "tstr_f1": {
+        "mean": 0.46300395379436815,
+        "lo": 0.46300395379436815,
+        "hi": 0.46300395379436815,
+        "sd": 0.0,
+        "n": 1
+      },
+      "trtr_f1": {
+        "mean": 0.7601050049970406,
+        "lo": 0.7601050049970406,
+        "hi": 0.7601050049970406,
+        "sd": 0.0,
+        "n": 1
+      },
+      "mia_auc": {
+        "mean": 0.49158124999999997,
+        "lo": 0.49158124999999997,
+        "hi": 0.49158124999999997,
+        "sd": 0.0,
+        "n": 1
+      },
+      "correlation_error": {
+        "mean": 0.07286818600530524,
+        "lo": 0.07286818600530524,
+        "hi": 0.07286818600530524,
+        "sd": 0.0,
+        "n": 1
+      }
+    }
+  ],
+  "fingerprint": {
+    "dataset": "acs_income",
+    "state": "CA",
+    "year": "2018",
+    "rows_raw": 378817,
+    "rows_after_task_filter": 195665,
+    "rows_used": 195665,
+    "content_sha256": "c6923000641437be757a54b891e297fb6ac55c5cbcfb8cbb5b81cadc5b1ae291"
+  }
+}

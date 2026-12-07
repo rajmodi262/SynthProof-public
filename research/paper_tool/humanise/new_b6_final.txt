@@ -1,0 +1,18 @@
+Clever AI output (Chrome, 24 Nov) corrected by hand against new_b6_orig.txt. Errors fixed: P1 dropped "maintainers";
+P3 "how often the canary is included" (wrong: it is how often it appears in the release); P5 "a pre-processed category
+list is not differentially private" (wrong: the guarantee does not cover it), "structural zero converts data ... to
+certified outputs", "restricting infrequent information affects the structural zero" (it only moves it), "noisy cut-off
+results in a data domain being specified", "individuals must specify, or preferably confidentially specify", "both the
+generation process and the generator should be verified" (it is the pipeline, not only the mechanism); P6 "unidirectional".
+
+[P1] The channel was first reported to maintainers in 2024 and is still the default almost everywhere. Of the 17 open-source Python DP tabular generators we could install, 16 certify the leak, and 30 of the 32 DP releases in a public NIST archive that contain an industry code already emit codes held by one person.
+
+[P2] Put plainly: if a value can only exist when its owner does, finding it in a release shows that the owner was in the input, and no noise added inside the mechanism changes that.
+
+[P3] In practice, the auditor runs the generator again and again. Each time, a coin toss decides whether the canary's record is included, and the auditor notes how often the canary turns up in the release in each case.
+
+[P4] The five steps below apply to the libraries as they stand today, and the person releasing the data can check each one.
+
+[P5] Differential privacy covers the mechanism, not a category list read from the data before the mechanism runs, and the open-source Python libraries that generate DP synthetic tables read that list by default. A structural zero turns this into certified numbers, from black-box runs or from a published release alone. In preregistered studies, 16 of 17 tested generators certify the leak. Every tested configuration with a data-derived list certifies delta >= 0.603 at a stated epsilon = 1, and a value held by one real patient or worker is released only when that person is in the input. The leak is already visible in public DP releases, and standard privacy metrics mostly fail to notice it. Suppressing rare values only moves the structural zero. Declaring the domain is necessary but, in DataSynthesizer, not enough. A list chosen with a noisy threshold closes the leak, at a cost limited to the column it protects. Data holders should declare every domain or choose it privately, and before release they should test the whole pipeline, not only the mechanism.
+
+[P6] Every number we report is a one-sided confidence bound, so it is a certified minimum rather than an estimate, and every study includes controls whose expected result is known.

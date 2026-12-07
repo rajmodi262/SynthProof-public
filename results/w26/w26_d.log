@@ -1,0 +1,10 @@
+2026-11-22 13:33:21 dpsynth_dpdom__diabetes_diag start
+2026-11-22 15:17:27 dpsynth_dpdom__diabetes_diag finished
+2026-11-22 15:17:27 dpsynth_dpdom__crc_ma start
+2026-11-22 15:49:26 dpsynth_dpdom__crc_ma finished
+2026-11-22 15:49:26 dpsynth_dpdom__crc_tx start
+2026-11-22 16:21:44 dpsynth_dpdom__crc_tx finished
+2026-11-22 20:06:37 mostly_dpdom__diabetes_diag start
+2026-11-22 21:02:53 mostly_dpdom__diabetes_diag finished
+{"F1": {"tested": 6, "held": 6}, "F2": {"tested": 6, "held": 6, "appearances": {"dpsynth_dpdom__crc_ma": 0, "dpsynth_dpdom__crc_tx": 0, "dpsynth_dpdom__diabetes_diag": 0, "sn_mst_dpdom__crc_ma": 0, "sn_mst_dpdom__crc_tx": 0, "sn_mst_dpdom__diabetes_diag": 0}}, "F3": {"per_table": {"diabetes_diag": {"public": 0.059250000000000004, "dpdom": 0.06464, "diff": 0.005389999999999999}, "crc_ma": {"public": 0.05307142857142858, "dpdom": 0.05111428571428572, "diff": -0.0019571428571428587}, "crc_tx": {"public": 0.057778571428571436, "dpdom": 0.05863571428571428, "diff": 0.000857142857142841}}, "verdict": "held"}}
+2026-11-22 21:02:55 lane d DONE

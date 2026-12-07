@@ -1,0 +1,164 @@
+{
+ "prereg": "docs/prereg/W27_metric_blindness.md",
+ "alpha_bonferroni": 0.0033333333333333335,
+ "tests": {
+  "dcr_baseline|diabetes_diag": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.44816160898566676,
+   "mean_safe": 0.4172128007947348,
+   "min_leak": 0.4220021056048795,
+   "max_leak": 0.479603487496871,
+   "p": 0.9999999382682492,
+   "separates": false
+  },
+  "dcr_baseline|crc_ma": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.4046875961144674,
+   "mean_safe": 0.3591312455743375,
+   "min_leak": 0.36730861071930343,
+   "max_leak": 0.4415987028983483,
+   "p": 0.9999999284573438,
+   "separates": false
+  },
+  "dcr_baseline|crc_tx": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.40055493136984854,
+   "mean_safe": 0.3559496043247485,
+   "min_leak": 0.36282830890272677,
+   "max_leak": 0.458935578209302,
+   "p": 0.9999996026026046,
+   "separates": false
+  },
+  "dcr_overfitting|diabetes_diag": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.98865,
+   "mean_safe": 0.98885,
+   "min_leak": 0.891,
+   "max_leak": 1.0,
+   "p": 0.5283566309483364,
+   "separates": false
+  },
+  "dcr_overfitting|crc_ma": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 1.0,
+   "mean_safe": 1.0,
+   "min_leak": 1.0,
+   "max_leak": 1.0,
+   "p": 1.0,
+   "separates": false
+  },
+  "dcr_overfitting|crc_tx": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.9732999999999998,
+   "mean_safe": 1.0,
+   "min_leak": 0.7929999999999999,
+   "max_leak": 1.0,
+   "p": 0.0010415062575749772,
+   "separates": true
+  },
+  "new_row_synthesis|diabetes_diag": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 1.0,
+   "mean_safe": 1.0,
+   "min_leak": 1.0,
+   "max_leak": 1.0,
+   "p": 1.0,
+   "separates": false
+  },
+  "new_row_synthesis|crc_ma": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.9961499999999999,
+   "mean_safe": 0.99545,
+   "min_leak": 0.984,
+   "max_leak": 1.0,
+   "p": 0.23988953090520787,
+   "separates": false
+  },
+  "new_row_synthesis|crc_tx": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.9900500000000001,
+   "mean_safe": 0.9969249999999998,
+   "min_leak": 0.9685,
+   "max_leak": 0.9985,
+   "p": 2.4676149269133867e-05,
+   "separates": true
+  },
+  "anon_singling_out|diabetes_diag": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.014195033427097839,
+   "mean_safe": 0.029455098878873577,
+   "min_leak": 0.0,
+   "max_leak": 0.03655447739195121,
+   "p": 0.9933872954016735,
+   "separates": false
+  },
+  "anon_singling_out|crc_ma": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.006295771760572127,
+   "mean_safe": 0.0044300413495693405,
+   "min_leak": 0.0,
+   "max_leak": 0.02330293366150129,
+   "p": 0.06057060859052689,
+   "separates": false
+  },
+  "anon_singling_out|crc_tx": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.007677549687338735,
+   "mean_safe": 0.003547881704150932,
+   "min_leak": 0.0,
+   "max_leak": 0.027875366422217426,
+   "p": 0.042431338692169855,
+   "separates": false
+  },
+  "anon_inference|diabetes_diag": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.005439487836441479,
+   "mean_safe": 0.004757256544903001,
+   "min_leak": 0.0,
+   "max_leak": 0.026762948209650268,
+   "p": 0.4940051288231305,
+   "separates": false
+  },
+  "anon_inference|crc_ma": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.012595598061289468,
+   "mean_safe": 0.014074155030899921,
+   "min_leak": 0.0,
+   "max_leak": 0.057542307135471746,
+   "p": 0.5961196720157728,
+   "separates": false
+  },
+  "anon_inference|crc_tx": {
+   "n_leak": 20,
+   "n_safe": 20,
+   "mean_leak": 0.014479501758862163,
+   "mean_safe": 0.010546251254830849,
+   "min_leak": 0.0,
+   "max_leak": 0.0553378155798771,
+   "p": 0.24317453313861143,
+   "separates": false
+  }
+ },
+ "leaking_releases_with_one_person_value": {
+  "diabetes_diag": 0.95,
+  "crc_ma": 1.0,
+  "crc_tx": 0.85
+ },
+ "predictions": {
+  "M1": "did not hold (2 of 15 separate)"
+ }
+}

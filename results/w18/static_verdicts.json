@@ -1,0 +1,90 @@
+{
+ "what": "W18 step 1: static verdicts recorded BEFORE any W18 witness run (prereg docs/prereg/W18_ecosystem_scan.md)",
+ "question": "On the default call path with no domain argument, is the category list of a categorical column taken from the input data?",
+ "recorded": "2026-11-18",
+ "generators": {
+  "smartnoise-synth 1.0.8 mst": {
+   "verdict": "yes",
+   "where": "snsynth/transform/type_map.py:91-103 (LabelTransformer for inferred categorical columns); label.py:20-27",
+   "w15_cell": "sn_mst__planted"
+  },
+  "smartnoise-synth 1.0.8 aim": {
+   "verdict": "yes",
+   "where": "base.py:155-158 TableTransformer.create -> type_map.py:91-103 -> label.py:20-27"
+  },
+  "smartnoise-synth 1.0.8 mwem": {
+   "verdict": "yes",
+   "where": "as aim"
+  },
+  "smartnoise-synth 1.0.8 pacsynth": {
+   "verdict": "yes",
+   "where": "aggregate_seeded.py (TableTransformer style=cube) -> label.py:20-27",
+   "note": "applies DP aggregate thresholds downstream; recorded before running"
+  },
+  "smartnoise-synth 1.0.8 dpctgan": {
+   "verdict": "yes",
+   "where": "pytorch/nn/dpctgan.py _get_train_data -> type_map.py:91 (Label + OneHot chain)"
+  },
+  "smartnoise-synth 1.0.8 patectgan": {
+   "verdict": "yes",
+   "where": "as dpctgan"
+  },
+  "synthcity 0.2.12 privbayes": {
+   "verdict": "yes",
+   "where": "plugins/privacy/plugin_privbayes.py:150-158 LabelEncoder().fit(data[col])",
+   "w15_cell": "sc_privbayes__planted"
+  },
+  "synthcity 0.2.12 aim": {
+   "verdict": "yes",
+   "where": "plugins/core/models/tabular_aim.py:87 domain from X.nunique(); TabularEncoder fit on data"
+  },
+  "synthcity 0.2.12 pategan": {
+   "verdict": "yes",
+   "where": "plugins/core/models/tabular_encoder.py:128 encoder.fit(feature) (OneHot on data)"
+  },
+  "synthcity 0.2.12 dpgan": {
+   "verdict": "yes",
+   "where": "as pategan"
+  },
+  "DataSynthesizer 0.1.13 correlated": {
+   "verdict": "yes",
+   "where": "datatypes/AbstractAttribute.py:49 distribution_bins = self.data_dropna.unique()",
+   "w15_cell": "ds_correlated__planted"
+  },
+  "dpmm 0.1.9 mst": {
+   "verdict": "yes",
+   "where": "processing/table_binner.py:143-147 categories = series.unique() (PrivacyLeakage warning)",
+   "w15_cell": "dpmm_mst__planted"
+  },
+  "dpmm 0.1.9 aim": {
+   "verdict": "yes",
+   "where": "as mst (same pipeline)"
+  },
+  "dpmm 0.1.9 priv-bayes": {
+   "verdict": "yes",
+   "where": "as mst (same pipeline)"
+  },
+  "dpart 0.1.2 (DP engines)": {
+   "verdict": "yes",
+   "where": "dpart/dpart.py:84-87 categories = sorted(series.unique()) with PrivacyLeakWarning when epsilon is set"
+  },
+  "mostlyai-engine 2.4.0 (DP)": {
+   "verdict": "no",
+   "where": "_encoding_types/tabular/categorical.py:77 categories = dp_non_rare(..., value_protection_epsilon, threshold=5); value_protection defaults True (analysis.py:107)"
+  },
+  "dp-cgans 0.3.0 (private=True)": {
+   "verdict": "yes",
+   "where": "Transformers/transformers.py:105 OneHotEncoder _uniques = pd.unique(data); DP is opt-in (private=False default, __main__.py:43)"
+  },
+  "smartnoise-synth 1.0.8 dpgan": {
+   "verdict": "yes",
+   "where": "as dpctgan",
+   "added": "A1, before any run"
+  },
+  "smartnoise-synth 1.0.8 pategan": {
+   "verdict": "yes",
+   "where": "as dpctgan",
+   "added": "A1, before any run"
+  }
+ }
+}

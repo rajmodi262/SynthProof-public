@@ -1,0 +1,5 @@
+- DP synthetic data libraries read category lists from data, outside the guarantee
+- Real diagnoses held by one patient leak only when that patient is in the input
+- Black-box runs and published releases alone certify the leak, with controls at zero
+- Suppressing rare values only moves the leak; a noisy threshold rule removes it
+- A category list that is private by proof closed the leak in every cell tested

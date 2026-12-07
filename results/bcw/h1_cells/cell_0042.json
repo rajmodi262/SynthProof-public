@@ -1,0 +1,41 @@
+{
+  "index": 42,
+  "config": {
+    "mechanism": "pairwise",
+    "target_eps": 4.0,
+    "seed": 2,
+    "delta": 1e-05,
+    "dataset": "uci_breast_cancer_wisc",
+    "rows": 569,
+    "target_col": "diagnosis",
+    "corr_cols": [
+      "radius",
+      "area"
+    ]
+  },
+  "config_hash": "ac6d87e843ebe0b6",
+  "metrics": {
+    "proved_eps": 3.886925238785682,
+    "audited_eps": 0.0,
+    "audit_p": 0.44871091349571535,
+    "tstr_f1": 0.5168248490077653,
+    "marginal_w1": 0.7920916928467449,
+    "trtr_f1": 0.9199999999999999,
+    "mia_auc": 0.5072386849476633,
+    "domias_auc": 0.5005749668288368,
+    "domias_tpr_at_1pct": 0.010025062656641603,
+    "singling_out_risk": 0.0,
+    "linkability_rate": 0.02756892230576441,
+    "linkability_excess": 0.02756892230576441,
+    "attr_inference_accuracy": 0.6716791979949874,
+    "attr_leakage_vs_conditional": -0.32832080200501257,
+    "correlation_error": 0.8970705885520516,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

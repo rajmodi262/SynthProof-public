@@ -1,0 +1,244 @@
+{
+  "preregistration": "docs/prereg/W14c_channel_audit_eps.md",
+  "preregistration_sha256": "a15e0effbbe59f7199760976280428a51e083d848009f75cdd5c55def581527f",
+  "dataset": "bank",
+  "mechanism": "pairwise",
+  "target_kind": "outlier",
+  "target": {
+    "age": "95",
+    "marital": "divorced",
+    "housing": "no",
+    "y": "yes"
+  },
+  "runs_per_world": 1000,
+  "target_eps": 4.0,
+  "delta": 0.01,
+  "proved_eps": 3.9997845846818856,
+  "trtr_accuracy": {
+    "in": 0.876,
+    "out": 0.876
+  },
+  "channels": {
+    "C1": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.604,
+      "fnr": 0.336
+    },
+    "C2_naive": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C2_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C3_naive": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C3_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C4_naive": {
+      "mu_emp": 3.283278312234811,
+      "eps_emp": 12.278645899608915,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.092,
+      "fnr": 0.0
+    },
+    "C4_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C5": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C6": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.984,
+      "fnr": 0.016
+    },
+    "C7": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.972,
+      "fnr": 0.028
+    },
+    "C8": {
+      "mu_emp": 4.1919977611851,
+      "eps_emp": 17.748402786595403,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.004
+    },
+    "C5_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C6_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.996,
+      "fnr": 0.004
+    },
+    "C7_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.972,
+      "fnr": 0.028
+    },
+    "C8_3dp": {
+      "mu_emp": 3.5069865478728834,
+      "eps_emp": 13.547172998819878,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.056
+    }
+  },
+  "checker": {
+    "naive": {
+      "C1": {
+        "outside": false,
+        "findings": [
+          "RB5 note"
+        ]
+      },
+      "C2": {
+        "outside": true,
+        "findings": [
+          "RB2 leak"
+        ]
+      },
+      "C3": {
+        "outside": true,
+        "findings": [
+          "RB6 leak"
+        ]
+      },
+      "C4": {
+        "outside": true,
+        "findings": [
+          "RB1 leak"
+        ]
+      },
+      "C5": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      },
+      "C6": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      },
+      "C7": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      },
+      "C8": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      }
+    },
+    "mitigated": {
+      "C1": {
+        "outside": false,
+        "findings": [
+          "RB5 note"
+        ]
+      },
+      "C2": {
+        "outside": true,
+        "findings": [
+          "RB2 unverifiable"
+        ]
+      },
+      "C3": {
+        "outside": false,
+        "findings": []
+      },
+      "C4": {
+        "outside": false,
+        "findings": [
+          "RB1 note"
+        ]
+      },
+      "C5": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      },
+      "C6": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      },
+      "C7": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      },
+      "C8": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      }
+    }
+  },
+  "elapsed_seconds": 178.4
+}

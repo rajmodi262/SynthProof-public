@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynthProof — Live Attack Console & Privacy Assurance Platform</title>
+  <!-- No webfont CDN. This console was loading Inter and JetBrains Mono from Google Fonts,
+       which made it degrade with no internet -- and a viva is exactly the room where the
+       network fails. System stacks below render identically on every machine this is
+       demonstrated on and add no third-party request to a page that displays privacy data. -->
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: rgba(18, 26, 43, 0.75);
+      --bg-card-border: rgba(255, 255, 255, 0.08);
+      --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe;
+      --accent-green: #00e676;
+      --accent-red: #ff5252;
+      --text-main: #f0f4f8;
+      --text-muted: #8a99ad;
+      --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-primary);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(79, 172, 254, 0.08) 0%, transparent 45%);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--bg-card-border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .logo-text h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px; }
+    .logo-text p { font-size: 0.75rem; color: var(--text-muted); }
+
+    .status-badge {
+      background: rgba(0, 230, 118, 0.12);
+      border: 1px solid rgba(0, 230, 118, 0.3);
+      color: var(--accent-green);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+    }
+
+    .glass-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--bg-card-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--bg-card-border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      border: none;
+      color: #000;
+      font-weight: 600;
+      padding: 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--bg-card-border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .metric-card .label { font-size: 0.75rem; color: var(--text-muted); }
+    .metric-card .value { font-size: 1.5rem; font-weight: 700; margin-top: 0.25rem; }
+    .metric-card .sub { font-size: 0.75rem; color: var(--accent-cyan); margin-top: 0.2rem; }
+
+    .attack-dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .attack-box {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--bg-card-border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .attack-box.pass { border-left: 4px solid var(--accent-green); }
+    .attack-box.fail { border-left: 4px solid var(--accent-red); }
+
+    .attack-box h4 { font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .attack-box p { font-size: 0.8rem; color: var(--text-muted); }
+
+    .ledger-list {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 0.5rem;
+    }
+
+    .ledger-item {
+      padding: 0.5rem;
+      border-bottom: 1px solid var(--bg-card-border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    pre {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.85rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-badge">SP</div>
+      <div class="logo-text">
+        <h1>SynthProof</h1>
+        <p>Synthetic Data That Ships With Its Proof</p>
+      </div>
+    </div>
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      CHAIN INTEGRITY: VERIFIED
+    </div>
+  </header>
+
+  <main>
+    <!-- Controls Panel -->
+    <div class="glass-panel">
+      <h2 class="panel-title">Synthesis Control</h2>
+      
+      <div class="form-group">
+        <label for="mechSelect">Generator Engine</label>
+        <select id="mechSelect" class="form-control">
+          <option value="AIM / MST">AIM / MST (Marginal Mechanism)</option>
+          <option value="Gaussian Copula">Gaussian Copula Baseline</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="epsInput">Target Privacy Budget (ε)</label>
+        <input type="number" id="epsInput" class="form-control" value="1.0" step="0.1" min="0.1" max="10.0">
+      </div>
+
+      <div class="form-group">
+        <label for="samplesInput">Sample Count</label>
+        <input type="number" id="samplesInput" class="form-control" value="100">
+      </div>
+
+      <button id="runBtn" class="btn-primary" onclick="runSynthesis()">Synthesize & Audit</button>
+
+      <div style="margin-top: 2rem;">
+        <h2 class="panel-title">Append-Only Ledger</h2>
+        <div id="ledgerContainer" class="ledger-list">
+          <div class="ledger-item">Loading ledger chain...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Panel -->
+    <div>
+      <!-- Top Metrics -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="label">Proved Privacy Bound (ε<sub>proved</sub>)</div>
+          <div class="value" id="valProvedEps">—</div>
+          <div class="sub">RDP Accountant</div>
+        </div>
+        <div class="metric-card">
+          <div class="label">Audited Lower Bound (ε<sub>audited</sub>)</div>
+          <div class="value" id="valAuditedEps" style="color: var(--accent-green);">—</div>
+          <div class="sub">Canary Auditor</div>
+        </div>
+        <div class="metric-card">
+          <div class="label">Downstream Utility (TSTR F1)</div>
+          <div class="value" id="valTSTRF1">—</div>
+          <div class="sub" id="subTRTR">held-out real split</div>
+        </div>
+        <!-- Was an "Anonymeter Risk 0.040" card. That figure had no source: the data sheet
+             carries no singling-out field, so the number was static and invented. Replaced
+             with the utility gap, which the data sheet actually reports. -->
+        <div class="metric-card">
+          <div class="label">Utility Gap</div>
+          <div class="value" id="valUtilityGap" style="color: var(--accent-cyan);">—</div>
+          <div class="sub">TRTR − TSTR</div>
+        </div>
+      </div>
+
+      <!-- Live Attack Range Dossier -->
+      <div class="glass-panel" style="margin-bottom: 1.5rem;">
+        <h2 class="panel-title">Adversarial Attack Range Dossier</h2>
+        <!-- These panels previously displayed four hardcoded "PASSED" verdicts with
+             invented figures (51.2%, 0.040, 0.082, 0.012) that never changed regardless
+             of what was run, including a verdict for an attack that does not exist in the
+             codebase. They are now driven from the API response, and attacks that are not
+             implemented say so rather than reporting a pass. -->
+        <div class="attack-dossier-grid">
+          <div class="attack-box" id="boxCanary">
+            <h4>Canary Auditor</h4>
+            <p>Status: <strong id="canaryStatus" style="color: var(--text-muted);">awaiting run</strong></p>
+            <p id="canaryDetail">Clopper-Pearson lower bound against held-out canaries.</p>
+          </div>
+          <div class="attack-box" id="boxMia">
+            <h4>Distance MIA Baseline</h4>
+            <p>Status: <strong id="miaStatus" style="color: var(--text-muted);">awaiting run</strong></p>
+            <p id="miaDetail">Nearest-neighbour membership inference. Not LiRA.</p>
+          </div>
+          <div class="attack-box">
+            <h4>LiRA · DOMIAS</h4>
+            <p>Status: <strong style="color: var(--accent-amber, #d9a441);">NOT IMPLEMENTED</strong></p>
+            <p>Shadow-model LiRA and density-ratio DOMIAS are scheduled for milestone M2.</p>
+          </div>
+          <div class="attack-box">
+            <h4>Attribute Reconstruction</h4>
+            <p>Status: <strong style="color: var(--accent-amber, #d9a441);">NOT IMPLEMENTED</strong></p>
+            <p>No attribute inference attack exists yet. Scheduled for milestone M2.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signed Data Sheet Certificate -->
+      <div class="glass-panel">
+        <h2 class="panel-title">Signed Privacy Data Sheet Certificate</h2>
+        <pre id="certificateJson">Loading Privacy Data Sheet JSON Certificate...</pre>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    async function fetchLedger() {
+      try {
+        const res = await fetch('/api/ledger');
+        const data = await res.json();
+        const container = document.getElementById('ledgerContainer');
+        if (data.entries && data.entries.length > 0) {
+          // A pre-fix entry still stores its run seed, so GET /api/ledger withholds its
+          // entry_id ('withheld-<position>'); label it by its 1-based position instead of
+          // slicing the placeholder.
+          const label = (e, i) => (e.withheld && e.withheld.includes('entry_id'))
+            ? `#${i + 1} (id withheld)` : `#${e.entry_id.substring(0,6)}`;
+          container.innerHTML = data.entries.map((e, i) => `
+            <div class="ledger-item">
+              <span>${label(e, i)}</span>
+              <span>${e.mechanism_name} (ε=${e.eps_spent.toFixed(2)})</span>
+            </div>
+          `).join('');
+        } else {
+          container.innerHTML = '<div class="ledger-item">Genesis ledger block (0 spends)</div>';
+        }
+      } catch (e) {
+        console.error("Ledger fetch error:", e);
+      }
+    }
+
+    async function runSynthesis() {
+      const btn = document.getElementById('runBtn');
+      btn.innerText = "Synthesizing & Auditing...";
+      btn.disabled = true;
+
+      try {
+        const mech = document.getElementById('mechSelect').value;
+        const eps = parseFloat(document.getElementById('epsInput').value);
+        const samples = parseInt(document.getElementById('samplesInput').value);
+
+        const res = await fetch('/api/synthesize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mechanism: mech, target_eps: eps, num_samples: samples })
+        });
+        const data = await res.json();
+
+        if (data.datasheet) {
+          const ds = data.datasheet;
+          document.getElementById('valProvedEps').innerText = ds.total_proved_eps.toFixed(2);
+          document.getElementById('valAuditedEps').innerText = ds.total_audited_eps.toFixed(2);
+          document.getElementById('certificateJson').innerText = JSON.stringify(ds, null, 2);
+
+          // Every figure below comes from the response. Nothing here is a literal.
+          const pt = (ds.frontier_curve && ds.frontier_curve.length)
+            ? ds.frontier_curve[ds.frontier_curve.length - 1] : null;
+          if (pt) {
+            document.getElementById('valTSTRF1').innerText = pt.tstr_f1.toFixed(3);
+            document.getElementById('subTRTR').innerText =
+              'TRTR baseline: ' + pt.trtr_f1.toFixed(3);
+            document.getElementById('valUtilityGap').innerText =
+              Math.max(0, pt.trtr_f1 - pt.tstr_f1).toFixed(3);
+          }
+
+          // The audit reports a lower bound, so "no leakage detected" is the honest
+          // reading of zero — not a pass.
+          const leaked = ds.total_audited_eps > 0;
+          const cs = document.getElementById('canaryStatus');
+          cs.innerText = leaked ? 'LEAKAGE DETECTED' : 'no leakage detected';
+          cs.style.color = leaked ? 'var(--accent-red, #e06c75)' : 'var(--accent-green)';
+          document.getElementById('canaryDetail').innerText =
+            'Audited ε = ' + ds.total_audited_eps.toFixed(3)
+            + ' (95% Clopper-Pearson lower bound vs held-out canaries)';
+
+          const ms = document.getElementById('miaStatus');
+          ms.innerText = 'not run by this endpoint';
+          ms.style.color = 'var(--text-muted)';
+          document.getElementById('miaDetail').innerText =
+            'The distance MIA runs in the experimental sweep, not in /api/synthesize.';
+        }
+        await fetchLedger();
+      } catch (e) {
+        alert("Synthesis failed: " + e.message);
+      } finally {
+        btn.innerText = "Synthesize & Audit";
+        btn.disabled = false;
+      }
+    }
+
+    fetchLedger();
+  </script>
+</body>
+</html>

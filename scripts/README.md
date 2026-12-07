@@ -1,0 +1,144 @@
+# scripts/ index
+
+Not moved into sub-folders: preregistrations, results, paper tables and tests cite these paths, and most scripts use `Path(__file__).parents[1]`. Group by prefix: `analyse_*` study analysis, `run_*` runners/drivers, `build_*`/`gen_*`/`make_*` builders, `check_*`/`validate_*` guards, `compare_*`, `setup_*`/`demo_*`. Full descriptions: `CODE_INDEX.txt` (project root, search `## SCRIPTS`).
+
+- `_cells.py` - Seed aggregation shared by every report generator. Two result formats exist: `run_h1` grids store one cell per (mechanism, eps) already averaged over 
+- `ab_aim_config.py` - Tune AIM's round plan on a few cells: rounds_per_column x annealing, usefulness on unseen rows. python -m scripts.ab_aim_config --datasets fire adult 
+- `ab_mechanism.py` - Quick sample: new pipeline vs the pre-fix grid, on a few cells per dataset. python -m scripts.ab_mechanism --datasets adult fire --mechs aim mst --eps
+- `analyse_cross_library_defaults.py` - W14g: score the cross-library runs (docs/prereg/W14g_cross_library_defaults.md). Reads results/cross_library/<library>.json for every library that has
+- `analyse_h1_confirmatory.py` - W10: the preregistered analysis of the AIM-vs-pairwise confirmatory run. Implements docs/prereg/W10_h1_confirmatory.md §3 exactly: for each dataset x 
+- `analyse_h2.py` - Re-analyses the committed H2 results with multiplicity control, equivalence and power. Reads results/h2_subgroups.json — it does NOT re-run any experi
+- `analyse_w15.py` - W15 analysis: certified lower bounds on delta for data-derived metadata. Implements docs/prereg/W15_certified_delta_metadata.md exactly. One record pe
+- `analyse_w17_w18.py` - Analysis of W17 Part 2 (oldest versions) and W18 (ecosystem scan): W15's per-cell statistics, scored against docs/prereg/W17_version_history.md (V2) a
+- `analyse_w20.py` - W20 analysis (docs/prereg/W20_repair_across_libraries.md): R1-R3 from results/w20/w20.jsonl and W15's committed summary. Written before any W20 outcom
+- `analyse_w22.py` - W22: W15's runs read as a membership-inference attack (docs/prereg/W22_attack_view_of_w15.md). Derived from results/planted_bench/w15_summary.json; no
+- `analyse_w23.py` - W23 analysis (docs/prereg/W23_mostlyai_diagnostic.md, exploratory). Per condition: fits, token in the fitted codes, token in the release, and the appe
+- `analyse_w24.py` - W24 analysis (docs/prereg/W24_large_cell.md): scores P1-P4 from results/w24/w24.jsonl. .venv311/Scripts/python.exe scripts/analyse_w24.py # writes res
+- `analyse_w25.py` - W25 analysis (docs/prereg/W25_natural_targets.md): N1-N3 from results/w25/w25.jsonl. N1-N3 are W15's Q1-Q3 with the same thresholds, so W15's scoring 
+- `analyse_w26.py` - W26 analysis (docs/prereg/W26_dp_domain.md + A1): F1-F3. .venv311/Scripts/python.exe scripts/analyse_w26.py # writes results/w26/w26_summary.json
+- `analyse_w27.py` - W27 analysis (docs/prereg/W27_metric_blindness.md): M1 by one-sided Mann-Whitney U, Bonferroni. .venv311/Scripts/python.exe scripts/analyse_w27.py # w
+- `analyse_w28.py` - W28 analysis (docs/prereg/W28_threshold_boundary.md + A1): T1-T4. .venv311/Scripts/python.exe scripts/analyse_w28.py # writes results/w28/w28_summary.
+- `analyse_w29.py` - W29 analysis (docs/prereg/W29_ds_index_range.md): D1 and D2, with W20's cells as the paired arm. Written before any W29 result exists. .venv311/Script
+- `analyse_w30.py` - W30 analysis (docs/prereg/W30_scale.md). .venv311/Scripts/python.exe scripts/analyse_w30.py --pilot # median fit time + R per cell (timing only) .venv
+- `analyse_w31.py` - W31 analysis (docs/prereg/W31_published_release.md): the release-only bound on a published dataset. One-person values S come from a record-level sourc
+- `bench_boundary_audit.py` - How long the boundary auditor takes, on the sheets the paper discusses. Two kinds of sheet: the six real releases (documentation only, no noisy-step l
+- `build_api_reference.py` - Generates `docs/API.md` from the FastAPI app itself. WHY GENERATED. A hand-written API reference is a second description of the service that drifts fr
+- `build_argument_maps.py` - Generates the evidence maps for Chapter 1 (Introduction) and Chapter 8 (Discussion). WHY THESE TWO ARE DIFFERENT FROM CH5 AND CH7. Chapters 5 and 7 ar
+- `build_audit_game_data.py` - Write the numbers the "Play the audit" page shows, from the committed result files. The page (web/src/pages/auditGame) explains the planted-value audi
+- `build_cost_table.py` - Cost of each certified cell, from the committed run records (fits and wall-clock seconds). Writes research/paper_tool/tables/cost.md. The comparison f
+- `build_graphical_abstract.py` - Graphical abstract for the JISA submission, generated from committed results (no typed numbers). python scripts/build_graphical_abstract.py -> researc
+- `build_implementation_evidence.py` - Generates the evidence map for Chapter 5 (Implementation). WHAT THIS IS AND IS NOT. Chapter 5 describes what was built. Most of its raw material alrea
+- `build_jisa_tables.py` - Tables and number macros for the real-release results added to the JISA version (W16 Part B, W19, release-only bound of THEORY_W15.md Prop. 6). Commit
+- `build_mechanism_comparison.py` - Build the cross-dataset, cross-mechanism comparison from the committed H1 grids. Reads the H1 grids that already exist on disk and merges the MST grid
+- `build_paper_tables.py` - LaTeX tables for the CODASPY 2027 submission, generated from committed results only. Every number in the paper's tables comes from a file under result
+- `build_prereg_table.py` - One table of every preregistered prediction and its outcome, read from the committed result files (never typed). Writes research/paper_tool/tables/pre
+- `build_release.py` - Build one trustworthy DP synthetic-data release and PROVE every gate passes. This is the runnable artifact an examiner (or a reviewer) can execute end
+- `build_results_docs.py` - Regenerates the results tables inside the results documents from their JSON. Tables in `results/*.md` were typed by hand, and a re-run that changed th
+- `build_results_tables.py` - Generates every table Chapter 7 needs, straight from the committed result files. WHY THIS IS A SCRIPT AND NOT SOMETHING SOMEONE TYPES. Chapter 7 is ro
+- `build_thesis.py` - Assembles the eight chapters into one document and renders it to PDF. WHAT IT ASSEMBLES. `docs/thesis/ch01..ch08` in order, with `ch07-tables.md` spli
+- `build_tool_artifact.py` - Build the tool paper's artifact bundle and scan it for identifying strings. python scripts/build_tool_artifact.py --out ../dist/plantedbench-artifact 
+- `build_tool_paper_tables.py` - LaTeX tables and number macros for the tool paper, generated from committed results only. python scripts/build_tool_paper_tables.py # write research/p
+- `build_w15_figure_data.py` - Data for two pgfplots figures (same pattern as tables/sweep_plot.dat): ceiling_curve.dat eps_max(r) of one-run auditing, r = guesses (THEORY_W15.md Pr
+- `check_anonymity.py` - Fail if a submission file could identify the authors (PoPETs reviews are anonymous). python scripts/check_anonymity.py FILE_OR_DIR [...] exit 1 on any
+- `check_citations.py` - Checks every citation key in the thesis resolves, and that no work is entered twice. THREE FAILURES THIS CATCHES, in descending order of embarrassment
+- `check_env.py` - Environment check script for SynthProof platform.
+- `check_links.py` - Every relative link in a tracked Markdown document must point at a file that exists. Moving a document (the 2026-10-16 consolidation archived about a 
+- `check_number_provenance.py` - Every metric-like number in a results-bearing document must come from a committed result. WHY. This project has repeatedly shipped numbers that no res
+- `check_thesis_claims.py` - Fails if a thesis chapter states something the evidence no longer supports. WHY THIS EXISTS. Four chapters are still unwritten, and eight claims died 
+- `compare_bank_full.py` - Generate and compare H1 results across Adult, ACSIncome, and Bank Marketing. Outputs for every epsilon in the grid (0.5, 1.0, 2.0, 4.0, 8.0) and all t
+- `compare_datasets.py` - Cross-dataset comparison of the H1 grid: UCI Adult against ACSIncome. This is what removes preregistration deviation D1 ("ACSIncome not run; any H1 co
+- `compare_results.py` - Compare freshly regenerated results files against the committed versions, number by number. The weekly reproduction workflow re-runs the fast, determi
+- `container_smoke.py` - Drives a running SynthProof service end to end: health, one real release, ledger verification. Used by CI against the built Docker image, and again af
+- `demo_release_boundary.py` - A membership-inference attack that a signed DP release used to allow, and the fix that stops it. Run: python scripts/demo_release_boundary.py The atta
+- `export_openapi.py` - Writes the API's OpenAPI document, the source the console's TypeScript types are generated from. python scripts/export_openapi.py # write web/src/api/
+- `export_tool_paper_abstract.py` - Write the tool paper's abstract as plain text, for submission forms such as HotCRP. The abstract is taken from research/paper_tool/main.tex and every 
+- `find_oldest_runnable.sh` - W17 A2/A3: oldest version that installs AND completes one smoke fit (scratch records; only the
+- `gen_comparison_report.py` - Render the cross-dataset mechanism comparison as a colourful HTML report (then -> PDF via Edge). Reads the same committed grids as build_mechanism_com
+- `gen_contribution_report.py` - Render the SynthProof CONTRIBUTION report: what we built, our results, and the exact per-paper differences from the literature -- as one colourful, se
+- `gen_explained_report.py` - Render an EXPLAINED report: what every number means in plain English, what our full-dataset results say, and an honest per-paper verdict on how we com
+- `generate_demo_capsules.py` - Builds the demo capsules from REAL pipeline runs. WHY THIS WAS REWRITTEN (2026-09-13). The previous version constructed both PrivacyDataSheets by hand
+- `generate_demo_datasets.py` - Generates 5 realistic, clean, and 100% verified demo CSV datasets for SynthProof. Each dataset contains: - Correlated continuous numerical features - 
+- `k3_audit_power.py` - K3 kill-check for the missing-data / imputation audit (research/11_pivot_scout). THE QUESTION. Before running a 180-cell imputation experiment whose h
+- `lit_sweep.py` - Documented literature sweep for the W15 novelty claim (repeatable: same queries, same APIs). Semantic Scholar (venues incl. PETS/USENIX/CCS/S&P) + arX
+- `make_figures.py` - Generates every thesis figure from the committed result files. A figure that is drawn by hand, or exported once from a notebook, drifts from the data 
+- `make_planted_tables.py` - W14g: the two planted tables, A and B (docs/prereg/W14g_cross_library_defaults.md). Both tables hold 2,000 rows of made-up data and are identical exce
+- `mutation.sh` - Mutation testing for the accounting core, on a POSIX machine (mutmut 3 needs fork).
+- `report_w25_w26.py` - Write results/W25_W26_RESULTS.md, the permanent record of W25 and W26, from the committed result files only (no number is typed by hand). .venv311/Scr
+- `repro_smartnoise_category_leak.py` - W14e follow-up: reproduce the SmartNoise category leak from the library's default path. Runs smartnoise-synth MST on the public CRC Massachusetts sour
+- `reproduce.py` - Regenerates every published number and emits a manifest that pins it. WHAT THIS BUYS. The thesis can state "every number in this document was regenera
+- `rerun_imputation_cells.py` - Re-runs exactly the imputation-audit cells whose arm code changed, in place. Arms A2, A3 and A4_CHARGED changed on 2026-10-11 (A3's sum sensitivity, d
+- `run_adversary_comparison.py` - Two adversaries, the same releases: does an algorithm-aware attack see more? Task 4.1 of archive/docs/ROAD_TO_TEN.md, and the item the project's own r
+- `run_audit_planner.py` - What could each auditor have certified, at the budget we actually spent? WHY THIS EXISTS. `results/DETECTION_FLOOR.md` established that this project's
+- `run_auditor_comparison.py` - Paired Clopper-Pearson auditor vs the one-run auditor, at equal total canary budgets. `results/AUDITOR_COMPARISON.md` reported this comparison and cit
+- `run_calibration_check.py` - Calibration accuracy, written to a results file so the thesis's calibration numbers have a source. `docs/thesis/ch05-implementation.md` §5.4 and `ch07
+- `run_canary_dose_response.py` - Is the 89% correlation destruction a property of AUDITING, or of OUR canary design and n? WHY THIS EXISTS. This project recorded that planting 60 cana
+- `run_ceiling_ablation.py` - The ablation for Claim 1: the same release, rendered with and without the ceiling field. This is the most persuasive experiment the project has, and i
+- `run_ceiling_survey.py` - Turn the hand-extracted survey table into results/CEILING_SURVEY.md. Pure arithmetic over `research/ceiling_survey_extraction.json`. It fetches nothin
+- `run_certified_audit.py` - W14l runner: a certified, output-only lower bound on epsilon from planted canaries. Preregistered in docs/prereg/W14l_certified_one_run_audit.md (comm
+- `run_certified_audit_w14m.py` - W14m runner: the certified bound at larger guess counts, and synthcity run alone. Preregistered in docs/prereg/W14m_ceiling_and_synthcity.md (commit 2
+- `run_certified_audit_w14n.py` - W14n runner: a confirmatory replication, small canary sets, and natural targets. Preregistered in docs/prereg/W14n_replication_small_canaries_targets.
+- `run_certified_audit_w14o.py` - W14o runner: DPSynth on its documented path and on the path its documentation warns against. Preregistered in docs/prereg/W14o_dpsynth_two_arms.md (co
+- `run_channel_audit.py` - W14: audit every channel a DP release publishes, one at a time, and check the static checker. Implements docs/prereg/W14_channel_audit.md. For one out
+- `run_channel_audit_ext.py` - W14b: the channel audit across datasets, mechanisms and target records. Implements docs/prereg/W14b_channel_audit_extension.md. Generalises scripts/ru
+- `run_clique_confound.py` - Tests the clique-selection confound directly, instead of inferring it from one pair. THE CLAIM THIS EXISTS TO CHECK — and it is our own claim, so it i
+- `run_crc_channel_audit.py` - W14e: channel leaks in the DP releases of the NIST CRC archive. Preregistration: docs/prereg/W14e_crc_real_releases.md (amendments beside it). Reads t
+- `run_cross_library_defaults.py` - W14g: run one DP synthesis library on the planted tables, default path and declared arm. Preregistered in docs/prereg/W14g_cross_library_defaults.md. 
+- `run_detection_floor.py` - Measures the canary auditor's detection floor on UCI Adult. This is the experiment that makes every `eps_audited = 0` in this repository interpretable
+- `run_external_audit_on_crc.py` - W14h: the product's external audit, run on the NIST CRC releases. Preregistered in docs/prereg/W14h_external_audit_on_crc.md. Every release W14e audit
+- `run_fairness.py` - M2.11 — does DP synthesis degrade downstream utility unevenly across subgroups? THE HALF OF THE SUBGROUP STORY H2 DOES NOT MEASURE. H2 asks whether mi
+- `run_full_isolated.py` - Run the FULL-dataset H1 grid with per-cell process isolation, then aggregate. WHY THIS EXISTS. At full dataset size the AIM/MST fits (private-PGM + JA
+- `run_g01_domain_leak.py` - G01: does SynthProof's own release leak the private value set when its domain is inferred? results/CRC_CHANNEL_AUDIT.md found that smartnoise-synth an
+- `run_gdp_audit.py` - Worst-case GDP audit of SynthProof's own mechanism, after Ganev, Annamalai & Kulynych. WHAT THIS IS. A replication, in this codebase, of the auditing 
+- `run_grid_parallel.py` - Parallel full-grid runner for a bigger (more-RAM) machine. Runs the SAME cells as `scripts.run_h1`, but fans (mechanism, eps, seed) cells across a pro
+- `run_h1.py` - Runs the H1 grid across all available mechanism families and writes the result. H1: the ratio of empirical audited privacy loss to the formal bound, a
+- `run_h2.py` - H2 — does privacy leakage differ across demographic subgroups? Preregistered: "Under uniform DP budget allocation, empirical audited privacy loss is s
+- `run_h3.py` - H3 — does utility-weighted budget allocation beat uniform allocation? Preregistered: "Utility-weighted budget allocation across tabular columns yields
+- `run_imputation_audit.py` - Main experiment runner for the missing-data / imputation privacy audit. Executes the pre-registered imputation audit across mechanisms, privacy budget
+- `run_library_sweep.py` - W14k: the default-path epsilon sweep on two more libraries, and a uniform-limit point. Preregistration: docs/prereg/W14k_library_epsilon_sweep.md. Eac
+- `run_lira.py` - LiRA against SynthProof's mechanisms on UCI Adult, gated by a positive control. python -m scripts.run_lira # default grid, writes results/lira.json py
+- `run_planted_bench_validation.py` - W14i: the planted-table benchmark, checked on reference generators with known answers. Preregistered in docs/prereg/W14i_planted_benchmark_validation.
+- `run_real_release_study.py` - W11: run the boundary auditor over real DP releases, as their own documentation describes them. Input: `research/real_releases/releases.json`, one rec
+- `run_release_bound.py` - Release-only delta certification on the NIST CRC archive's DP releases. Method: plantedbench/release_bound.py (Markov per release; Hoeffding across re
+- `run_repair_and_sweep.py` - W14j: a repair the planted benchmark can verify, and an epsilon sweep on the default path. Preregistration: docs/prereg/W14j_repair_and_epsilon_sweep.
+- `run_second_adversary.py` - W14d: re-score the channel audit's per-run features with a second, differently built adversary. Implements docs/prereg/W14d_second_adversary.md. The f
+- `run_selection_ablation.py` - Does measuring a pair help BECAUSE it was selected, or because the pair is dependent? WHY THIS EXPERIMENT EXISTS. `run_clique_confound.py` established
+- `run_smartnoise_eps_audit.py` - W14f: a membership test against the smartnoise-synth default path. Preregistered in docs/prereg/W14f_smartnoise_eps_audit.md, which fixes the targets,
+- `run_w15.py` - W15 runner: one canary per run, categorical + numeric channel. Preregistered in docs/prereg/W15_certified_delta_metadata.md BEFORE this file ran on an
+- `run_w15_all.sh` - Run the W15 cells, one fit at a time per process, each library in its own environment.
+- `run_w15_supervise.sh` - W15 end to end, independent of any Claude session: drivers in parallel, synthcity alone, up to
+- `run_w16b.py` - W16 Part B: do real DP releases in the NIST CRC archive emit one-person INDP values? Preregistered in docs/prereg/W16_rarity_and_real_releases.md befo
+- `run_w17.py` - W17 Part 2 runner: run_w15.run_cell unchanged, in an old-version environment, plus the API adapters of docs/prereg/W17_version_history.amendments.md A
+- `run_w17_static.py` - W17 Part 1: static check of every PyPI release for the data-derived category domain. Preregistered in docs/prereg/W17_version_history.md before this s
+- `run_w17_w18_catchup.sh` - Amendments W18 A3 / W17 A6 (20 Nov 2026): after run_w17_w18_queue.sh finishes, run every cell it
+- `run_w17_w18_queue.sh` - W17 Part 2 + W18 fits, AFTER W15 (memory rule): waits for results/planted_bench/W15_DONE, then
+- `run_w18.py` - W18 runner: the W15 witness protocol (planted table) on every DP generator of the ecosystem scan. Preregistered in docs/prereg/W18_ecosystem_scan.md (
+- `run_w18_gpu_parallel.sh` - W18 amendment A7: run sc_pategan then sc_dpgan on the GPU beside the main queue.
+- `run_w18_mostly_rerun.sh` - W18 amendment A5: re-run the mostly_argn cell with the fixed runner, after the queue
+- `run_w19.py` - W19: release-only certification on three NIST archives not used before. Preregistered in docs/prereg/W19_new_nist_archives.md (commit 0766338) before 
+- `run_w20.py` - W20 runner: does declaring a public domain remove the leak? (docs/prereg/W20_repair_across_libraries.md) The W15 protocol unchanged (same tables, cana
+- `run_w20_a1.sh` - W20 amendment A1: rerun ds_correlated_public__texas into results/w20/w20_a1.jsonl, then
+- `run_w20_then_queue.sh` - W20 cells first (prereg W20, "Order"), then the W17/W18 queue resumes where it stopped.
+- `run_w23.py` - W23 (docs/prereg/W23_mostlyai_diagnostic.md): where does mostlyai-engine's one-record token come from? Exploratory. Same canaries, seeds and table as 
+- `run_w24.py` - W24 (docs/prereg/W24_large_cell.md): the W15 cell sn_mst__texas with 2,000 runs and fresh seeds. Same code path as run_w15.py; only the run count, see
+- `run_w24.sh` - W24 driver (docs/prereg/W24_large_cell.md): one cell, 2,000 runs, after W23 has finished.
+- `run_w25.py` - W25 (docs/prereg/W25_natural_targets.md): the W15 certified-delta protocol on NATURAL one-person values. Nothing is planted: in each run one real row 
+- `run_w25.sh` - W25 driver (docs/prereg/W25_natural_targets.md): every cell, one fit at a time, each library in
+- `run_w26.py` - W26 (docs/prereg/W26_dp_domain.md): the W25 runs with a DP category list in front. Same targets, inclusion and fit seeds as W25 (paired runs); the tar
+- `run_w26.sh` - W26 driver (docs/prereg/W26_dp_domain.md + amendments A1). Lane c: sn_mst_dpdom x3, then the F3
+- `run_w27.py` - W27 (docs/prereg/W27_metric_blindness.md): do the privacy metrics practitioners use tell a release that leaks a one-person value from one that cannot?
+- `run_w28.py` - W28 (docs/prereg/W28_threshold_boundary.md): a suppression threshold moves the structural zero to its boundary. Target: a natural value held by exactl
+- `run_w28.sh` - W28 driver (+A1) and W27. Lane m: mostly_vp cells (GPU). Lane r: ref_supp10 cells, then W27.
+- `run_w29.py` - W29 runner (docs/prereg/W29_ds_index_range.md): W20's two DataSynthesizer cells, rerun with the canary token prefixed by "!" so that it sorts FIRST in
+- `run_w29.sh` - W29 driver (docs/prereg/W29_ds_index_range.md). Same rules as run_w28.sh: launch with the full Git
+- `run_w30.py` - W30 (docs/prereg/W30_scale.md): the W15 protocol at 20,000 rows and on the full tables. Same code path as run_w15.py; only tables/sizes, release size 
+- `run_w30.sh` - W30 driver (docs/prereg/W30_scale.md). One fit at a time, nothing alongside.
+- `run_w30_chain.sh` - W30 unattended chain: wait for the pilot -> A1 (run counts by the prereg rule, committed) ->
+- `run_w30_lane.sh` - A2 lane: the four dpsynth (Docker) cells beside the main driver; locks in run_w15.run_cell stop any run being fitted twice.
+- `setup_demo.py` - Builds the `demo/` folder that docs/DEMO_SCRIPT.md assumes exists. Task 6.1 of archive/docs/ROAD_TO_TEN.md. The demo script opens with "Every command 
+- `setup_w17_w18_envs.sh` - One venv per (library, version) for W17 Part 2 and the W18 packages not already in ../envs.
+- `swap_snvenv_gpu.sh` - W18 amendment A4: put the CUDA build of torch into snvenv for the smartnoise GAN cells.
+- `update_imputation_results_doc.py` - Rewrites the A2/A3 numbers in research/imputation_audit/RESULTS.md from the results JSON. The document's tables were typed by hand. After the 2026-10-
+- `validate_croissant.py` - Validate an emitted Croissant record against the OFFICIAL MLCommons validator. WHY THIS IS A SCRIPT AND NOT A TEST. `mlcroissant` cannot be installed 
+- `validate_release_label.py` - Conformance runner for the DP Release Label spec (docs/design/DP_RELEASE_LABEL_SPEC.md). This is the EXECUTABLE definition of conformance. It composes
+- `w30_a1.py` - W30 A1 (docs/prereg/W30_scale.md): write the run counts fixed by the preregistered rule from the pilot timing into run_w30.py and W30_scale.amendments
+- `wild_audit_honest.py` - Honest in-the-wild measurement of release-boundary hygiene on the Hugging Face Hub. WHY THIS REPLACES research/wild_audit/wild_audit_v1_superseded.py.

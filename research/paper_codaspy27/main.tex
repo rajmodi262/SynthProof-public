@@ -1,0 +1,313 @@
+% CODASPY 2027 research track. Limit: 12 pages INCLUDING references, + up to 2 appendix pages.
+% Anonymous review: keep `anonymous,review`; no self-references, no repo URL (use an anonymised
+% artifact link). Abstract registration Nov 16 2026 AoE, paper Nov 23 2026 AoE, hotcrp:
+% https://codaspy27.hotcrp.com/
+%
+% THIS FILE IS A SKELETON. The %% MUST lines say what each section has to establish and where the
+% evidence lives (research/paper_codaspy27/EVIDENCE.md, claim ids C1--C13 and W1--W24 there).
+% %% TODO(team) lines are decisions only the team can make. The team writes all prose. Tables are
+% generated: never edit tables/*.tex by hand -- run `python -m scripts.build_paper_tables`.
+%
+% STRUCTURE (restructured 2026-11-04 so the channel audit leads):
+%   1 Intro -> 2 Background/threat model -> 3 Channel-audit method -> 4 Results: the channels
+%   -> 5 Checking a release from its artefact (sheet, signature, RB1--RB15, checker vs measurement)
+%   -> 6 Real releases -> 7 Mechanism-level evaluation -> 8 Related work -> 9 Limitations
+%   -> 10 Conclusion -> Open Science.
+% Section titles below are placeholders for the team to rename.
+%
+% BUILD (from this directory): pdflatex main && bibtex main && pdflatex main && pdflatex main
+% (compiles clean with MiKTeX + acmart as of 2026-11-04). The \FloatBarrier before the
+% bibliography flushes any table still waiting for a place: without it, acmart's end-of-document
+% balancing silently dropped every single-column table (Tabs. 3, 5, 7, 8, 10-12) from the PDF,
+% with no warning in the log. It does nothing when no float is pending; keep it.
+\documentclass[sigconf,review,anonymous]{acmart}
+\usepackage{booktabs}
+\usepackage{pifont}
+\usepackage{placeins}
+
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\acmConference[CODASPY '27]{ACM Conference on Data and Application Security and Privacy}{June 14--17, 2027}{Fort Collins, CO, USA}
+
+\begin{document}
+
+\title{TODO: title}
+%% MUST: name the claim, not the tool. The channel audit is now the headline, so the title should
+%% say what epsilon does and does not cover. Candidates (team decides):
+%%   "Epsilon Covers the Table, Not the Artefact"   (the W14 result heading, results/CHANNEL_AUDIT.md)
+%%   "Checkable Differentially Private Releases"
+%%   "What a Differentially Private Release Lets You Verify"
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{}}
+
+\begin{abstract}
+TODO ($\leq$ 200 words).
+%% MUST, in order:
+%% (1) DP releases ship an epsilon nobody checks [song2024trust]; the epsilon is proved for the
+%%     synthetic table, but a release publishes more than the table.
+%% (2) Headline (W14/W14b, Tab.~\ref{tab:channel-audit}, \ref{tab:channel-audit-ext}): across
+%%     12 preregistered configurations the synthetic table never measured above the proved
+%%     epsilon, while the exact row count and the published seed always did; the held-out
+%%     utility score leaked in all 12. Quote only numbers from the generated tables.
+%% (3) What we built: an artefact-only checker (RB1--RB15) over a signed Privacy Data Sheet with
+%%     the audit's operating range in it. Supported claim, word for word in substance: "across 12
+%%     configurations every channel measured above the proved epsilon was flagged". NEVER
+%%     "validated" (the preregistered bar, every cell agrees, was not met: 60 over-flags).
+%% (4) One line on real releases (0/6 signed or machine-checkable, Tab.~\ref{tab:real-releases}).
+%% (5) Artifact available (anonymised link).
+%% Do NOT say "first" or "novel"; say "we found no prior work that ..." (EVIDENCE.md, Novelty).
+\end{abstract}
+
+\maketitle
+
+% =================================================================================================
+\section{Introduction}               %% budget ~1.25 pages
+\label{sec:intro}
+%% MUST: the gap -- practitioners trust DP guarantees without verifying them (C1, [song2024trust])
+%%   and libraries ship violations (C2, [cebere2026bugs]).
+%% MUST: the headline observation, stated as a measurement, not as a discovery: epsilon is proved
+%%   for the synthetic table; the artefact also carries a row count, column bounds, a seed and
+%%   utility scores, and these are not covered (W1--W4; Tab.~\ref{tab:channel-audit}).
+%%   The seed-replay probe (C3, 15/15 vs 0/15) is now one instance of channel C4; use it as the
+%%   intuition, not as a separate contribution.
+%% MUST: contributions as a list of 3--4, each pointing at the section that backs it:
+%%   (a) a preregistered channel-by-channel audit of a DP release, 12 configurations
+%%       (Sec.~\ref{sec:channel-method}, \ref{sec:channel-results});
+%%   (b) an artefact-only checker (RB1--RB15) that missed no channel measured above the proved
+%%       epsilon, with its over-flags reported and explained (Sec.~\ref{sec:checker-vs-measured});
+%%   (c) the signed sheet with the audit's operating range (Sec.~\ref{sec:design});
+%%   (d) what six real releases let a reader verify (Sec.~\ref{sec:real}).
+%% MUST: position as IMPLEMENTATION + INTEGRATION + MEASUREMENT, not invention. The leak
+%%   phenomena are partly known (domain extraction [annamalai2025domain]; metadata leakage);
+%%   say "we found no prior work that audits every published channel of one DP release against
+%%   an artefact-only checker" ONLY if research/25_prior_art_release_auditing.md still supports
+%%   it at submission time (EVIDENCE.md "Novelty").
+%% TODO(team): decide whether contribution (c) stays in the list or moves into (b).
+
+% =================================================================================================
+\section{Background and Threat Model} %% ~0.75 page
+\label{sec:background}
+%% MUST: DP, zCDP/GDP in one paragraph each; the GDP lower bound used by the audit (mu -> epsilon
+%%   at delta), because every number in Tables~\ref{tab:channel-audit}--\ref{tab:gdp} is one.
+%% MUST: central model only (local/shuffle out of scope).
+%% MUST: two adversaries, kept apart:
+%%   - against the RELEASE: membership of one target record, given ONE published channel at a
+%%     time (this is what the channel audit measures);
+%%   - against the ARTEFACT: forgery, stripping, silent under-reporting (docs/threat_model.md,
+%%     T1--T17; what the signature and ledger address).
+%% MUST: define "the artefact" = synthetic table + Privacy Data Sheet + everything a release
+%%   typically publishes beside them (row count, schema bounds, seed, utility scores).
+
+% =================================================================================================
+\section{Auditing Every Channel of a Release} %% ~1 page
+\label{sec:channel-method}
+%% MUST: the eight channels C1--C8 with one line each (definitions: docs/prereg/W14_channel_audit.md
+%%   §3; names as in Tab.~\ref{tab:channel-audit}).
+%% MUST: naive vs mitigated release, and exactly which mitigations (declared row count, declared
+%%   schema bounds, seed withheld, only held-out utility published; C5 and C6 not published when
+%%   mitigated). Source: results/CHANNEL_AUDIT.md "What was measured".
+%% MUST: the estimator: GDP lower bound with a held-out threshold, alpha and delta from the JSON
+%%   (W14: channel_audit.json fields alpha, delta); main adversary = a gradient-boosted classifier
+%%   on per-channel features (scripts/run_channel_audit.py); W14d adds a likelihood-ratio
+%%   adversary on W14 + 4 W14b configurations (scripts/run_second_adversary.py).
+%% MUST: the ceiling and why it matters: deterministic channels reach the run-count ceiling, so
+%%   their audited value is a FLOOR set by the instrument (22.44 at 500 bounded runs in W14; 18.84
+%%   at 250 in W14b -- both printed in the table captions; quote from there).
+%% MUST: the design grid and the preregistration: W14 (Adult, pairwise, one outlier target) and
+%%   W14b (3 datasets x 2 mechanisms x outlier/typical target; target definitions in
+%%   docs/prereg/W14b_channel_audit_extension.md "Design"); both preregistered before the run,
+%%   result files record the preregistration SHA-256 (W12, W13 in EVIDENCE.md).
+%% MUST: the five predictions E1--E5 stated here, before the results (Tab.~\ref{tab:channel-audit-pred}).
+
+% =================================================================================================
+\section{Results: Epsilon Covers the Table, Not the Artefact} %% ~2 pages incl. the table*
+\label{sec:channel-results}
+\input{tables/channel_audit}
+\input{tables/channel_audit_w14_pred}
+\input{tables/channel_audit_ext}
+%% MUST (W1, W5): the synthetic table (C1) stays at or below the proved epsilon in W14 and in
+%%   12/12 W14b configurations (E1).
+%% MUST (W2, W6): naive row count (C2) and seed (C4) exceed it in every configuration (E2);
+%%   data-derived bounds (C3) exceed it for outlier targets and not for typical ones (E3).
+%% MUST (W7): with the mitigations, every channel except the holdout score is at 0.00 in all 12
+%%   (column "Mitigated max").
+%% MUST (W8): the holdout score (C8) leaks in 12/12, whatever the mitigation, because the holdout
+%%   is real data epsilon does not cover (E4).
+%% MUST (W9, caveat): rounding to three decimals is NOT a mitigation -- it removed the W14 C8 leak
+%%   but C8 at 3 d.p. still leaks in 4 of 12 (Bank and Diabetes outliers). Say W14's single-case
+%%   reading did not generalise.
+%% MUST (W10, caveat): C5 (model trained on real data) detected in 6 of 12 only; C6 (correlation
+%%   error vs training data) never detected by this adversary -- "not detected is not absent".
+%% MUST: report every prediction outcome from Tab.~\ref{tab:channel-audit-p} (W14) and
+%%   Tab.~\ref{tab:channel-audit-pred} (W14b). W14 P2 DID NOT HOLD (C6 not detected; CORRECTIONS
+%%   2026-11-05); E1--E5 all held. Both tables are generated and change if a re-run does.
+%% TODO(team): decide whether Tab.~\ref{tab:channel-audit} stays in the body or W14 is folded into
+%%   the W14b table to save ~0.3 page (W14 has 2000 runs, a higher ceiling; say which you keep).
+\input{tables/channel_audit_eps}
+% TEAM WRITES: discussion of the target-epsilon sweep (W14c, Tab.~\ref{tab:channel-audit-eps} and
+%   \ref{tab:channel-audit-eps-pred}). Evidence and caveats: EVIDENCE.md W15--W19. F3 held for a
+%   structural reason only (deterministic channels sit at the ceiling); do not read it as a
+%   statement about privacy loss.
+\input{tables/channel_audit_adversary}
+% TEAM WRITES: discussion of the second adversary (W14d, Tab.~\ref{tab:channel-audit-adversary}
+%   and \ref{tab:channel-audit-adversary-pred}). Evidence and caveats: EVIDENCE.md W20--W24. G4 DID
+%   NOT HOLD; nulls are "not detected by either adversary", never "safe".
+
+% =================================================================================================
+\section{Checking a Release From Its Artefact} %% ~1.75 pages
+\label{sec:design}
+%% MUST: the Privacy Data Sheet (fields that matter: mechanism_events, accountant_agreement,
+%%   mechanism_audit, deployment_model, seed:null); Ed25519 signature over canonical bytes;
+%%   hash-chained ledger with signed head (tamper-EVIDENT, not tamper-proof; C13); differential
+%%   accounting (dp_accounting vs autodp, refuse on under-report).
+\subsection{Boundary checks}
+\label{sec:boundary}
+%% MUST: RB1--RB15 as a compact table or list, with the channel each rule covers (RB1 seed -> C4,
+%%   RB2 row count -> C2, RB4 utility -> C5--C8, RB5 table -> C1, RB6 bounds -> C3; mapping from
+%%   the findings in Tab.~\ref{tab:channel-audit}). The checker reads the sheet only.
+\subsection{Mechanism audit in the artefact}
+%% MUST: GDP lower bound with held-out threshold (why: max-over-thresholds is biased, C6:
+%%   6.0--6.7% null false positives); the ceiling beside it (operating range; MIQE 2.0 transfer,
+%%   not our invention); signed with the sheet; RB15.
+\subsection{The checker against the measurement}
+\label{sec:checker-vs-measured}
+\input{tables/channel_audit_overflags}
+%% TODO(team): Tab.~\ref{tab:channel-audit-overflags} is optional (~0.2 page). If space is short,
+%%   drop the \input and quote its counts from EVIDENCE.md W11 instead.
+%% MUST (W11): 0 missed leaks in W14 and across all 12 W14b configurations (E5). Supported claim:
+%%   "across 12 configurations every channel measured above the proved epsilon was flagged."
+%% MUST (W11, caveat): the preregistered bar for "validated" (every cell agrees) is NOT met.
+%%   W14: 10 agree, 4 over-flags (Tab.~\ref{tab:channel-audit} caption). W14b: 60 over-flags in
+%%   five groups (Tab.~\ref{tab:channel-audit-overflags}), and the paper must give the cause of
+%%   each: C2 declared row count, unverifiable from the artefact; C6 correlation error vs training
+%%   data, never detected by this adversary; C7 held-out utility for a training record, naive and
+%%   mitigated; C3 data bounds for a typical record; C5 real-data model accuracy where it was not
+%%   detected. Causes: results/CHANNEL_AUDIT.md "The checker across all 12".
+%% MUST: why over-flagging is the right failure direction for an artefact-only checker (it cannot
+%%   know which record an adversary targets) -- the team argues this; do not overstate it.
+
+% =================================================================================================
+\section{Real Releases Through the Checker} %% ~1 page
+\label{sec:real}
+\input{tables/real_releases}
+%% MUST: method (6 releases, primary sources, quoted evidence, refuses unsourced cells);
+%%   result (P10 0/6, P11 0/6, RB5 unverifiable 6/6, one RB4 leak; C4); limits (one coder, 5 of
+%%   6 are statistics not synthetic tables).
+%% MUST: connect to Sec.~\ref{sec:channel-results}: which of the channels measured there these
+%%   releases publish (P5 exact sizes ~ C2, P6 randomness ~ C4, P8 measurements on confidential
+%%   data ~ C5--C8). State it as a mapping, not as a measured leak in those releases.
+
+% =================================================================================================
+\section{Channels in Releases Made by Others} %% ~1.25 pages
+\label{sec:crc}
+\input{tables/crc}
+\input{tables/crc_leak}
+% TEAM WRITES the whole section. Evidence, wording rules and caveats: EVIDENCE.md W25--W33.
+%% MUST (W25): what was measured and why it is possible: the NIST CRC archive v1.3, 260 DP
+%%   releases from 7 libraries / 14 algorithms, made by others; the private source excerpts are
+%%   public, so a channel can be checked against them. Preregistered before any release was
+%%   opened (W33); archive and sources pinned by SHA-256.
+%% MUST (W26--W28): report P1--P5 from Tab.~\ref{tab:crc-pred} exactly as generated, THREE FAILED
+%%   (P1, P3, P4). P4 failing means the positive control is weaker than planned: say what that
+%%   costs (a null on an algorithm is weak evidence).
+%% MUST (W29, POST HOC): the income value-set result is exploratory (amendment A1, defined after
+%%   the first run). Never present it as a tested prediction.
+%% MUST (W30): the cause, traced in smartnoise-sdk source at 677d0bb, and the reproduction on the
+%%   library's default path (bottom of Tab.~\ref{tab:crc-leak}); the public-range fix gives 0.
+%%   Say "as run in the NIST benchmark": we do not know whether the CRC runs inferred types (W31).
+%% MUST (W32): synthcity pategan also copies (6 of 7); its cause is traced in the source (a
+%%   LabelEncoder fitted on text columns before training) but NOT reproduced; say so.
+%% MUST: prior work: Annamalai, Ganev, De Cristofaro (USENIX Sec 2024, arXiv:2405.10994) name this
+%%   class ("metadata"); our addition is the measurement in published third-party releases and the
+%%   reproduction. Never "first"; "we found no prior measurement".
+%% MUST: responsible disclosure: say that OpenDP and NIST were informed and when -- only once the
+%%   team has actually sent the reports. Do not submit before OpenDP replies.
+
+% =================================================================================================
+\section{Mechanism-Level Evaluation} %% ~2 pages
+\label{sec:eval}
+%% TODO(team): page budget. If over 12 pages, move H1 (and possibly LiRA) to the appendix (max 2
+%%   pages) and keep one sentence + pointer here.
+\subsection{Does the audit find what the proof allows?}
+\input{tables/gdp}
+%% MUST (C5): no violation claimed in 12 preregistered cells; AIM and DP-VAE certify 0 at 125
+%%   runs (instrument, not privacy); moments == independent on this all-categorical instance
+%%   (state it); the false flag found and fixed (amendment A1) -- report it.
+\subsection{Structure preserved under DP (confirmatory)}
+\input{tables/h1}
+%% MUST (C7): preregistered, amended for runtime before data was read; one dataset, one epsilon;
+%%   difference just under the MDE.
+\subsection{Membership inference}
+\input{tables/lira}
+%% MUST (C8, C9): positive control first; bounded nulls; MST/AIM not run (cost). H2 subgroup
+%%   result in one paragraph (results/LIRA_H2_W10.md).
+\subsection{Engineering}
+%% MUST (C10--C12): tests, mutation score, CI, the console's own sheets audit clean (0 leaks);
+%%   checker runtime from results/boundary_audit_timing.json only (state the machine);
+%%   do not quote "50 ms".
+
+% =================================================================================================
+\section{Related Work}                %% ~1 page
+\label{sec:related}
+%% MUST, closest first (keys resolve in the three .bib files below):
+%%   - Dibia et al. [dibia2025privacylabel] -- closest: an expert-elicited label, proposes
+%%     machine-checkable compliance, builds no checker, no signature, no operating range.
+%%   - Annamalai, Ganev, De Cristofaro [annamalai2024theoryalone] (USENIX Sec'24) -- dual-sided
+%%     assurance; "maximum auditable epsilon" (our ceiling is that, plus [steinke2023oneRun]).
+%%   - Ganev, Annamalai, Kulynych [ganev2026tightmstaim] -- tight GDP audits of MST/AIM; our GDP
+%%     audit replicates with stated deviations; ours is not tight (Tab.~\ref{tab:gdp}).
+%%   - Annamalai, Ganev et al. [annamalai2025domain] -- domain extraction breaks end-to-end DP:
+%%     the prior result behind channel C3; cite it at C3 in Sec.~\ref{sec:channel-results} too.
+%%   - Cebere et al. [cebere2026bugs] -- library violations (mechanism-level; ours is the
+%%     artefact around the mechanism).
+%%   - Steinke, Nasr, Jagielski [steinke2023oneRun] -- the ceiling is their corollary.
+%%   - SACRO / Five Safes [preen2024sacro] -- gating reads output values; ours reads the sheet.
+%%   - Croissant [croissant2026]; DP ledgers (PrivateKube [luo2021privatekube], DPack [dpack2025],
+%%     DPolicy [kuchler2025dpolicy]).
+%% TODO(team): Debenedetti et al. (arXiv 2309.05610) and arXiv 2411.04680 were suggested as
+%%   related work but are NOT recorded anywhere in this repository (no fetch, no note, no .bib
+%%   entry as of 2026-11-04). Fetch both, read them, add a verified entry to
+%%   research/BIBLIOGRAPHY.bib, and only then cite. Until then they are [UNVERIFIED] and no
+%%   sentence may rest on them.
+
+% =================================================================================================
+\section{Limitations}                 %% ~0.5 page
+\label{sec:limits}
+%% MUST (channel audit, W14/W14b/W14c/W14d): two adversaries, the second on 5 configurations only
+%%   (neither detects C6; a stronger one could); epsilon 1, plus a 0.5--8 sweep on Adult and Bank
+%%   pairwise only (W14c); three datasets each reduced to four columns; deterministic channels report the run-count
+%%   ceiling, a floor not the true loss; rounding results are configuration-dependent.
+%% MUST (system): central model; signature binds the producer, not execution; mechanism-level
+%%   audit on a worst-case instance; one-coder real-release study; H1 on one dataset.
+
+% =================================================================================================
+\section{Conclusion}                  %% ~0.25 page
+%% MUST: restate the supported claims only (no new numbers); no "first", "novel", "validated",
+%%   "tamper-proof".
+
+\section*{Open Science}
+%% MUST: anonymised artifact link (team creates it); the commands that regenerate every table:
+%%   `python -m scripts.run_channel_audit`, `python -m scripts.run_channel_audit_ext --all`,
+%%   `python -m scripts.build_paper_tables --check`; preregistrations in docs/prereg/
+%%   (W14, W14b). See CHECKLIST.md "Artifact".
+
+% -------------------------------------------------------------------------------------------------
+%% TODO(team): delete each \nocite key once it is \cite'd in prose. They are here so the skeleton
+%% compiles with a reference list and every key the MUST notes name is known to resolve.
+\nocite{song2024trust,cebere2026bugs,dibia2025privacylabel,annamalai2024theoryalone,%
+ganev2026tightmstaim,annamalai2025domain,steinke2023oneRun,preen2024sacro,croissant2026,%
+luo2021privatekube,dpack2025,kuchler2025dpolicy}
+
+\FloatBarrier
+\bibliographystyle{ACM-Reference-Format}
+% The project .bib `note` fields are internal research annotations ("THE positioning citation",
+% verification status, ...), not reference text: never print them in the paper.
+% TODO(team): this also drops arXiv IDs kept only in a note (e.g. annamalai2024theoryalone);
+% check the printed reference list before submitting.
+\newcommand{\shownote}[1]{\unskip}
+% The three project bibliographies; scripts/check_citations.py checks them for duplicate keys
+% and duplicate works. Do not copy entries into a local refs.bib (that is how duplicates start).
+\bibliography{../../docs/thesis/references,../../docs/thesis/references-additions,../BIBLIOGRAPHY}
+
+\end{document}

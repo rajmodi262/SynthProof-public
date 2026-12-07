@@ -1,0 +1,2495 @@
+{
+  "dataset": "acs",
+  "dataset_label": "ACSIncome (CA 2018)",
+  "n_rows": 6000,
+  "eps_grid": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "true_correlations": {
+    "AGEP|WKHP": 0.07207986920920266,
+    "AGEP|SCHL": 0.0076542185176550585,
+    "WKHP|SCHL": 0.045700205534620786
+  },
+  "effects": {
+    "AGEP|WKHP": {
+      "effect_ci_95": [
+        -0.056261712149489836,
+        -0.04240450262560333
+      ],
+      "err_none_arm": 0.06831502642259961,
+      "effect_vs_none": -0.04142573304753279,
+      "effect_vs_none_ci_95": [
+        -0.04867410397242155,
+        -0.033847459015724765
+      ],
+      "true_corr": 0.07207986920920266,
+      "abs_true_corr": 0.07207986920920266,
+      "err_when_measured": 0.02688929337506682,
+      "err_when_not_measured": 0.07644129838525225,
+      "effect": -0.04955200501018543,
+      "relative_effect": -0.6482360459191971,
+      "n_measured": 25,
+      "n_not_measured": 50
+    },
+    "AGEP|SCHL": {
+      "effect_ci_95": [
+        -0.001513244232453167,
+        0.011303613180279478
+      ],
+      "err_none_arm": 0.012397029630324595,
+      "effect_vs_none": 0.002523476835471673,
+      "effect_vs_none_ci_95": [
+        -0.004033406606197438,
+        0.00991820665410515
+      ],
+      "true_corr": 0.0076542185176550585,
+      "abs_true_corr": 0.0076542185176550585,
+      "err_when_measured": 0.014920506465796268,
+      "err_when_not_measured": 0.010458037072661065,
+      "effect": 0.004462469393135203,
+      "relative_effect": 0.4267023880419006,
+      "n_measured": 25,
+      "n_not_measured": 50
+    },
+    "WKHP|SCHL": {
+      "effect_ci_95": [
+        -0.03114123266929471,
+        -0.014249535713588847
+      ],
+      "err_none_arm": 0.048214385823268036,
+      "effect_vs_none": -0.028074904187202022,
+      "effect_vs_none_ci_95": [
+        -0.03733681512036187,
+        -0.018052604600226188
+      ],
+      "true_corr": 0.045700205534620786,
+      "abs_true_corr": 0.045700205534620786,
+      "err_when_measured": 0.020139481636066013,
+      "err_when_not_measured": 0.043288052492095545,
+      "effect": -0.023148570856029532,
+      "relative_effect": -0.5347565788564059,
+      "n_measured": 25,
+      "n_not_measured": 50
+    }
+  },
+  "corr_abs_true_vs_effect": -0.9958385006376268,
+  "corr_abs_true_vs_effect_excluding_degrading": null,
+  "corr_abs_true_vs_relative_effect": -0.9482214128825897,
+  "pairs_where_measuring_helped": 2,
+  "pairs_compared": 3,
+  "verdict": "DEPENDENCE EXPLAINS IT. Measuring helps markedly more on strongly dependent pairs (corr = -0.996). AIM selects the dependent pairs, so its advantage on them is the mechanism working as designed, NOT an artefact of selection. The rival explanation of Chen, Gong & Wang (arXiv:2511.13893) stands and the project's confound reading must be withdrawn.",
+  "elapsed_seconds": 77.8,
+  "observations": [
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.06023239879291225,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.004689723445766958,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.030542932376241026,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.07263853508346073,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.00711531392262858,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.03974413359502561,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.057499042961988406,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.0005236786160798361,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.05612526551683081,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.06993007953616576,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.008861281205864805,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.027011377743304893,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.07553970363214754,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.0072089235143659725,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.056758869247522874,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.07154200755382646,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.008902342625337775,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.02817709698245005,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.08428604254368002,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.020859067085869112,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.04964213600096018,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.06774878189853253,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.00016210027810021135,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.05837878307012566,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.05976147176865687,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.020576629182993487,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.0678011263165249,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.09169336515955329,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.0007010993771929767,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.04865566296282527,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.061197623802011616,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.005204506935880978,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.027314453901847783,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.06977136694326372,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.025292433853665145,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.08902517842644647,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.05148253218149419,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.011499801325192722,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.04338437784147566,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.05488468060073587,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.02060447402204373,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.03032803039148587,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.05197729271730599,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.00873860892444712,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.05438461557137428,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.059308074284214085,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.003779387571502803,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.04632578548051083,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.07461861128558747,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.019857616574871534,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.04391755542407091,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.057072256628545856,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.013489052230075814,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.05320889009600486,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.06335155940986434,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.028934867128777485,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.05043439379630284,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.10272349564859427,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.012182560009331458,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.06723533241218925,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.07494701608498351,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.025774399948444052,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.04623497399253861,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.08197535308136127,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.025634267066107337,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.04658739005796627,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.0681254041790449,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.01370792521322385,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.05416855739198063,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.06080971462536934,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.009414532869281315,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.037153748996009026,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.06475925016168979,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.006211147831069809,
+      "was_measured": false
+    },
+    {
+      "measured": "none",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.052818977989686135,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.0668653437047271,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.01450766200273483,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.03421903513908489,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.0509061237237399,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.006829165191952847,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.035811396093943335,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.04852172016193876,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.0012215593514376425,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.03757166604362484,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.027953889874713235,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.003879632524536436,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.06199903524420873,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.02946957058910954,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.001911511176472742,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.0385113884218491,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.009551080744042414,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.012869408740291563,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.06482811703381865,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.0394989929277129,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.016116852043500995,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.03166126272573276,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.04600145039191837,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.009830895381390696,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.03936695483712007,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.007793829499566293,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.008611604594416292,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.037264433435783964,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.02259503840369169,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.002881739428486565,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.03574908183718099,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.025531384286155687,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.008854227851244907,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.043521169363193356,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.027533845819415023,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.0006466487364790016,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.0257793176448796,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.00676617677536602,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.022917922744352726,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.04585356655741545,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.02909824230156806,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.005529973416435421,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.04527405129548031,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.010887587643304747,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.008622689192476087,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.042169799752438494,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.011168913611425663,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.003541366407508047,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.029556879726265247,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.023253152225371776,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.009356776548843485,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.04166726980351709,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.009599569417426485,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.0008707933486954943,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.04957628572157776,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.02533786775113049,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.014861752901192083,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.04120477354289617,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.01785287607211021,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.014913048566283536,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.06038625143622045,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.032538594850863856,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.024293594750432024,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.06810407825515372,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.029025151259889415,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.002018171765540623,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.030912314863889352,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.032809746012210914,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.010783418043236175,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.05550711661477071,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.02541502687989816,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.0088573756342532,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.02977261202631128,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.01625715944937388,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.02541714830834688,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|WKHP",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.042635717776382843,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.08154061388815043,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.022470780840898836,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.03971403457514167,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.08126546860011857,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.006258486406872071,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.05779921281043465,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.09278839091418375,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.051459013913717974,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.04521005910389028,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.0836921772585462,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.06716352804336928,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.04421560192653825,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.06264508148439873,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.03725160225076844,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.0695980895241805,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.06984854621414543,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.018556426024169827,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.04238601514247625,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.07899197581846415,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.0026572946902034588,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.06125878193636338,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.08113202915383988,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.02400265891012435,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.04033695021974503,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.07838554212455474,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.0009188243906515237,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.03417655150189434,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.09712573172489783,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.01637494631745319,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.03359083549924443,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.0986899310573996,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.008661814366393666,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.05235143049076955,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.07008704185252787,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.004901871906452339,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.02218095949719015,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.07509041398433845,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.019347293190002664,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.03501263561386537,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.07771721740690668,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.013731330164320887,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.051483719815391404,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.0666084514874266,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.013274573782187472,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.036530642953899406,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.09679178029341497,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.002021915815655074,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.05357940621369079,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.06454754922600411,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.001991868635457865,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.04354399338591791,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.061533653311111866,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.014777015032935456,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.04653875083330962,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.086373208810539,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.009872039021735791,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.03875041552309882,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.07353863680284736,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.008195681174909396,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.0300555586636949,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.07683535153537166,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.0027195946922738733,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.05071666767243042,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.0663538974931641,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.006502136100510271,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.040152399194364856,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.09125991894707289,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.0030537367169365826,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.052000079200086424,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.07001021168697834,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.008433269742282413,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.03451650788896104,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.08098284838855793,
+      "was_measured": false
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.008414959514623958,
+      "was_measured": true
+    },
+    {
+      "measured": "AGEP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.03979975022545866,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.06471230076391549,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.010156694170802677,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 0,
+      "corr_err": 0.04520678993309707,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.08466088217525615,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.020869849449093838,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 1,
+      "corr_err": 0.04982229528348278,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.06473566548502709,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.00904026503814075,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 2,
+      "corr_err": 0.0716009656508636,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.08100598251980662,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.013752185012289421,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 3,
+      "corr_err": 0.06924627420494447,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.07129972323848552,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.034141947138058834,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 0.5,
+      "seed": 4,
+      "corr_err": 0.038060248801159116,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.08358547497022871,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.0012029677486499087,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 0,
+      "corr_err": 0.01806876532668894,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.09528386329421494,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.017689527604310626,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 1,
+      "corr_err": 0.012949203456500476,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.059605663365327244,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.02984082121283213,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 2,
+      "corr_err": 0.04630821646402335,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.10169506570804462,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.003234852793690124,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 3,
+      "corr_err": 0.013474371648351531,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.06820590053221619,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.0027087264371354943,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 1.0,
+      "seed": 4,
+      "corr_err": 0.025487910261638325,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.09311589701048303,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.009064730703185371,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 0,
+      "corr_err": 0.020073846139572846,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.07310438984987679,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.0013369423166344468,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 1,
+      "corr_err": 0.008793123886176125,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.06233274119692271,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.022108288871750606,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 2,
+      "corr_err": 0.012789411152462571,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.11337985083658275,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.014017477993461702,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 3,
+      "corr_err": 0.00014343808718957074,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.07842246983753888,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.015272525791931356,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 2.0,
+      "seed": 4,
+      "corr_err": 0.008075085129967574,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.07064614456922977,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.012026847563779992,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 0,
+      "corr_err": 0.00849231918113725,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.05608516679275334,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.0025410828397702543,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 1,
+      "corr_err": 0.01407434087756182,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.06663152425072451,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.0090020757346893,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 2,
+      "corr_err": 0.00263275032377841,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.06624886841054214,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.0044505722795456296,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 3,
+      "corr_err": 0.001954068454640051,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.08694284480445526,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.00824151375633893,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 4.0,
+      "seed": 4,
+      "corr_err": 0.0033895102401051563,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.04316355415671396,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.009083880041848095,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 0,
+      "corr_err": 0.006966630216974648,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.07630257769046506,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.007841498165690517,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 1,
+      "corr_err": 0.008598041399606834,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.060980399563151544,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.004572037245966337,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 2,
+      "corr_err": 0.007670249543012778,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.09677753085716129,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.0017258278269084671,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 3,
+      "corr_err": 0.004661872076519309,
+      "was_measured": true
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|WKHP",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.039304767918527946,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "AGEP|SCHL",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.01883377724600805,
+      "was_measured": false
+    },
+    {
+      "measured": "WKHP|SCHL",
+      "evaluated": "WKHP|SCHL",
+      "target_eps": 8.0,
+      "seed": 4,
+      "corr_err": 0.004947313162195717,
+      "was_measured": true
+    }
+  ]
+}

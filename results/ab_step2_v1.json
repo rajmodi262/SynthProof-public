@@ -1,0 +1,98 @@
+[
+ {
+  "dataset": "fire",
+  "mech": "aim",
+  "eps": 1.0,
+  "seed": 0,
+  "useful": 0.751,
+  "tstr": 0.502,
+  "proved": 1.0,
+  "secs": 16.5,
+  "pairs": 2,
+  "target_pairs": 0
+ },
+ {
+  "dataset": "fire",
+  "mech": "aim",
+  "eps": 8.0,
+  "seed": 0,
+  "useful": 0.6558,
+  "tstr": 0.4383,
+  "proved": 7.9996,
+  "secs": 24.9,
+  "pairs": 9,
+  "target_pairs": 0
+ },
+ {
+  "dataset": "fire",
+  "mech": "mst",
+  "eps": 1.0,
+  "seed": 0,
+  "useful": 0.9833,
+  "tstr": 0.6573,
+  "proved": 1.0,
+  "secs": 5.4,
+  "pairs": 8,
+  "target_pairs": 1
+ },
+ {
+  "dataset": "fire",
+  "mech": "mst",
+  "eps": 8.0,
+  "seed": 0,
+  "useful": 0.9805,
+  "tstr": 0.6553,
+  "proved": 7.9996,
+  "secs": 2.3,
+  "pairs": 8,
+  "target_pairs": 1
+ },
+ {
+  "dataset": "adult",
+  "mech": "aim",
+  "eps": 1.0,
+  "seed": 0,
+  "useful": 0.8502,
+  "tstr": 0.6634,
+  "proved": 1.0,
+  "secs": 58.4,
+  "pairs": 6,
+  "target_pairs": 1
+ },
+ {
+  "dataset": "adult",
+  "mech": "aim",
+  "eps": 8.0,
+  "seed": 0,
+  "useful": 0.8394,
+  "tstr": 0.6549,
+  "proved": 7.9996,
+  "secs": 71.3,
+  "pairs": 11,
+  "target_pairs": 2
+ },
+ {
+  "dataset": "adult",
+  "mech": "mst",
+  "eps": 1.0,
+  "seed": 0,
+  "useful": 0.8248,
+  "tstr": 0.6435,
+  "proved": 1.0,
+  "secs": 3.8,
+  "pairs": 11,
+  "target_pairs": 2
+ },
+ {
+  "dataset": "adult",
+  "mech": "mst",
+  "eps": 8.0,
+  "seed": 0,
+  "useful": 0.8385,
+  "tstr": 0.6542,
+  "proved": 7.9996,
+  "secs": 2.9,
+  "pairs": 11,
+  "target_pairs": 3
+ }
+]

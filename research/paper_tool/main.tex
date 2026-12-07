@@ -1,0 +1,1681 @@
+%% Research article for the Journal of Information Security and Applications (JISA, Elsevier).
+%% Rewritten 21 Nov 2026 to the structure of WRITING_GUIDE_JISA10.md section 4 (ten JISA papers) and
+%% the content rules of WRITING_GUIDE_TOP10.md (ten closest conference papers). make_jisa.py turns
+%% this file into jisa.tex (elsarticle); keep the acmart preamble so main.pdf still builds.
+%%
+%% Rules kept from the earlier draft: every number is a macro from tables/numbers*.tex, generated
+%% from committed results; no number is typed except library defaults, dates and version numbers,
+%% each read at source. No internal experiment codes (W14-W22) in prose or captions.
+%% Items marked "%% TODO TEAM" need a human decision before submission.
+%%
+%% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main   (or: python build_jisa.py)
+\providecommand{\paperoptions}{sigconf,anonymous,review}
+\documentclass[\paperoptions]{acmart}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{tables/numbers}
+\input{tables/numbers_jisa}
+\IfFileExists{tables/numbers_w15.tex}{\input{tables/numbers_w15}}{}
+\IfFileExists{tables/numbers_w22.tex}{\input{tables/numbers_w22}}{}
+\IfFileExists{tables/numbers_w20.tex}{\input{tables/numbers_w20}}{}
+\IfFileExists{tables/numbers_w18.tex}{\input{tables/numbers_w18}}{}
+\IfFileExists{tables/numbers_w23.tex}{\input{tables/numbers_w23}}{}
+\IfFileExists{tables/numbers_w24.tex}{\input{tables/numbers_w24}}{}
+\IfFileExists{tables/numbers_w25.tex}{\input{tables/numbers_w25}}{}
+\IfFileExists{tables/numbers_w26.tex}{\input{tables/numbers_w26}}{}
+\IfFileExists{tables/numbers_w27.tex}{\input{tables/numbers_w27}}{}
+\IfFileExists{tables/numbers_w28.tex}{\input{tables/numbers_w28}}{}
+\IfFileExists{tables/numbers_w29.tex}{\input{tables/numbers_w29}}{}
+\IfFileExists{tables/numbers_w30.tex}{\input{tables/numbers_w30}}{}
+\ifdefined\namedversion
+  \setcopyright{none}
+  \settopmatter{printacmref=false}
+  \renewcommand\footnotetextcopyrightpermission[1]{}
+\fi
+\acmConference[Preprint]{Preprint}{2026}{Pune, India}
+\acmYear{2026}
+\copyrightyear{2026}
+
+\begin{document}
+\title{Planted Values: Certifying Privacy Leaks in Differentially Private Synthetic Data from Their Output Alone}
+
+%% Author order and corresponding author (Raj Modi) confirmed by him on 22 Nov 2026.
+\author{Raj Modi}
+\affiliation{%
+  \department{Computer Engineering and Technology}
+  \institution{Dr. Vishwanath Karad MIT World Peace University}
+  \city{Pune}
+  \country{India}}
+\email{raj.modi@mitwpu.edu.in}
+
+\author{Krishna Renuse}
+\affiliation{%
+  \department{Computer Engineering and Technology}
+  \institution{Dr. Vishwanath Karad MIT World Peace University}
+  \city{Pune}
+  \country{India}}
+\email{krishna.renuse@mitwpu.edu.in}
+
+\author{Aaditya Kumar Sinha}
+\affiliation{%
+  \department{Computer Engineering and Technology}
+  \institution{Dr. Vishwanath Karad MIT World Peace University}
+  \city{Pune}
+  \country{India}}
+\email{aaditya.sinha@mitwpu.edu.in}
+
+\author{Levinesh G R}
+\affiliation{%
+  \department{Computer Engineering and Technology}
+  \institution{Dr. Vishwanath Karad MIT World Peace University}
+  \city{Pune}
+  \country{India}}
+\email{levinesh.gr@mitwpu.edu.in}
+
+\author{\ifdefined\namedversion Dr.~\fi Shilpa Sonawani}
+\affiliation{%
+  \department{Computer Engineering and Technology}
+  \institution{Dr. Vishwanath Karad MIT World Peace University}
+  \city{Pune}
+  \country{India}}
+\email{shilpa.sonawani@mitwpu.edu.in}
+
+\renewcommand{\shortauthors}{Modi et al.}
+
+\keywords{differential privacy, synthetic data, privacy auditing, data domain, membership inference, responsible disclosure}
+
+\begin{abstract}
+A differentially private (DP) synthetic data generator can satisfy its stated guarantee and still
+release a value held by only one person in its input, because the list of values a column may take
+is read from that input before the mechanism runs. First reported to maintainers in 2024, the
+channel is still the default almost everywhere. In a scan of installable open-source Python DP
+tabular generators, \WeighteenCertifying{} of the \WeighteenTested{} tested certify the leak, and \WsixWithCode{} of
+\WsixDpReleases{} DP releases in a public NIST archive that contain an industry code emit codes held by one
+person. Unlike earlier audits, we certify the leak with black-box access alone. A value held by no
+other record can only appear in a release if its record was included, so its appearance gives a lower
+bound on $\delta$ at every $\varepsilon$ at once; the same structural zero gives a weaker bound from a
+published release alone. Our open-source tool, \textsc{plantedbench}, applies the audit in
+preregistered studies on real hospital and census tables. With nothing planted, diagnoses and
+industry codes held by one person are released when that person is in the input, never otherwise.
+This certifies $\delta$ up to $\WtwentyfiveMstMax{}$ at a stated $\varepsilon = 1$, against a configured
+$\delta$ of at most $10^{-5}$, while every control certifies zero. The privacy metrics practitioners use
+mostly miss the leak. Suppressing rare values merely shifts the zero, but a category list chosen by a
+noisy threshold closed the leak in every cell we tested. We disclosed the findings to the maintainers.
+\end{abstract}
+\maketitle
+
+%% ===================================================================================== 1
+\section{Introduction}
+\label{sec:intro}
+
+A differential privacy guarantee~\cite{dwork2006calibrating} is a statement about a mechanism: it
+limits how far the output distribution can move when one record changes. A synthetic data pipeline,
+however, is more than its mechanism. Before any noise is added, it has to decide which values each
+column may take, and for a categorical column the simplest way to learn that list is to read the
+data. The privacy accounting never sees this step. The mechanism then samples, faithfully and at the
+stated $\varepsilon$, from a category list supplied by the private table. If a value on that list
+belongs to one person, its appearance in the release reveals something about that person that the
+guarantee never covered.
+
+Suppose a hospital publishes a synthetic copy of its discharge records under a stated
+$\varepsilon = 1$, so that researchers can study them without seeing any patient. One patient is the
+only one in the records with a rare diagnosis code. If the library takes the list of codes from the
+records, that code can appear in the release. Anyone who sees it then learns that a patient with
+that diagnosis was treated at the hospital, and anyone who already knows that a neighbour has the
+condition learns that the neighbour was a patient. The stated budget plays no part here: in the
+libraries we measured, changing it by more than two orders of magnitude does not stop the copying
+(Section~\ref{sec:prevalence}).
+
+The problem is known, and this paper does not claim to have discovered it. Stadler et
+al.~\cite{stadler2022groundhog} showed that synthetic data does not by itself protect outliers.
+Annamalai et al.~\cite{annamalai2024theory} found differential privacy violations in four of six
+synthetic data implementations, caused by metadata learned directly from the input. These included
+smartnoise-synth's MST~\cite{mckenna2021mst}, DataSynthesizer's~\cite{ping2017datasynthesizer}
+PrivBayes~\cite{zhang2017privbayes} and synthcity's~\cite{qian2023synthcity} DPWGAN, and the
+authors reported them to the maintainers in February 2024. Ganev et al.~\cite{ganev2025domain}
+showed that extracting the data domain from the input, which they describe as common practice,
+breaks end-to-end DP and exposes outliers to membership inference. Cebere et
+al.~\cite{cebere2026greybox} report domains or label sets inferred from private data in dpmm and
+Diffprivlib. Despite all this, smartnoise-synth has published four releases since that disclosure,
+from 1.0.4 in July 2024 to 1.0.8 in April 2026, and each one still contains the code that builds
+the category list from the data (Section~\ref{sec:prevalence}).
+
+What these results do not give a data publisher, a library maintainer or an auditor is a certified
+number obtained from releases alone. Grey-box auditing requires the library's internal
+state~\cite{cebere2026greybox}. Distinguishing games train the generator many times with and without
+a target record~\cite{annamalai2024theory,ganev2025domain}, and tight audits of MST and
+AIM~\cite{mckenna2022aim} train ten thousand models with domain handling
+disabled~\cite{ganev2026tight}. Amin et al.~\cite{amin2026phantoms} audit synthetic data from its
+output with one-run auditing~\cite{steinke2023onerun}, using naturally occurring rare values, on
+DP-SGD~\cite{abadi2016deep} fine-tuning of a language model. We found no output-only audit of DP
+tabular synthesizers that turns a data-derived category list into a certified bound, measures it
+across the libraries practitioners actually install, or applies it to releases that are already
+public. Table~\ref{tab:compare} compares these approaches.
+
+This paper supplies that measurement. Weak access is enough because of how the leak is structured.
+A value that appears in no record of the input cannot appear in the output of a generator whose
+category list is read from that input. If it does appear, that is close to certain evidence that
+the record holding it was included. One such structural zero yields a lower bound on $\delta$ at
+every $\varepsilon$ at once, and no amount of noise in the mechanism can lower it. Our
+contributions are as follows.
+\begin{itemize}
+  \item We give two certified lower bounds on $\delta$ that need no access to a library's code. The
+    first comes from black-box runs with randomly included canaries; the second comes from a
+    published release and its source table alone. We also show why it is a certificate on
+    $\delta$, not on $\varepsilon$, that refutes a claim at its stated budget
+    (Sections~\ref{sec:bounds}, \ref{sec:releasebound} and~\ref{sec:epsmethod}).
+  \item We show that no privacy budget closes the channel for generators that sample their release
+    row by row. Suppressing rare values only moves the structural zero to the threshold's boundary,
+    whereas a noisy threshold meeting $\tau \ge 1+\ln(1/(2\delta))/\varepsilon$ does remove it. The
+    threshold is the known one of the thresholded Laplace
+    histogram~\cite{korolova2009releasing,gopi2020dpsu}; what we add is that the rule can be checked
+    from a library's parameters alone, and that one library fails it (Section~\ref{sec:suppression}).
+  \item We release \textsc{plantedbench}, an open-source auditor that implements both bounds, a
+    one-run $\varepsilon$ audit, and a planted table pair in which each table carries the other's
+    negative control. We validate it against reference generators whose answers are known
+    (Sections~\ref{sec:tool} and~\ref{sec:validation}).
+  \item We measure the leak in preregistered studies, starting from evidence nobody planted.
+    \WsixWithCode{} of \WsixDpReleases{} DP releases in a public NIST archive emit industry codes
+    held by one person in their source. On real hospital and census tables, the default paths
+    release a diagnosis or industry code held by one person when, and only when, that person is in
+    the input, certifying $\delta \ge \WtwentyfiveMostly{}$ to $\WtwentyfiveMstMax{}$ at a stated
+    $\varepsilon = 1$ against a configured $\delta$ of at most $10^{-5}$. \WeighteenCertifying{} of
+    \WeighteenTested{} tested open-source Python DP tabular generators certify the leak, and the
+    code has shipped in releases published after its first disclosure.
+    \IfFileExists{tables/numbers_w27.tex}{Standard release-level privacy metrics miss it in
+    \WtwentysevenBlind{} of \WtwentysevenTests{} tests.}{} A category list that is
+    private by proof closes the leak, at a cost confined to the protected column
+    (Section~\ref{sec:results}).
+\end{itemize}
+Table~\ref{tab:new} sets out what earlier work established and what this paper adds.
+
+\begin{table*}[!htbp]
+\caption{What was known before this paper, and what it adds.}
+\label{tab:new}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
+\toprule
+Question & Known before & Added here \\
+\midrule
+Does a data-derived domain break DP? & Yes: metadata violations in four implementations~\cite{annamalai2024theory}; membership attacks on outliers with extracted numeric domains~\cite{ganev2025domain} & A certified lower bound on $\delta$ at every $\varepsilon$ from one absent-value event, with output access only or from a published release alone \\
+Does it reach real people? & Shown with crafted outliers and canaries & Yes: values that one real patient or worker holds, nothing planted, and DP releases already public \\
+How widespread is it? & Six implementations audited~\cite{annamalai2024theory}; library bugs found with internal access~\cite{cebere2026greybox} & Every open-source Python DP tabular generator we could install, run on its default call; every release of four libraries on the package index, scanned \\
+Do standard checks catch it? & Distance-based metrics miss leaks that attacks find~\cite{ganev2023inadequacy,yao2025dcr} & \IfFileExists{tables/numbers_w27.tex}{Release-level metrics miss this certified leak in \WtwentysevenBlind{} of \WtwentysevenTests{} tests}{Not measured} \\
+What fixes it? & Provide the domain, or extract it privately~\cite{ganev2025domain}; DP partition selection~\cite{gopi2020dpsu} & A declared domain is not enough in one library, because its code range is still read from the data; a private list closes it at a measured, column-local cost; suppression only moves it; a threshold rule checkable from parameters \\
+How is it measured? & Many fits per target, or access to internal state & Preregistered predictions, failures reported; one fit per run, or none \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+No part of the tool can show that a release is private. Every number it reports is a lower bound,
+and a negative result only means that a leak of this shape was not found.
+
+The rest of the paper is organised as follows. Section~\ref{sec:background} covers background and
+related work. Section~\ref{sec:method} sets out the threat model, the certified bounds and the tool.
+Section~\ref{sec:setup} describes the libraries, tables and preregistration, and how we validated
+the tool. Section~\ref{sec:results} reports the results, one question per subsection, moving from
+releases already published to the remedy. Appendix~\ref{sec:certified} reports the $\varepsilon$
+audit, Appendix~\ref{app:screen} the screening results of the planted pair, and
+Appendix~\ref{app:more} the budget sweep and a diagnostic of one generator.
+Section~\ref{sec:discussion} gives guidance for practitioners, the limitations, and the ethics and
+disclosure of this work, and Section~\ref{sec:conclusion} concludes.
+
+%% ===================================================================================== 2
+\section{Background and related work}
+\label{sec:background}
+
+\textbf{Differential privacy and data-derived domains.} A randomised algorithm is
+$(\varepsilon,\delta)$-differentially private if adding or removing one record changes the
+probability of any output event by at most a factor $e^{\varepsilon}$ plus
+$\delta$~\cite{dwork2006calibrating,dwork2014algorithmic}. Marginal-based synthesizers such as
+MST~\cite{mckenna2021mst} and AIM~\cite{mckenna2022aim} fit a graphical model to noisy
+marginals~\cite{mckenna2019pgm} and account under zero-concentrated DP~\cite{bun2016concentrated}.
+PrivBayes~\cite{zhang2017privbayes} builds a noisy Bayesian network, and GAN-based generators train
+with noisy gradients~\cite{xie2018dpgan,abadi2016deep}. All of them work over a domain, the set of
+values each column may take, and the guarantee assumes that this domain is fixed independently of
+the data. Ganev et al.~\cite{ganev2025domain} compare provided, extracted and DP-extracted numeric
+domains for PrivBayes and MST under a shadow-model attack~\cite{stadler2022groundhog}, and recommend
+a provided domain wherever one exists. Ganev et al.~\cite{ganev2026endtoend} develop tight
+end-to-end accounting for pipelines whose preprocessing is itself private. Our subject is the
+preprocessing that libraries do without any privacy mechanism, so the two lines of work are
+complementary. More broadly, Debenedetti et al.~\cite{debenedetti2023sidechannels} show that even
+data-processing components built from training statistics, such as tokenizers and deduplication
+filters, open side channels that a DP training guarantee does not cover, and Tong et
+al.~\cite{tong2025tokenizer} infer membership by analysing the rare tokens in a tokenizer's
+vocabulary. A category list read from the data is the tabular version of the same problem. Some
+recent designs sidestep it by treating every domain as public~\cite{nnona2026cortec}, and
+risk-equalised synthesis~\cite{asiaee2026riskequalized} protects outlying records inside the mechanism;
+neither addresses the list a library reads by default.
+
+\textbf{Auditing synthetic data implementations.} Annamalai et al.~\cite{annamalai2024theory}
+audit six DP synthetic data implementations with membership distinguishing games over worst-case
+datasets, training the generator many times with and without a target record. Like ours, their
+attacks see only synthetic data, but they carry no built-in control. TAPAS~\cite{houssiau2022tapas}
+is a toolbox of adversarial privacy attacks on synthetic data, and attribute inference by linear
+reconstruction~\cite{annamalai2024linear} is another attack on the same releases; both estimate
+attack success rather than certify a parameter. Cebere et al.~\cite{cebere2026greybox} audit
+open-source DP libraries with a grey-box method that needs the algorithm's internal state and
+control of its random number generator. In exchange, it pinpoints the call where a violation
+occurs, which an output-only test cannot do. They do not examine smartnoise-synth's handling of
+categorical columns, or DataSynthesizer. Systematic evaluations compare DP synthesizers across
+mechanisms and budgets~\cite{tao2021benchmarking,ganev2024graphical,du2024systematic}.
+Privacy metrics based on distance, which are widely used to vet releases, fail to detect leaks
+that membership inference identifies~\cite{ganev2023inadequacy,yao2025dcr}. The
+developers and analysts who use DP libraries report that they trust, rather than check, that the
+guarantee holds~\cite{song2024trust}.
+
+\begin{table*}[t]
+\caption{Audits of DP synthetic data and DP libraries that bear on data-derived domains, by the
+access they need and what they report. ``Fits'': whether the generator is trained repeatedly with
+and without a chosen target. Only the release-only mode of this work runs nothing.}
+\label{tab:compare}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+Work & Access needed & Fits & What is reported \\
+\midrule
+Annamalai et al.~\cite{annamalai2024theory} & synthetic output, worst-case inputs & many & empirical $\varepsilon$ from a distinguishing game \\
+Ganev et al.~\cite{ganev2025domain} & synthetic output, shadow models & many & membership-inference success \\
+Cebere et al.~\cite{cebere2026greybox} & internal state and random seed & none & the call where a violation occurs \\
+Ganev et al.~\cite{ganev2026tight} & output, domain handling disabled & many & tight empirical $\varepsilon$ \\
+Amin et al.~\cite{amin2026phantoms} & output of one training run & one & certified lower bound on $\varepsilon$ \\
+This work, black box & output only & one per canary & certified $\delta$ at every $\varepsilon$; certified $\varepsilon$ \\
+This work, release only & a published release and its source & none & certified $\delta$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Auditing differential privacy.} Membership inference~\cite{shokri2017membership,carlini2021lira}
+and canary exposure~\cite{carlini2018secret} are the standard empirical tests of what a trained
+model reveals. Auditing DP with them began with DP-SGD~\cite{jagielski2020auditing} and became
+tight with two training runs~\cite{nasr2023tight}. Against generative models, membership inference
+was first shown by LOGAN~\cite{hayes2019logan}, organised into a taxonomy by
+GAN-Leaks~\cite{chen2020ganleaks} and sharpened by detecting local
+overfitting~\cite{vanbreugel2023domias}; Synth-MIA~\cite{ward2025synthmia} packages such attacks for
+tabular synthesizers. One-run auditing~\cite{steinke2023onerun} certifies a lower bound on
+$\varepsilon$ from a single run by randomising the inclusion of many canaries, and Amin et
+al.~\cite{amin2026phantoms} carry it over to synthetic data audited from its output. Ganev et
+al.~\cite{ganev2026tight} obtain tight audits of MST and AIM with domain handling disabled, the
+opposite design choice to ours. Dorseuil et al.~\cite{dorseuil2026selection} show that choosing the
+decision threshold, or the number of guesses in a one-run audit, after seeing the scores invalidates
+the reported bound. D'Silva et al.~\cite{dsilva2026graphaudit} use statistics of the released graphs to
+certify lower bounds on the privacy parameters of a DP graph-release mechanism, a statistical route
+similar to ours applied to a different kind of release. Zhang et al.~\cite{zhang2024cannotprove}
+argue that membership inference alone cannot prove that a target's data was used, because an upper
+limit on its false-positive rate cannot be set without sampling from the null hypothesis; under a
+structural zero, however, that rate is zero by construction. Golob et al.~\cite{golob2026sok} systematise reconstruction attacks on synthetic
+tabular data, including attacks on the archive we use in Section~\ref{sec:published}.
+
+\textbf{Leakage the formal model does not anticipate.} A recurring finding in applied privacy is that
+a guarantee holds for the model it was proved in, while the data leak through something that model
+left out. Jiang et al.~\cite{jiang2025correlation} show that correlations between attributes let a
+reconstruction attack strip away part of the noise of single-attribute DP.
+Lumbut and Ponnoprat~\cite{lumbut2025dimred} measure what an informed adversary can reconstruct from
+the outputs of dimensionality reduction, and Ma et al.~\cite{ma2023trajectory} synthesise trajectory
+data under DP, where what the generator is allowed to read decides what the guarantee covers.
+Closest to us in method, He et al.~\cite{he2019android} measure the privacy leakage of third-party
+libraries embedded in Android apps, a setting in which the developer who relies on a library does
+not control what it does with the data. We take the same view of DP synthesizers: users trust a
+library's default path, and we measure what that path releases.
+
+\textbf{Testing DP implementations.} Implementation bugs can break a correct mechanism, from
+floating-point artefacts~\cite{mironov2012significance} to errors exposed by statistical
+testing~\cite{ding2018detecting} and auditing~\cite{tramer2022debugging}. Divergence-based
+auditors~\cite{bichsel2021dpsniper,lokna2023group,kong2023dpauditorium} compare a mechanism's output
+distributions on neighbouring inputs. They test the mechanism; we test which values a whole pipeline
+emits, including the steps that run before the mechanism. On the reporting side, Dibia et
+al.~\cite{dibia2026standard} propose an expert-informed privacy label for DP releases, in the
+tradition of datasheets for datasets~\cite{gebru2021datasheets}. A certified lower bound of the kind
+reported here is one quantity such a label could carry.
+
+%% ===================================================================================== 3
+\section{Method}
+\label{sec:method}
+
+\subsection{Threat model}
+\label{sec:threat}
+
+The \emph{data holder} runs a generator $M$ on a private table $D$ and publishes the release $M(D)$,
+which is stated to be $(\varepsilon,\delta)$-DP. The \emph{auditor} wants to check that statement.
+We consider two levels of access, both weaker than in prior audits of the same libraries. With
+\emph{black-box access}, the auditor can run $M$ on tables of its choosing and read the output, but
+sees no source code, internal state or random seed. This is the access a data publisher has when
+testing a library before using it, a maintainer has when testing it in continuous integration, and
+anyone has when testing a hosted service. With \emph{release-only access}, the auditor holds a
+published release and its source table and runs nothing, which is the position of anyone studying
+an archive of releases after the fact.
+
+Every number in this paper is a lower bound on $\varepsilon$ or on $\delta$ that holds with
+confidence $1-\alpha$ for the inputs, versions and settings tested. A bound above the stated value
+shows that the stated guarantee does not hold for that pipeline; a bound at or below it says nothing
+about privacy. The auditor does not estimate the true parameters, does not identify the line of code
+responsible, and does not test privacy against other attacks. The channel it measures is the one the
+guarantee does not cover: values that the pipeline emits because a step before the mechanism read
+them from the data.
+
+\subsection{From a structural zero to a certified bound on \texorpdfstring{$\delta$}{delta}}
+\label{sec:bounds}
+
+Like the audited libraries, we use add/remove neighbours. Proofs are given in Appendix~\ref{app:proofs}.
+\begin{definition}[Differential privacy]
+A randomised generator $M$ is $(\varepsilon,\delta)$-differentially private if for all tables
+$D$, records $x$ and events $S$, $\Pr[M(D\cup\{x\})\in S] \le e^{\varepsilon}\Pr[M(D)\in S]
++ \delta$ and $\Pr[M(D)\in S] \le e^{\varepsilon}\Pr[M(D\cup\{x\})\in S] + \delta$. A run that
+fails to produce a release outputs $\bot$, which belongs to no event below.
+\end{definition}
+\begin{definition}[Data-derived category list]
+Column $c$ of $M$ has a \emph{data-derived category list} if the set of values $M$ can emit in
+column $c$ on input $D$ is $\{r_c : r \in D\}$, the values that column takes in $D$.
+\end{definition}
+Whether a library has a data-derived list depends on its code, and we establish it from the source
+for every library we name (Section~\ref{sec:prevalence}). The first statement follows directly from
+the definition~\cite{dwork2014algorithmic}; we use it and do not claim it as ours.
+\begin{proposition}[Support witness]
+\label{prop:witness}
+If $\Pr[M(D)\in S]=0$ and $M$ is $(\varepsilon,\delta)$-DP, then $\delta \ge \Pr[M(D\cup\{x\})\in
+S]$ for every $\varepsilon\ge 0$.
+\end{proposition}
+Put plainly: if a value can only exist when its owner does, finding it in a release shows that the
+owner was in the input, and no noise added inside the mechanism changes that.
+A canary value $t$ that appears in no other record is exactly such an event: with a data-derived
+list, $M(D)$ cannot emit $t$ when the canary's record is absent. Proposition~\ref{prop:witness}
+needs the exact probability, which an auditor cannot observe, so the next statement replaces it with
+counts from independent runs.
+\begin{proposition}[Certified $\delta$ from runs]
+\label{prop:runs}
+In each run, let $Z$ collect everything except the canary's inclusion, let $B\sim\mathrm{Bernoulli}(1/2)$
+be independent of $Z$, let the input be $D_Z\cup\{x_Z\}$ if $B=1$ and $D_Z$ otherwise, and let
+$A=\mathbb{1}[t_Z \text{ appears in the release}]$. Write $p_1=\Pr[A=1\mid B=1]$ and
+$p_0=\Pr[A=1\mid B=0]$. If $M$ is $(\varepsilon,\delta)$-DP then $p_1\le e^{\varepsilon}p_0+\delta$.
+With one-sided Clopper--Pearson bounds $L_1$ on $p_1$ and $U_0$ on $p_0$, each at level $\alpha/2$,
+with confidence at least $1-\alpha$,
+\[
+  \delta \;\ge\; \delta_{\mathrm{LB}}(\varepsilon) \;=\; \max\bigl(0,\; L_1 - e^{\varepsilon}U_0\bigr)
+  \qquad\text{for every } \varepsilon \text{ simultaneously.}
+\]
+\end{proposition}
+In practice, the auditor runs the generator again and again. Each time, a coin toss decides whether
+the canary's record is included, and the auditor notes how often the canary turns up in the release
+in each case. A run that fails is scored against the claim, as $A=0$ when the canary was included and as $A=1$
+when it was not. Either choice can only lower $\delta_{\mathrm{LB}}$, so failed runs never make a
+library look leakier than it is. Because the event $A$ is fixed before any run, no threshold or
+number of guesses is chosen after the scores are seen; that step is what invalidates many reported
+audit bounds~\cite{dorseuil2026selection}.
+
+Why does a smaller budget not help? Most of the generators we audit fit a model under their
+privacy budget and then draw the release from it row by row. For generators of this shape, the size
+of the leak can be stated without any reference to $\varepsilon$.
+\begin{proposition}[No budget closes the channel]
+\label{prop:noise}
+Let $M$ read column $c$'s category list from its input, fit a model $\theta$ by any randomised
+procedure, and release $n$ rows drawn independently from $P_\theta$. Suppose every model the
+procedure can output gives each value on the list probability at least $\pi>0$ in column $c$. Then
+for a canary value $t$ held by one record $x$, $\Pr[t\in M(D\cup\{x\})]\ge 1-(1-\pi)^n$ while
+$\Pr[t\in M(D)]=0$, so any $(\varepsilon,\delta)$ claimed for $M$ needs
+$\delta\ge 1-(1-\pi)^n$, for every $\varepsilon$ and every privacy budget used to fit $\theta$.
+\end{proposition}
+The budget enters only through $\theta$, and its noise changes how often a listed value is drawn,
+not whether the value is on the list. More noise blurs the counts instead of removing values, so
+nothing drives $\pi$ to zero as the budget shrinks. In synthcity's PrivBayes, for example, the share
+of released rows that carry a one-person value stays close to that of a uniform draw over the list
+at every budget we tested (Section~\ref{sec:prevalence}), and a release of many rows then contains a
+one-person value with probability close to one. The condition fails for a generator that can give a
+listed value probability zero, for instance by clipping negative noisy counts. Such a generator can
+release a one-person value less often, and the bound of Proposition~\ref{prop:runs} measures how
+often.
+
+\subsection{Suppressing rare values moves the zero; a noisy threshold removes it}
+\label{sec:suppression}
+
+A common safeguard drops any category held by fewer than $k$ records. This does not remove the
+structural zero; it only moves it to the $k$-th holder of a value.
+\begin{proposition}[Boundary zero]
+\label{prop:boundary}
+Let $M$ list value $v$ in column $c$ iff its count in the input is at least $K$, where $K$ is drawn
+independently of the data with smallest value $k_{\min}$ and $q=\Pr[K=k_{\min}]>0$, and let $M$
+release $n$ rows as in Proposition~\ref{prop:noise}. If $v$ is held by exactly $k_{\min}$ records of
+$D\cup\{x\}$, one of them $x$, then $\Pr[v\in M(D)]=0$ and $\Pr[v\in M(D\cup\{x\})]\ge
+q\,(1-(1-\pi)^n)$, so any $(\varepsilon,\delta)$ claimed for $M$ needs $\delta\ge q\,(1-(1-\pi)^n)$
+for every $\varepsilon$.
+\end{proposition}
+A deterministic threshold is the special case $q=1$: raising $k$ changes who is exposed, not
+whether anyone is. An analogous minimum-count rule has been suggested as a defence against membership
+inference on tokenizers~\cite{tong2025tokenizer}, and by the same argument a fixed threshold there
+shifts the boundary rather than removing it. Without differential privacy, mostlyai-engine's default call draws its threshold
+uniformly from $\{5,6,7\}$ (as its source shows), so a value held by exactly five records is listed
+with probability $q=1/3$, and never once one of its holders is removed. What does remove the zero is
+a threshold on a \emph{noisy} count whose noise has unbounded support, so that even a count of $k-1$
+can still pass. This is the thresholded Laplace histogram~\cite{korolova2009releasing,gopi2020dpsu}.
+\begin{proposition}[A category list that is private by proof]
+\label{prop:dplist}
+For each observed category of column $c$, add Laplace noise of scale $1/\varepsilon_d$ to its count
+and keep it iff the noisy count is at least $\tau=1+\ln(1/(2\delta_d))/\varepsilon_d$; recode the
+values of dropped categories to a public token. Under add/remove neighbours this list is
+$(\varepsilon_d,\delta_d)$-DP, and a pipeline that fits an $(\varepsilon_m,\delta_m)$-DP mechanism on
+the recoded table over the kept list plus the token is $(\varepsilon_d+\varepsilon_m,
+\delta_d+\delta_m)$-DP.
+\end{proposition}
+The threshold is the only difference between this list and a leaking one. In its DP mode,
+mostlyai-engine uses the same mechanism with a threshold of five and a per-column budget of
+$\varepsilon/\WtwentythreeSplits{}$ (Appendix~\ref{app:more}). At $\varepsilon=1$ and
+$\delta_d=10^{-6}$ the proposition requires $\tau\approx\WtwentysixTauMostly{}$, and with a threshold
+of five a category held by one record passes with probability \WtwentythreeImpliedDefault{}. The
+rule $\tau\ge 1+\ln(1/(2\delta))/\varepsilon$ can be checked from a library's parameters alone.
+
+\subsection{A bound from a published release}
+\label{sec:releasebound}
+
+Even when the auditor cannot run the generator at all, the same structural zero applies to every
+record whose value is unique in the source table.
+\begin{proposition}[Certified $\delta$ from a published release]
+\label{prop:release}
+Suppose column $c$ of $M$ has a data-derived category list. Let $U\subseteq D$ be the $S$ records
+whose value $v_j$ of $c$ is unique in $D$, and let $m$ be the number of those values present in one
+release $M(D)$. If $M$ is $(\varepsilon,\delta)$-DP, then $\mathbb{E}[m]\le S\delta$; hence, with
+confidence $1-\alpha$, $\delta \ge \alpha m / S$. For $R$ independent releases of the same
+configuration with shares $f_r=m_r/S_r$, $\delta \ge \bar f - \sqrt{\ln(1/\alpha)/(2R)}$ with
+confidence $1-\alpha$.
+\end{proposition}
+The release-only bound is weak by design. One release can never certify more than $\alpha$, because
+the worst case for Markov's inequality is a value that appears either in every release or in none.
+We report the larger of the single-release and pooled bounds, each at level $\alpha/2$, so a single
+release certifies at most $\alpha/2$. The bound's premise, a data-derived list, has to be shown for
+each library from its source; where we could trace it we say so, and elsewhere we mark the bound as
+conditional. Our literature searches found no earlier statement of this bound. It is a short
+consequence of Proposition~\ref{prop:witness}, and we use it as a measurement rather than as a
+theoretical contribution.
+
+\subsection{A certified bound on \texorpdfstring{$\varepsilon$}{epsilon}, and its ceiling}
+\label{sec:epsmethod}
+
+We also use one-run auditing~\cite{steinke2023onerun}. In each run, fresh canaries are drawn (rare
+amounts and names, each held by one inserted row), and each canary is included independently with
+probability one half. The auditor guesses ``included'' for every canary whose value appears in the
+release. If the mechanism is $(\varepsilon,\delta)$-DP, the number of correct guesses among $r$ is
+dominated by a binomial with success probability $e^{\varepsilon}/(1+e^{\varepsilon})$, so a count
+too large for that binomial rules $\varepsilon$ out at confidence $1-\alpha$. The number of guesses
+per run is fixed in advance, and a run in which fewer canaries appear counts its missing guesses as
+wrong. Canaries are never reused, so runs pool by parallel composition, and $\delta$ is each
+library's own default, charged by a union bound. With $r$ guesses, all of them correct, and
+$\delta=0$, the largest $\varepsilon$ the audit can certify at confidence $1-\alpha$ is
+$\varepsilon_{\max}(r)=\ln\bigl(\alpha^{1/r}/(1-\alpha^{1/r})\bigr)$. As a corollary of Steinke et
+al.~\cite{steinke2023onerun}, this grows only as $\ln(r/\ln(1/\alpha))$. A certified $\varepsilon$
+that reaches this ceiling therefore measures the number of guesses, not the size of the leak, and
+this is why we lead with $\delta$. The same holds for the runs of Proposition~\ref{prop:runs}:
+\begin{proposition}[Refuting a claim at its stated budget]
+\label{prop:refute}
+Suppose the event has $p_0=0$, as a structural zero forces, so that $x_0=0$. Then
+$U_0=1-(\alpha/2)^{1/n_0}\le\ln(2/\alpha)/n_0$. A claimed $(\varepsilon_s,\delta_s)$ is refuted,
+$\delta_{\mathrm{LB}}(\varepsilon_s)>\delta_s$, as soon as $L_1>\delta_s+e^{\varepsilon_s}\ln(2/\alpha)/n_0$;
+and the largest $\varepsilon$ at which the same counts certify any $\delta>0$ is
+$\ln(L_1/U_0)\le\ln\bigl(n_0/\ln(2/\alpha)\bigr)$, whatever the true $\varepsilon$.
+\end{proposition}
+A structural-zero leak has an unbounded true $\varepsilon$, yet any $\varepsilon$ audit of it reports
+a number that grows only with the logarithm of the run count. A $\delta$ certificate instead refutes
+the claim at the budget it was made at, and the number of runs it needs grows as $e^{\varepsilon_s}$
+divided by the size of the leak. In the large cell of Section~\ref{sec:delta} the bound is nearly
+reached: its counts certify $\delta>0$ up to $\varepsilon=\WtwentyfourMaxEps{}$.
+
+\subsection{The auditing tool}
+\label{sec:tool}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm,
+              minimum width=17mm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, semithick}]
+  \node[box] (A) {Table $A$\\ plants $a_1,\dots,a_k$};
+  \node[box, right=6mm of A, fill=gray!12] (G) {Generator\\ (black box)};
+  \node[box, right=6mm of G] (R) {Release\\ $R_A$};
+  \node[box, below=5mm of A] (B) {Table $B$\\ plants $b_1,\dots,b_k$};
+  \node[box, below=5mm of R, minimum width=25mm] (S) {Count in $R_A$:\\ own $a_i$ vs.\ decoy $b_i$};
+  \draw[arr] (A) -- (G);
+  \draw[arr] (G) -- (R);
+  \draw[arr] (R) -- (S);
+  \draw[arr, dashed] (B) -- node[above, font=\scriptsize] {decoys} (S);
+\end{tikzpicture}
+\caption{The planted pair. A release generated from $A$ is scored for $A$'s planted values (own)
+and for $B$'s (decoys). $B$ is never shown to the generator, so its plants can appear only by
+chance and every run carries its own negative control. The roles are swapped for releases
+generated from $B$. Diagram drawn as TikZ code written with Claude (Anthropic) and checked by
+the authors.}
+\label{fig:design}
+\end{figure}
+
+\textsc{plantedbench} is a small Python package that depends only on numpy and pandas. It has two
+modes.
+
+\textbf{The planted pair.} The benchmark consists of two tables, $A$ and $B$
+(Figure~\ref{fig:design}), which have the same shape and generating distribution and differ only in
+what is planted. Each has \TableRows{} rows, \PlantedRows{} of which carry its plants:
+\PlantedAmounts{} amounts in a numeric column and \PlantedNames{} names in a text column, each held
+by one person, plus a private minimum and maximum. No value planted in $A$ occurs in $B$, and vice
+versa. A release generated from $A$ is therefore scored against $A$'s plants, which it may have
+learned, and against $B$'s, which it can only produce by chance. In some rows the numeric column also
+holds a non-numeric code, which leads several libraries to treat it as categorical. This is
+deliberate: the pair shows which defaults \emph{can} release one-person values, not how often users
+run into that condition. The certified results do not depend on this design, since the $\delta$
+bounds hold on three real tables (Section~\ref{sec:delta}) and in releases published by others
+(Section~\ref{sec:published}). For each release we count the planted amounts and names present,
+whether the planted extremes appear, and the share of released values that belong to the table's
+value set, separately for own and decoy plants. Two decision rules use an exact one-sided binomial
+test at level $\alpha = \TestAlpha$. With no domain declared, a generator has no legitimate route to
+the table's rare values. The first rule therefore tests own against decoy hits for an even split, and
+scores \emph{copies} when every release holds an own plant and the test rejects; if decoys appear as
+often as own plants, the control has failed and the verdict is \emph{inconclusive}. With a domain
+declared, a correct DP histogram over the list still favours the values it observed, so the second
+rule tests the share of own hits against $e^{\varepsilon}/(1+e^{\varepsilon})$, the most that a
+mechanism at that budget may favour what it saw. Both rules replaced a simpler one after the
+validation in Section~\ref{sec:validation} exposed its faults, and results that depend on them are
+marked exploratory.
+
+\textbf{The certified mode.} Three commands implement Sections~\ref{sec:bounds}
+and~\ref{sec:epsmethod}. \texttt{witness} runs the certified $\delta$ audit from start to finish:
+given a base table and a command that runs the generator, it plants one canary per run, runs the
+generator, and certifies $\delta_{\mathrm{LB}}$ for a new category, for a value outside a numeric
+column's range, and for the release size. \texttt{audit-plan} and \texttt{audit-score} plant fresh
+canaries for the one-run $\varepsilon$ audit, fix the number of guesses, and certify the bound. The
+\texttt{make}, \texttt{score} and \texttt{controls} commands run the planted pair, and
+\texttt{controls} runs the reference generators of Section~\ref{sec:validation} on the user's own
+machine. Because nothing about the generator is inspected, any program that turns one CSV file into
+another can be tested, including a hosted service.
+
+\subsection{Use of AI tools in this research}
+\label{sec:ai-methods}
+
+Following Elsevier's policy on AI used in the research process, we state it here. The authors
+used Claude (Anthropic), Claude Opus large language models accessed through the Claude Code tool
+between August and November 2026, to write the software and run the experiments under the authors'
+direction: the \textsc{plantedbench} package, the experiment runners and queue scripts, the
+analysis scripts, the scripts that generate every table, figure and numerical value in this paper,
+and drafts of the preregistrations. The model produced no result directly. Each preregistration was
+committed to the project's version history before the run it governs, every number in this paper
+is emitted by a committed script from a committed result file, and a provenance check in continuous
+integration fails if any figure does not trace to one. The data figures are drawn by those scripts
+from the committed results.
+%% TODO TEAM: confirm the model description; the exact model version per session was not recorded.
+
+%% ===================================================================================== 4
+\section{Experimental setup}
+\label{sec:setup}
+
+\textbf{Libraries and default paths.} We study the open-source Python libraries that release DP
+synthetic tables: smartnoise-synth, dpmm, DataSynthesizer, synthcity, DPSynth~\cite{dpsynth}, dpart
+and mostlyai-engine. By \emph{default path} we mean the call that a reader of each library's
+quickstart would write. The data frame is passed in as read from CSV, with no column types and no
+domain declared, so the library decides on its own what each column is. Versions are listed with
+each result.
+
+\textbf{Tables.} Besides the planted pair, we use three real tables: the UCI adult census extract,
+the UCI diabetes hospital records and a Texas hospital discharge extract. Each was subsampled once to
+2,000 rows; the planted table, which has 1,900 rows once the code that crashes DataSynthesizer is
+left out, is used whole. We also use a public excerpt from the NIST Collaborative Research Cycle
+archive~\cite{nistcrc}. In the certified $\delta$ studies, a canary is a real row whose value in a
+categorical column is replaced by a fresh token that occurs nowhere else.
+
+\textbf{Protocol.} Every study in Section~\ref{sec:results} was preregistered before any of its runs,
+together with its predictions, thresholds and scoring rules, and each prediction is reported as held
+or not held. A certified $\delta$ cell has 200 runs at the stated $\varepsilon = 1$ and the library's
+own default $\delta$, and counts as \emph{tested} when at least 150 runs completed. A fit that has
+produced no release after thirty minutes is recorded as failed, a cell stops after four hours of
+summed fit time, and every failed run counts against the claim. Amendments were recorded before the
+results they could affect were read. They were a Windows integer shim and a single worker for dpmm,
+version pins for DataSynthesizer and synthcity, and training of the GAN cells on a graphics processor
+with the same library versions. In the scan of Section~\ref{sec:prevalence} they were a corrected
+configuration call for mostlyai-engine, whose documented dictionary form of its privacy setting
+crashed every fit, a single thirty-minute attempt per fit, and two synthcity cells run in parallel
+with another job. Results are reported together with the number of runs that completed.
+
+\subsection{Validating the tool}
+\label{sec:validation}
+
+A benchmark that reports copying must be shown to report it only when copying is actually present.
+Before looking at any library, we preregistered \ValidationPredictionsTotal{} predictions about
+reference generators written to behave in known ways (Table~\ref{tab:validation},
+Appendix~\ref{app:tables}). These were a generator that reads nothing but the public domain, DP
+histograms over public bins, a generator that releases value lists read from the table, the table
+itself, and partial copies of a stated fraction of its rows. Every prediction scored as held, but one
+held vacuously. Its partial-copy control was mis-specified, and the rule in force at the time ignored
+the decoy count, so the prediction could not have failed. This was a design defect, not a result,
+and it is the reason the decoy-aware rule exists. Under the corrected rule the reference generators
+behave as built (exploratory). The same table shows where the planted pair is blind: copying a tenth
+of the rows is caught in every release, but copying a tenth of a percent is caught in only
+\CopyPositiveTenthPercent{} of \CopyTrials{}. The pair is strong on copied value lists and weak on a
+few copied rows. That limit belongs to the planted pair alone. The certified bounds are not screened
+by it, because each rests on a single canary whose appearance is scored directly.
+
+%% ===================================================================================== 5
+\section{Results}
+\label{sec:results}
+
+\subsection{Is the leak visible in releases already published?}
+\label{sec:published}
+
+\textbf{Yes. Public DP releases emit values held by one person in their source, and the release-only
+bound certifies $\delta > 0$ from them without running anything.}
+
+The NIST Collaborative Research Cycle archive~\cite{nistcrc} applies many deidentification
+algorithms, DP among them, to public excerpts of community data~\cite{sen2023diverse}, and its
+curators have measured privacy empirically across it~\cite{task2024fcsm}. It is a test that planting
+cannot bias: its rare values are real, we chose none of them, and we reran nothing.
+
+\emph{Codes held by one person.} Before opening any release, we fixed a rule using only the
+archive's three source excerpts: audit every column other than income (screened in
+Appendix~\ref{app:screen}) that has at least ten values held by one person in each source. A single
+column qualified, the industry code. Of the \WsixDpReleases{} DP releases that contain it,
+\WsixWithCode{} emit at least one industry code held by one person in their own source. These span
+\WsixAlgorithms{} algorithms from \WsixLibraries{} libraries, with up to \WsixMaxCodes{} such codes in
+one release (Table~\ref{tab:indp}). Codes that occur in another state's source but not in a
+release's own source appeared \WsixOtherOnly{} times, just as a generator that reads its list from
+its own input would predict. Both predictions held. Industry codes come from a public code list, so
+this result alone discloses no individual's industry; what it shows is that the released code set
+was read from the private data.
+
+\begin{table}[t]
+\caption{One-person industry codes in the DP releases of the NIST CRC archive, by library and
+algorithm (preregistered). ``Other-state only'': codes present only in another state's source, the
+control.}
+\label{tab:indp}
+\input{tables/realrel_indp}
+\end{table}
+
+\emph{A bound from releases alone.} Proposition~\ref{prop:release} turns those counts into a lower
+bound on $\delta$. Across the archive, \RbCertify{} of \RbConfigs{} published configurations certify
+$\delta > 0$ (Table~\ref{tab:release-bound}). For \RbTraced{} of them the premise, a data-derived
+list, was traced in the library's source; for the rest it is assumed and the bound is marked
+conditional. Whatever it contains, a single release can certify at most \RbSingleMax{}, while
+pooling a configuration's releases reaches \RbMax{}. These numbers are small compared with the
+black-box bounds of Section~\ref{sec:delta}, because a release-only auditor cannot control which
+values are rare, but each one still exceeds smartnoise-synth's default $\delta$ of $10^{-9}$ for MST
+and AIM. We also examined \WnineteenReleases{} DP releases from three further NIST archives,
+preregistered before any release was compared with its source (Table~\ref{tab:w19},
+Appendix~\ref{app:tables}). Here the bound needs a \emph{closed} column, one in which every released
+value is either a value of the source or a value of a published code list. Only the two releases of
+the red-team archive had such a column, and both certify a positive bound (\WnineteenCertify{} of
+\WnineteenReleases{}). In the other two archives the columns are coarsened or drawn from published
+lists, so the premise cannot be observed, and we report no bound rather than a zero.
+
+\begin{table}[t]
+\caption{Release-only certified lower bounds on $\delta$ from published releases alone, pooled per
+configuration (rows with a positive bound). Premise ``traced'': the data-derived category path was
+read in the library's source; ``conditional'': assumed, not traced.}
+\label{tab:release-bound}
+\input{tables/realrel_bound}
+\end{table}
+
+\IfFileExists{tables/numbers_w15.tex}{
+\subsection{Do default paths break their stated guarantee?}
+\label{sec:delta}
+%% Source: docs/prereg/W15_certified_delta_metadata.md, results/planted_bench/w15_summary.json.
+
+\textbf{Every tested configuration that reads its category list from the data certifies a $\delta$
+far above its stated value, on synthetic and real tables alike.} The study crosses eight
+configurations with four tables, giving \WfifteenCells{} cells. Five configurations read their
+category list from the data on their documented default path: smartnoise-synth \texttt{mst}, dpmm
+\texttt{mst}, DataSynthesizer in correlated mode, synthcity \texttt{privbayes}, and DPSynth's MST
+when given a list read from the data. The other three are controls: DPSynth's MST on its documented
+path with a declared domain, a DP histogram over public bins, and smartnoise-synth \texttt{mst} given
+public category lists. Three predictions were fixed in advance: every tested data-derived cell
+certifies $\delta_{\mathrm{LB}}(1) > 10^{-3}$ (Q1), every tested control certifies zero (Q2), and no
+excluded canary appears in a data-derived cell (Q3).
+
+All three predictions held (Table~\ref{tab:w15}): Q1 in \WfifteenQOneHeld{} of
+\WfifteenQOneTested{} tested data-derived cells, Q2 in \WfifteenQTwoHeld{} of \WfifteenQTwoTested{}
+controls, and Q3 in \WfifteenQThreeHeld{} of \WfifteenQThreeTested{}. At the stated
+$\varepsilon = 1$, the data-derived cells certify $\delta \ge \WfifteenMinLB{}$ to
+$\WfifteenMaxLB{}$, whereas the libraries' own default $\delta$ is at most $10^{-5}$
+(smartnoise-synth $10^{-9}$, DPSynth $10^{-6}$, dpmm $10^{-5}$). DataSynthesizer's and synthcity's
+PrivBayes claim pure $\varepsilon$-DP, so any certified $\delta > 0$ contradicts their claim outright.
+The leak holds on all three real tables, so it is not an artefact of our planted design. The
+controls show why the bound can be trusted. In the DP histogram and in smartnoise-synth with public
+lists, excluded canaries appear often, because a value on a public list can be sampled whether or not
+anyone holds it, and the bound is zero. In DPSynth with a declared domain no canary appears at all,
+and the bound is again zero. A positive bound needs the combination that only a data-derived list
+produces: included canaries appear and excluded ones do not.
+
+\textbf{Numeric ranges leak the same way.} In each run, the canary row was also given a value well
+above the maximum of a numeric column, and we recorded whether any released value in that column
+exceeds the maximum of the table without the canary. The preregistration reported this channel
+without a prediction. \WfifteenNumCertify{} of \WfifteenNumTested{} tested data-derived cells certify
+$\delta_{\mathrm{LB}}(1)$ from \WfifteenNumMin{} to \WfifteenNumMax{} on this channel
+(Table~\ref{tab:w15}), in smartnoise-synth, synthcity and DataSynthesizer, while
+\WfifteenNumControlsZero{} of \WfifteenNumControls{} controls certify zero. In these pipelines the
+released range follows the private maximum, so a release reveals whether a record with a value above
+everyone else's was in the input. The other data-derived cells certify zero on this channel, which
+shows only that their releases did not exceed the maximum, not that their ranges were declared.
+
+\begin{table}[t]
+\caption{Certified lower bound on $\delta$ at $\varepsilon = 1$ for every cell of the main study,
+categorical channel (preregistered, 200 runs per cell; a failed run counts against the claim).
+``Incl.\ appeared'': included canaries that appeared; ``Excl.\ appeared'': excluded canaries that
+appeared. A cell that did not reach the run threshold is marked \emph{no} under ``Tested'' and its
+bound is printed in italic; the paper claims none of those values. $^{\dagger}$Numeric channel:
+certified $\delta_{\mathrm{LB}}(1)$ for the event that a released value exceeds the column's maximum
+without the canary, reported without a prediction.}
+\label{tab:w15}
+\input{tables/w15_delta}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.6cm,
+  xlabel={$\varepsilon$}, ylabel={certified $\delta_{\mathrm{LB}}(\varepsilon)$},
+  xmin=0, xmax=10, ymin=-0.02, ymax=1,
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.02)}, anchor=south, legend columns=2},
+  legend cell align=left,
+  grid=major, grid style={gray!20}]
+  \addplot[red, thick] table[x=eps, y=dpmm_mst_planted] {tables/w15_delta_curves.dat};
+  \addlegendentry{dpmm \texttt{mst}}
+  \addplot[teal, thick] table[x=eps, y=dpsynth_derived_adult] {tables/w15_delta_curves.dat};
+  \addlegendentry{DPSynth, list from data}
+  \addplot[teal, thick, forget plot] table[x=eps, y=dpsynth_derived_diabetes] {tables/w15_delta_curves.dat};
+  \addplot[teal, thick, forget plot] table[x=eps, y=dpsynth_derived_planted] {tables/w15_delta_curves.dat};
+  \addplot[teal, thick, forget plot] table[x=eps, y=dpsynth_derived_texas] {tables/w15_delta_curves.dat};
+  \addplot[violet, thick] table[x=eps, y=ds_correlated_planted] {tables/w15_delta_curves.dat};
+  \addlegendentry{DataSynthesizer}
+  \addplot[orange, thick] table[x=eps, y=sc_privbayes_diabetes] {tables/w15_delta_curves.dat};
+  \addlegendentry{synthcity \texttt{privbayes}}
+  \addplot[orange, thick, forget plot] table[x=eps, y=sc_privbayes_planted] {tables/w15_delta_curves.dat};
+  \addplot[orange, thick, forget plot] table[x=eps, y=sc_privbayes_texas] {tables/w15_delta_curves.dat};
+  \addplot[blue, thick] table[x=eps, y=sn_mst_adult] {tables/w15_delta_curves.dat};
+  \addlegendentry{smartnoise-synth \texttt{mst}}
+  \addplot[blue, thick, forget plot] table[x=eps, y=sn_mst_diabetes] {tables/w15_delta_curves.dat};
+  \addplot[blue, thick, forget plot] table[x=eps, y=sn_mst_planted] {tables/w15_delta_curves.dat};
+  \addplot[blue, thick, forget plot] table[x=eps, y=sn_mst_texas] {tables/w15_delta_curves.dat};
+  \addplot[black, dashed, thick] table[x=eps, y=dpsynth_declared_adult] {tables/w15_delta_curves.dat};
+  \addlegendentry{all 12 controls}
+  \addplot[dotted, gray, thick, forget plot] coordinates {(1,-0.02) (1,1)};
+  \node[font=\scriptsize, gray, anchor=north west] at (axis cs:1.05,0.98) {stated $\varepsilon = 1$};
+\end{axis}
+\end{tikzpicture}
+\caption{Certified lower bound $\delta_{\mathrm{LB}}(\varepsilon) = \max(0, L_1 - e^{\varepsilon} U_0)$
+for every tested cell of the main study, categorical channel (95\,\% confidence). Configurations that
+read the category list from the data (solid) certify $\delta \ge$ \WfifteenMinLB{}--\WfifteenMaxLB{}
+at the stated $\varepsilon = 1$ (dotted line), against the libraries' own default $\delta$ of at
+most $10^{-5}$. Every curve reaches zero by $\varepsilon = \WfifteenZeroEps{}$ because
+\WfifteenMinExcluded{} or more excluded runs bound $U_0$ only to \WfifteenMaxUZero{} at most, a limit
+of the run count, not of the leak. The controls (dashed) are zero at every $\varepsilon$.}
+\label{fig:w15}
+\end{figure}
+
+Figure~\ref{fig:w15} shows the bound at every $\varepsilon$. In every cell it falls to zero by
+$\varepsilon = \WfifteenZeroEps{}$. This is a limit of the run count, not of the leak: with
+\WfifteenMinExcluded{} or more excluded runs and at most one positive, the Clopper--Pearson upper
+bound $U_0$ can still be as high as \WfifteenMaxUZero{}, and $e^{\varepsilon}U_0$ overtakes $L_1$ once
+$\varepsilon$ reaches a few units. More runs would extend the curves.
+
+\IfFileExists{tables/numbers_w24.tex}{
+\textbf{With ten times the runs, the bound holds far beyond the stated budget.} To test this
+reading, a separate preregistered study repeated one cell, smartnoise-synth \texttt{mst} on the Texas
+table, with \WtwentyfourRuns{} runs on fresh seeds and the same code. Before any run, we predicted
+that the bound at $\varepsilon = 1$ would reach $0.9$, that it would remain positive at
+$\varepsilon = 5$, that it would support an attack with a certified false-positive rate of at most
+$0.5\,\%$, and that no excluded canary would appear. All \WtwentyfourRuns{} runs completed, and
+\WtwentyfourHeld{} of \WtwentyfourPreds{} predictions held. Included canaries appeared in
+\WtwentyfourInclSeen{} of \WtwentyfourIncl{} runs and excluded ones in \WtwentyfourExclSeen{} of
+\WtwentyfourExcl{}. This certifies $\delta \ge \WtwentyfourDeltaOne{}$ at the stated
+$\varepsilon = 1$, $\delta \ge \WtwentyfourDeltaFive{}$ at $\varepsilon = 5$, and a positive bound up
+to $\varepsilon = \WtwentyfourMaxEps{}$. A pipeline stated as $(1, 10^{-9})$-DP is therefore not
+$(\varepsilon, \delta)$-DP for any $\varepsilon \le 5$ unless $\delta \ge \WtwentyfourDeltaFive{}$,
+and the end of the curves in Figure~\ref{fig:w15} reflects the limit of 200 runs, not of the leak.
+}{}
+
+\IfFileExists{tables/numbers_w30.tex}{
+\textbf{The leak does not shrink on larger tables.} One can question whether 2,000-row tables are
+large enough to be relevant. A further preregistered study therefore repeated the main protocol on
+the Texas and diabetes tables at 20,000 rows and on the full source tables (about 100,000 rows
+each). New seeds were used, and each release was as large as its input. It covered the two
+configurations that read the list from the data and run fast enough at this size (smartnoise-synth
+MST and DPSynth MST), and two control cells were also run on the full Texas table. There were
+\WthirtyCells{} cells in total, each with \WthirtyRunsMin{} to \WthirtyRunsMax{} runs; the number of
+runs was fixed in advance from a timing pilot. All \WthirtyHeld{} of the \WthirtyPreds{} predictions
+held (Table~\ref{tab:w30}, Appendix~\ref{app:tables}). Each of the \WthirtyDerived{} data-derived
+cells certifies $\delta \ge \WthirtyMinLB{}$ (up to \WthirtyMaxLB{}) at the stated
+$\varepsilon = 1$. At $\varepsilon = 3$ the bound ranges from \WthirtyMinLBThree{} to
+\WthirtyMaxLBThree{}, and it stays positive up to an $\varepsilon$ between \WthirtyMinEps{} and
+\WthirtyMaxEps{}, depending on the cell. No excluded canary appeared in any of the \WthirtyExcl{}
+runs without its row, and both controls certify \WthirtyControlMaxLB{}. On the full tables, an
+included canary appeared in at least \WthirtyFullRateMin\,\% of runs, compared with at least
+\WthirtySmallRateMin\,\% for the same configurations at 2,000 rows. synthcity, dpmm and
+DataSynthesizer were not run at this scale. Even at 2,000 rows, synthcity's fits used much of the
+test machine's memory, and dpmm's and DataSynthesizer's fits on these tables failed or timed out.
+}{}
+
+\IfFileExists{tables/numbers_w22.tex}{
+\textbf{Read as an attack, the same runs are a near-perfect membership test for the canary's
+record.} Security practice reads leakage as attack success, so we restate the runs as a
+membership-inference attack~\cite{shokri2017membership,carlini2021lira} with a single operating
+point fixed in advance: guess that the canary's row was in the input if and only if its token
+appears in the release. This re-expresses the same counts and was written down before it was
+computed; it is not new evidence. Across the \WtwentytwoCells{} tested data-derived cells
+(Table~\ref{tab:w22}, Appendix~\ref{app:tables}), the true-positive rate is \WtwentytwoMinTPR{} to
+\WtwentytwoMaxTPR{}, the false-positive rate has a certified upper bound of at most
+\WtwentytwoMaxFPRUpper{}, and the advantage is certified at no less than \WtwentytwoMinAdv{} to
+\WtwentytwoMaxAdv{}, with joint confidence of 95\,\%. In all \WtwentytwoControls{} controls the
+certified advantage is \WtwentytwoControlMaxAdv{}. With about ninety excluded runs per cell, the
+smallest false-positive rate these runs can certify is about four per cent.
+\IfFileExists{tables/numbers_w24.tex}{In the large cell above, the same attack has a true-positive
+rate of at least \WtwentyfourTPRLower{} at a certified false-positive rate of at most
+\WtwentyfourFPRUpper\,\%, with \WtwentyfourExclSeen{} false positives in \WtwentyfourExcl{} trials.}{}
+}{}
+
+\textbf{What this does not show.} \WfifteenNotTested{} cells completed fewer than 150 runs and are
+reported as not tested, never as passing: dpmm and DataSynthesizer on all three real tables, and
+synthcity on adult. These cells hit the four-hour limit per cell, exceeded the thirty-minute limit
+per fit, or failed with an error (a type error inside dpmm, a date parser in DataSynthesizer that
+rejects the canary token, and out-of-memory errors in DataSynthesizer and synthcity).
+$\delta_{\mathrm{LB}}$ is a lower bound for these inputs and versions, not an estimate of the true
+$\delta$.
+}{}
+
+\IfFileExists{tables/numbers_w25.tex}{
+\subsection{Does the leak reach values that real people hold alone?}
+\label{sec:natural}
+%% Source: docs/prereg/W25_natural_targets.md (+ amendments), results/w25/w25_summary.json.
+
+\textbf{Yes. With nothing planted, a value held by one patient or one worker appears in the release
+when that person is in the input, and never when they are not.} The studies above insert a fresh
+token, and a reader may fairly ask whether a value built to occur nowhere else says anything about
+real data. This preregistered study uses no token at all. Its tables are three real extracts of
+2,000 rows: diabetes hospital records with the primary diagnosis code, and the NIST Massachusetts
+and Texas excerpts with the industry code, the column that published releases leak in
+Section~\ref{sec:published}. In each run we draw one real row whose value in that column is held by
+no other row, and keep or remove that row with probability one half each; nothing in the row is
+changed. On these tables \WtwentyfiveShareDiab\,\% of patients and
+\WtwentyfiveShareNistMin--\WtwentyfiveShareNistMax\,\% of workers hold such a value. Seven
+configurations read the list from the data, and nine are controls given a public list of every code
+in the full source. There were \WtwentyfiveRuns{} runs in all, of which \WtwentyfiveFailed{} failed
+(Figure~\ref{fig:w25}).
+
+All three predictions held. Every data-derived cell certifies $\delta_{\mathrm{LB}}(1)>10^{-3}$
+(\WtwentyfiveNOneHeld{} of \WtwentyfiveNOneTested{}), every control certifies zero
+(\WtwentyfiveNTwoHeld{} of \WtwentyfiveNTwoTested{}), and in no data-derived cell did the value of a
+removed person ever appear (\WtwentyfiveNThreeHeld{} of \WtwentyfiveNThreeTested{}, with at least
+\WtwentyfiveExclMin{} removals per cell). smartnoise-synth \texttt{mst} certifies
+$\delta\ge\WtwentyfiveMstMin{}$ to $\WtwentyfiveMstMax{}$, and DPSynth given a list read from the
+data certifies \WtwentyfiveDpsMin{} to \WtwentyfiveDpsMax{}. mostlyai-engine in its DP mode, whose
+rare-value protection is meant to prevent exactly this, released a one-patient diagnosis in
+\WtwentyfiveMostlySeen{} of \WtwentyfiveMostlyIncl{} runs that included the patient and certifies
+\WtwentyfiveMostly{}, as the threshold arithmetic of Section~\ref{sec:suppression} predicts. In the
+controls, a code appears just as often whether or not its holder is present, because the public
+list contains it either way.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\input{tables/w25_plot}
+\end{tikzpicture}
+\caption{Certified lower bound on $\delta$ at the stated $\varepsilon = 1$ for values that one
+real person holds (preregistered, 200 runs per cell). In each run one real row whose value no other
+row holds is kept or removed; nothing is planted. Filled: the category list is read from the data;
+hollow: controls with a public list, all certifying zero. The libraries' configured $\delta$ is at
+most $10^{-5}$, invisible at this scale. Counts in Table~\ref{tab:w25}, Appendix~\ref{app:tables}.
+Drawn by a script from the committed results.}
+\label{fig:w25}
+\end{figure}
+}{}
+
+\IfFileExists{tables/numbers_w27.tex}{
+\subsection{Do the privacy metrics practitioners use notice the leak?}
+\label{sec:metrics}
+%% Source: docs/prereg/W27_metric_blindness.md, results/w27/w27_summary.json.
+
+\textbf{Mostly not. \WtwentysevenBlind{} of \WtwentysevenTests{} preregistered tests cannot tell a
+leaking release from one that is private by proof.} Practitioners usually judge a synthetic release
+with metrics computed from the release itself, and distance-based metrics are already known to miss
+leaks that membership inference picks up~\cite{ganev2023inadequacy,yao2025dcr}. We checked whether such
+metrics catch this leak in particular. For each table of Section~\ref{sec:natural}, we produced
+\WtwentysevenReleasesPerArm{} releases with smartnoise-synth \texttt{mst} on its default path, which
+certifies a leak there, and \WtwentysevenReleasesPerArm{} with the same mechanism given public
+category lists, which certifies zero. In every run the input held one real person whose value nobody
+else holds, and that value showed up in \WtwentysevenShareMin--\WtwentysevenShareMax\,\% of the leaking
+releases, depending on the table. Each release was scored with three SDMetrics privacy metrics
+(distance to closest record against the input and against a holdout, and new-row synthesis) and with
+anonymeter's singling-out and inference risks, and the two groups were compared using a one-sided
+Mann--Whitney test at $\alpha=\WtwentysevenAlpha$ (Bonferroni-adjusted for \WtwentysevenTests{} tests).
+
+Our prediction that no test would distinguish the groups \WtwentysevenMOne{}:
+\WtwentysevenSeparated{} of \WtwentysevenTests{} did, both on the Texas table, where SDMetrics' DCR
+overfitting protection and new-row synthesis gave the leaking releases slightly lower scores
+(Table~\ref{tab:w27}, Appendix~\ref{app:tables}). We did not test whether these two react to the
+leaked value or to some other difference that the public lists introduce. The distance-to-closest-record
+score went in the wrong direction on \WtwentysevenDcrBackwards{} of the three tables, rating the leaking
+releases as more private. A release can contain a one-person value in most of its runs and still pass
+the checks a practitioner is most likely to run.
+}{}
+
+\subsection{How widespread is the leak, and for how long has it shipped?}
+\label{sec:prevalence}
+
+\textbf{At every budget tested, in every release on the package index and across every installable
+generator, the data-derived list is the rule rather than the exception.}
+
+\emph{Budgets.} Raising the budget does not stop the copying. On the default paths of smartnoise-synth, dpmm and synthcity, every completed release at every budget tested, from $\varepsilon = 0.1$ to $\varepsilon = 30$ for smartnoise-synth, contained values planted in its own input, as Proposition~\ref{prop:noise} predicts: the budget changes how much of a release is affected, not whether it copies (Appendix~\ref{app:more}).
+
+\emph{Versions.} A finding about one version says little about a library's users, who install many
+versions. We downloaded every release of the four libraries from the Python Package Index and,
+without running it, searched each one's source for the code that builds a category list from the
+data, using signatures fixed in advance (Figure~\ref{fig:w17}; per-library counts in
+Table~\ref{tab:w17}, Appendix~\ref{app:tables}). We predicted that the code would be present in
+every release that has the module, and this held for three libraries: DataSynthesizer since its
+first release in June 2020, synthcity's PrivBayes since its first release in January 2023, and both
+dpmm code paths in every release. It did not hold for smartnoise-synth. There the code is absent from
+every 0.2 release and present in every release from 0.3.0, published in October 2022, onwards,
+including the four releases published after the 2024 disclosure by Annamalai
+et al.~\cite{annamalai2024theory}. DataSynthesizer has published no release since 0.1.13 in October
+2023, so for it ``still present'' only means that no new release exists. A static match shows that
+the code is present, not that a given version leaks when it is run.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\input{tables/w17_timeline}
+\end{tikzpicture}
+\caption{Every release of four libraries on the Python Package Index, by upload date: filled where
+the released source contains the code that builds a category list from the data, hollow where it
+does not (static check, preregistered). The dashed line marks February 2024, when Annamalai et
+al.~\cite{annamalai2024theory} reported the behaviour to the maintainers. Drawn by a script from
+the committed scan results.}
+\label{fig:w17}
+\end{figure*}
+
+\IfFileExists{tables/numbers_w18.tex}{
+\emph{Every installable generator.} The libraries above were chosen because earlier work had
+examined them. To measure the whole population instead, we scanned every open-source Python DP
+tabular generator that we could install from the Python Package Index: the remaining
+smartnoise-synth synthesizers, synthcity's AIM and GANs, dpmm's AIM and PrivBayes, dpart's three
+engines and mostlyai-engine's DP mode. Each was taken at its newest version on its default call,
+with one exception found afterwards: mostlyai-engine was installed at 2.4.0 although 2.7.4 had been
+published. We have not run 2.7.4, but its source contains the same rare-category code described
+below. Before running any of them, we read each one's source and recorded a static verdict: does it
+take a categorical column's list from the data when the user declares none? Each generator was then
+run through the protocol of Section~\ref{sec:delta} on the planted table (Figure~\ref{fig:w18};
+static verdicts and run counts in Table~\ref{tab:w18}, Appendix~\ref{app:tables}). We also ran the
+oldest installable version of each of the four libraries of Section~\ref{sec:delta}, with every
+dependency resolved as of that version's release date.
+
+\WeighteenCertifying{} of \WeighteenTested{} tested generators certify $\delta_{\mathrm{LB}}(1) >
+10^{-3}$, and the prediction that at least one generator outside the main study would certify held.
+The prediction that the static verdict decides the result \WeighteenEOne{}: the two agree for
+\WeighteenEOneAgree{} of \WeighteenEOneScored{} generators with a definite verdict. Both
+disagreements matter to a user. mostlyai-engine's ARGN, whose source we read as protecting rare
+categories, certifies a positive bound. smartnoise-synth's \texttt{pacsynth}, whose source we read
+as deriving its list, certifies zero, because the planted value never appeared in its releases. A
+static reading can therefore miss a path, and it can also flag one that the default call never
+reaches.
+
+\IfFileExists{tables/numbers_w23.tex}{An exploratory diagnostic (Appendix~\ref{app:more}) traces mostlyai-engine's leak to its own rare-value protection: it keeps a category when its noisy count reaches five, but only among categories present in the data, and with a threshold too low for its noise. We did not trace why \texttt{pacsynth} certifies zero.}{We did not trace either case further.} For the oldest versions, the prediction that they certify as
+the current ones do \WseventeenVTwo{}, in \WseventeenHeld{} of \WseventeenTested{} tested. Four cells
+did not reach the run threshold and are not scored: smartnoise-synth \texttt{mwem} and synthcity's
+AIM, whose fits exceeded the thirty-minute limit, synthcity's DP-GAN, which reached the four-hour
+cap, and synthcity 0.1.1.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\input{tables/w18_plot}
+\end{tikzpicture}
+\caption{Certified lower bound on $\delta$ at the stated $\varepsilon = 1$ for every open-source
+Python DP tabular generator we could install, on its default call (planted table, 200 runs each,
+preregistered). The libraries' configured $\delta$ is at most $10^{-5}$, invisible at this scale.
+Generators marked \emph{not tested} did not reach the run threshold and are drawn without a bar,
+whatever their finished runs give. $^{a}$Configuration of the main study
+(Section~\ref{sec:delta}). Drawn by a script from the committed results.}
+\label{fig:w18}
+\end{figure}
+}{}
+
+\IfFileExists{tables/numbers_w28.tex}{
+\subsection{Does suppressing rare values close it?}
+\label{sec:boundaryresult}
+%% Source: docs/prereg/W28_threshold_boundary.md (+ A1), results/w28/w28_summary.json.
+
+\textbf{No. A suppression threshold moves the leak to the $k$-th holder of a value, as
+Proposition~\ref{prop:boundary} predicts.} We tested two pipelines in a preregistered study on the real
+tables of Section~\ref{sec:natural}. The first is mostlyai-engine's default call without DP, whose
+rare-value protection keeps a category only when its count reaches a threshold drawn at random from
+$\{5,6,7\}$. The second is a reference pipeline that recodes every category held by fewer than ten
+rows to a public token and then runs smartnoise-synth \texttt{mst} at $\varepsilon=1$ on its
+declared-list path, a pipeline that would be presented as $\varepsilon=1$ DP synthesis. In each run we
+drew a real value held by exactly $k$ rows and either kept all of its holders or removed one of them.
+
+At the boundary ($k=5$ and $k=10$) the value appeared only when all of its holders were present:
+mostlyai-engine certifies $\delta_{\mathrm{LB}}(1)=\WtwentyeightMostlyMin{}$ to
+$\WtwentyeightMostlyMax{}$ (\WtwentyeightTOneHeld{} of \WtwentyeightTOneTested{} tables), the
+suppress-then-DP pipeline certifies $\WtwentyeightRefMax{}$ (\WtwentyeightTTwoHeld{} of
+\WtwentyeightTTwoTested{}), and the value of a removed holder appeared \WtwentyeightExclSeen{} times
+(\WtwentyeightTFourHeld{} of \WtwentyeightTFourTested{} cells). All controls certify zero
+(\WtwentyeightTThreeHeld{} of \WtwentyeightTThreeTested{}): a value held by a single row is never kept,
+and one held by eight rows is kept whether or not its holder is present (Table~\ref{tab:w28},
+Appendix~\ref{app:tables}). All four predictions held. One control cell stopped at
+\WtwentyeightRunsMin{} runs under the preregistered four-hour limit, which is above the 150-run
+threshold. Raising the threshold is therefore a choice about who is exposed, not about whether anyone
+is, and a deterministic suppression step placed in front of a DP mechanism invalidates its guarantee
+for the holders of boundary values.
+}{}
+
+\subsection{Does declaring the domain fix it?}
+\label{sec:repair}
+
+\textbf{In dpmm, yes; in DataSynthesizer, no; and smartnoise-synth's default path has nothing to
+declare.} Our first prediction, that declaring a domain stops the copying in every library,
+failed on the planted pair (Appendix~\ref{app:screen}). smartnoise-synth's label transformer accepts
+no category list, so its default path offers nothing to declare.
+
+\IfFileExists{tables/numbers_w20.tex}{
+We then reran the two libraries that do accept a category list, dpmm \texttt{mst} and
+DataSynthesizer in correlated mode, with every column's domain declared from public information. We
+used the protocol of Section~\ref{sec:delta} with seeds and canaries unchanged and 100 runs per cell
+at the stated $\varepsilon = 1$ (\WtwentyCells{} cells, Table~\ref{tab:w20}). The declared lists
+contain every canary token, whether or not the canary is included. In dpmm the leak disappears:
+included and excluded canaries appear at similar rates, and the certified bound is zero. In
+DataSynthesizer it does not. Excluded canaries never appeared, even though they were on the declared
+list, and the bound is $\delta \ge \WtwentyMinDelta{}$ to $\WtwentyMaxDelta{}$ at the stated
+$\varepsilon = 1$. The prediction that the bound would be zero held in \WtwentyROneHeld{} of
+\WtwentyROneTested{} cells, the prediction that the attack's advantage would be small held in
+\WtwentyRTwoHeld{} of \WtwentyRTwoTested{}, and the prediction that declaring the domain would remove
+a certified part of the advantage held in \WtwentyRThreeHeld{} of \WtwentyRThreeTested{} libraries,
+dpmm. Declaring the domain is therefore not a sufficient remedy in DataSynthesizer.
+
+\IfFileExists{tables/numbers_w29.tex}{%
+The cause lies in its code. In correlated mode, DataSynthesizer keeps the declared list and assigns
+each value a code according to its position in that sorted list; yet the table to which it adds noise
+covers only the codes from zero up to the highest code present in the input. A declared value that
+sorts after every value present has no cell and is never generated, so it becomes a structural zero,
+just as a list read from the data would. Our canary tokens sorted last in both tables. Following a
+preregistration, both cells were rerun unchanged except that the token was renamed so that it sorts
+first. Both predictions held in
+\WtwentynineDOneHeld{} of \WtwentynineDOneTested{} cells: the certified bound fell to
+$\WtwentynineMaxLB{}$, and the values of removed canaries appeared in \WtwentynineExclSeen{} of
+\WtwentynineExcl{} runs, against \WtwentynineLastExclSeen{} of \WtwentynineLastExcl{} with the original
+names. The leak is thus a data-derived range of codes, which a declared domain does not override;
+one cell stopped at \WtwentynineRunsMin{} runs under the four-hour limit.
+}{This study does not establish what else causes it.}
+
+One harness defect was fixed under a recorded amendment before its rerun. The Texas table's categorical
+column holds digit codes, which DataSynthesizer cast to integers together with the canary token, so
+every run failed. A one-to-one prefix on the category names fixed this, and the
+\WtwentyAOneSuperseded{} failed records were superseded.
+
+\begin{table}[t]
+\caption{Preregistered repair study: the same default generators with the public category list
+declared, stated $\varepsilon = 1$, 100 runs per cell. ``Included/Excluded seen'': canaries whose
+planted value appears in the release. $\delta$ and advantage are certified lower bounds.}
+\label{tab:w20}
+\input{tables/w20_repair}
+\end{table}
+}{}
+
+For smartnoise-synth, we wrote a small subclass of its label transformer that takes its category list
+at construction and ignores the data, and reran \texttt{mst} and \texttt{aim} with public category
+lists and public numeric ranges. Both (\RepairNotDetected{} of \RepairCells{}) are scored ``not
+detected'' on the planted pair: own and decoy names appear at comparable rates, and
+\RepairOwnAmountHits{} planted amounts are released (Table~\ref{tab:repair},
+Appendix~\ref{app:tables}). The transformer is a demonstration, not an accepted patch, and a negative
+result is not a proof of privacy.
+
+\IfFileExists{tables/numbers_w26.tex}{
+\textbf{A category list that is private by proof closes the channel, at a cost confined to the
+rare column.} Declaring a domain needs a public list, and many columns do not have one. For those
+columns we put the list of Proposition~\ref{prop:dplist} in front of the library, with
+$\varepsilon_d=0.1$ and $\delta_d=10^{-6}$ (so $\tau\approx\WtwentysixTau{}$) and the library at
+$\varepsilon_m=0.9$, and reran the natural-target study of Section~\ref{sec:natural} on the same
+runs, preregistered (Table~\ref{tab:w26}, Appendix~\ref{app:tables}). Every cell covered by the
+proposition certifies zero (\WtwentysixFOneHeld{} of \WtwentysixFOneTested{}), and no one-person
+value appeared in any of their \WtwentysixRunsProved{} releases (\WtwentysixFTwoHeld{} of
+\WtwentysixFTwoTested{} cells). mostlyai-engine offers no way to declare a list, so we only recoded
+its input; its one-patient diagnosis then appeared in \WtwentysixMostlySeen{} of
+\WtwentysixMostlyIncl{} runs, compared with \WtwentyfiveMostlySeen{} without this step. The cost is
+confined to the column the list protects (Table~\ref{tab:w26util}). On the other columns, the
+distance between release and base changes by at most \WtwentysixMaxDiff{}, so the third prediction
+\WtwentysixFThree{}. On the target column, the cost depends on the table. For diagnoses, where each
+of the \WtwentysixDiabCodes{} public codes spreads noise over a 2,000-row table, the private list at
+$\varepsilon_d=0.5$ is as close to the base as the full public list (\WtwentysixDiabDpHalf{} against
+\WtwentysixDiabPub{}); at the preregistered $\varepsilon_d=0.1$ it recodes
+\WtwentysixDiabRecodedTenth\,\% of diagnoses and the distance rises to \WtwentysixDiabDpTenth{}. For
+industry codes it costs more: \WtwentysixNistDpMin{}--\WtwentysixNistDpMax{}, against
+\WtwentysixNistPubMin{}--\WtwentysixNistPubMax{} with the public list.
+
+\begin{table}[t]
+\caption{Utility of the category lists, total-variation distance between release and base (lower is
+closer), mean of 10 releases per row, smartnoise-synth \texttt{mst}. ``Other columns'': mean over
+the columns the list does not touch. Preregistered (third prediction) and reported.}
+\label{tab:w26util}
+\resizebox{\columnwidth}{!}{\input{tables/w26_utility}}
+\end{table}
+}{}
+
+%% ===================================================================================== 6
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Guidance for practitioners}
+\label{sec:guidance}
+%% Facts: research/paper_tool/PRACTITIONER_FACTS.md (installed library source, read 19 Nov 2026).
+
+\textbf{Why the default persists.} A list read from the data lets a library run on any table without
+configuration, and the user who chooses the default is not the person whose rare value gets
+released. The cost of that convenience falls on the people in the data. The remedy is for a pipeline
+to refuse to run without a declared domain, or to derive the domain under a privacy budget of its
+own~\cite{ganev2025domain}. Until libraries do so, the steps below fall to the user.
+
+There are five, they apply to the libraries as they stand today, and the person releasing the data
+can check each one.
+\begin{enumerate}
+  \item \textbf{Declare every categorical domain from public information, and check that the library uses
+    it.} Most libraries offer a way to supply the lists. dpmm takes a \texttt{domain} argument to
+    \texttt{fit}, and DataSynthesizer takes a categorical domain file and numeric ranges. DPSynth
+    requires a domain and documents an open-set attribute for unknown categories, and smartnoise-synth
+    accepts a user-built table transformer whose category lists are fixed in advance. Declaring is
+    necessary but not always sufficient (Section~\ref{sec:repair}). We found no public-domain argument in
+    synthcity's PrivBayes plugin; there, the available precaution is to map categorical columns to a
+    public code list before fitting.
+  \item \textbf{Where no public list exists, choose the list privately, and check the threshold.} The list of
+    Proposition~\ref{prop:dplist} takes a few lines of code in front of any library's declared-list path,
+    and it closed the leak in every cell we tested (Section~\ref{sec:repair}). Its one parameter is the
+    threshold. A library or a team that filters rare categories with noise should check that
+    $\tau \ge 1+\ln(1/(2\delta))/\varepsilon$ for the budget that each column actually receives.
+    Suppressing categories below a fixed count, however high, is no substitute
+    (Proposition~\ref{prop:boundary}).
+  \item \textbf{Do not treat a warning as a safeguard.} dpmm warns that a domain ``will be imputed'', and
+    dpart raises a privacy-leak warning when no category list is given, yet both then carry on with the
+    list read from the data. For dpmm we measured the result; for dpart we read it in the source. A
+    warning only helps if the pipeline fails on it.
+  \item \textbf{Test the pipeline, not only the mechanism.} The \texttt{witness} command of
+    \textsc{plantedbench} runs any generator as a black box and exits with an error when the certified
+    bound exceeds the stated $\delta$. A library maintainer can therefore run it in continuous
+    integration, so that a regression in domain handling fails the build. Each of its default 200 runs is
+    one fit of the generator, which took seconds for most configurations tested here and up to the
+    thirty-minute limit for a few, so a small test table is the practical choice.
+  \item \textbf{Audit what is already published.} An archive curator or an outside auditor who holds a
+    release and its source table can apply the release-only bound without running anything. A positive
+    bound on a column whose released values are all values of the source is evidence that the release's
+    guarantee does not cover that column.
+\end{enumerate}
+
+Declaring the category lists closes only this channel. Numeric bounds and the number of rows can
+also be read from the data, and they need public values of their own.
+
+\subsection{Limitations}
+\label{sec:limits}
+
+The certified $\delta$ applies to the library versions tested, on tables of 2,000 rows and, for
+the two configurations repeated at scale, on tables of up to about 100,000 rows.
+\WfifteenNotTested{} cells of the main study could not be tested within the preregistered time
+limits, and with 200 runs per cell its curves reach zero at moderate $\varepsilon$; only one cell
+was repeated with enough runs to extend its curve and to certify the attack at a low false-positive
+rate. The study measures one categorical canary per run, so it says nothing about leaks that need
+several records to show.
+
+The release-only bound is weak by construction: one release certifies at
+most \RbSingleMax{}, pooling needs independent releases of the same configuration, and its premise
+is traced in the source for some configurations and only assumed for others. The certified
+$\varepsilon$ is capped by its number of guesses, was tested on one synthetic base table and one
+real excerpt, and needs a canary design that suits the library; two libraries certified above their
+budget only with fewer canaries. The planted pair uses a single table shape, in which \PlantedRows{}
+of \TableRows{} rows are planted. It detects copied value sets, not a few copied records, and its
+domain-given rule treats hits as independent and ignores $\delta$, so it is a screening test rather
+than a bound.
+
+The static version check shows where the code is, not that every version leaks when
+run, and the scan's static verdicts disagreed with the measurement for two generators. The repair
+study covers two libraries on two tables each\IfFileExists{tables/numbers_w29.tex}{, and the cause
+it identifies in DataSynthesizer is shown for its correlated mode only}{ and does not explain why
+DataSynthesizer still leaks with a declared domain}. The natural-target study shows that one-person values in a table are
+released when present, not how often users' own tables contain them; it ran mostlyai-engine on one
+table only, and its private-list counterpart measured utility with one generator. Finally, defaults
+change, and each result holds for the versions named.
+
+\subsection{Ethics and responsible disclosure}
+\label{sec:ethics}
+
+The planted table is synthetic: its planted amounts, names and extremes are invented. The three real
+tables are public research datasets, and every canary inserted into them is a fresh token that
+belongs to no one. The natural-target study uses values that real people hold in those public
+datasets, but it reports only counts and certified bounds, never a value or a row. The NIST archive
+is published for exactly this kind of analysis, and the one-person industry codes are reported only
+as counts, so this paper discloses no individual's value.
+
+The behaviour was first reported to the maintainers of smartnoise-synth, DataSynthesizer and
+synthcity by Annamalai et al.\ in February 2024~\cite{annamalai2024theory}. On 13 November 2026,
+before submitting, we reported our measurements to the maintainers of smartnoise-synth, dpmm,
+DataSynthesizer and synthcity and to the archive's curators. The smartnoise-synth maintainers replied
+the same day and invited a public issue, which we filed (opendp/smartnoise-sdk issue 647), together
+with a pull request implementing the repair of Section~\ref{sec:repair} (pull request 648). At the time
+of writing, the pull request was still open and had not been merged, and no fix had been released. In a
+further comment on the issue, posted on 23 November and linked to an OpenDP audit of the library, it
+was noted that smartnoise-synth's MWEM method also takes its range of values from the private data,
+so adding a public category list to the label transformer alone will not fix that path.
+The archive's curators replied that their investigation reproduced the described behaviour. The
+synthcity and DataSynthesizer reports were filed through the projects' private vulnerability
+channels and the dpmm report by email; none of these had received a reply at the time of writing.
+The mostlyai-engine result and its configuration defect were found after these reports. We reported
+both, with the cause, to the company's support address on 21 November 2026, because the project
+publishes no security policy or private advisory channel and the address in its package metadata
+does not accept mail. That report preceded submission by only a few days, and we will update this
+section with any reply received during review. Because the channel, and several of the libraries it
+affects, have been public since 2024~\cite{annamalai2024theory,ganev2025domain}, this paper describes
+no new kind of attack; it adds a measurement, and a
+repair that maintainers and users can apply now. Our aim is to help maintainers and users close a channel that the guarantee
+does not cover, not to criticise the maintainers, several of whom document the risk.
+
+%% ===================================================================================== 7
+\section{Conclusion and future work}
+\label{sec:conclusion}
+
+Differential privacy covers the mechanism, not a category list read from the data before the
+mechanism runs, and the open-source Python libraries that generate DP synthetic tables read that
+list by default. A structural zero turns this into certified numbers, from black-box runs or from a
+published release alone. In preregistered studies, \WeighteenCertifying{} of \WeighteenTested{}
+tested generators certify the leak. Every tested configuration with a data-derived list certifies
+$\delta \ge \WfifteenMinLB{}$ at a stated $\varepsilon = 1$, and a value held by one real patient
+or worker is released only when that person is in the input. The leak is already visible in public
+DP releases, and standard privacy metrics mostly fail to notice it. Suppressing rare values only
+moves the structural zero. Declaring the domain is necessary but, in DataSynthesizer, not enough. A
+list chosen with a noisy threshold closes the leak, at a cost limited to the column it protects. Data
+holders should declare every domain or choose it privately, and before release they should test the
+whole pipeline, not only the mechanism.
+
+Future work should explain why one generator that derives its list never
+releases the planted value, check whether other libraries bound their code ranges by the data as
+DataSynthesizer does, extend the certified
+bound to numeric ranges and release sizes on real tables, repeat more cells at the scale of the
+large cell, so that every configuration is certified at low false-positive rates, and run the
+libraries that could not be analysed at the larger sizes on hardware with more memory.
+
+%% ===================================================================================== appendices
+\appendix
+
+\section{Proofs}
+\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:witness}]
+Substitute $S$ into the definition: $\Pr[M(D\cup\{x\})\in S]\le e^{\varepsilon}\cdot 0+\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:runs}]
+For each $z$ the two inputs are neighbours, so
+$\Pr[A=1\mid B=1,Z=z]\le e^{\varepsilon}\Pr[A=1\mid B=0,Z=z]+\delta$. Since $B$ is independent of
+$Z$, $\Pr[A=1\mid B=b]=\mathbb{E}_Z\Pr[A=1\mid B=b,Z]$; taking $\mathbb{E}_Z$ of both sides gives
+the first claim. Runs are independent, so given the inclusions, $x_1\sim\mathrm{Bin}(n_1,p_1)$ and
+$x_0\sim\mathrm{Bin}(n_0,p_0)$ independently, and $\Pr[L_1\le p_1 \wedge U_0\ge p_0]\ge 1-\alpha$
+by a union bound. That event does not depend on $\varepsilon$, so the bound holds for every
+$\varepsilon$ at once.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:noise}]
+On input $D\cup\{x\}$ the list contains $t$. Given $\theta$, each of the $n$ rows misses $t$ with
+probability $1-P_\theta(t)\le 1-\pi$, independently, so $\Pr[t\notin M(D\cup\{x\})\mid\theta]\le
+(1-\pi)^n$; averaging over $\theta$ keeps the bound. On input $D$ the list does not contain $t$, so
+no row can, and $\Pr[t\in M(D)]=0$. Proposition~\ref{prop:witness} with $S=\{t \text{ appears}\}$
+completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:boundary}]
+On $D$ the count of $v$ is $k_{\min}-1<K$ for every draw of $K$, so $v$ is never listed and never
+emitted. On $D\cup\{x\}$ it is listed whenever $K=k_{\min}$, with probability $q$, and given that,
+the argument of Proposition~\ref{prop:noise} bounds the chance it is drawn in $n$ rows by
+$1-(1-\pi)^n$ from below. Proposition~\ref{prop:witness} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:dplist}]
+Fix neighbours $D$ and $D'=D\cup\{x\}$; $x$ changes the count of exactly one value $v$ of column
+$c$, by one. If $v$ occurs in $D$, both inputs consider the same categories, every count but $v$'s
+is equal, and the kept set is a post-processing of counts released with Laplace noise of
+sensitivity one, which is $\varepsilon_d$-DP. If $v$ does not occur in $D$, it is considered only on
+$D'$, with count one, and is kept with probability $\Pr[1+\mathrm{Lap}(1/\varepsilon_d)\ge\tau]=
+\tfrac12 e^{-\varepsilon_d(\tau-1)}=\delta_d$; on the complementary event the two inputs give kept
+sets with identical distributions. Hence the list is $(\varepsilon_d,\delta_d)$-DP. Recoding is a
+fixed map of each record given the list, so neighbours stay neighbours, and basic composition gives
+the pipeline's guarantee.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:refute}]
+For $x_0=0$ the one-sided Clopper--Pearson bound solves $(1-U)^{n_0}=\alpha/2$, so
+$U_0=1-(\alpha/2)^{1/n_0}=1-e^{-\ln(2/\alpha)/n_0}\le\ln(2/\alpha)/n_0$. The refutation condition is
+$\delta_{\mathrm{LB}}(\varepsilon_s)>\delta_s$ rearranged. Finally $\delta_{\mathrm{LB}}(\varepsilon)>0$
+iff $e^{\varepsilon}<L_1/U_0$, and $L_1\le 1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:release}]
+For $j\in U$, $D\setminus\{j\}$ does not contain $v_j$, so $\Pr[v_j\in M(D\setminus\{j\})]=0$ and,
+by Proposition~\ref{prop:witness}, $\Pr[v_j\in M(D)]\le\delta$. Linearity of expectation, which
+needs no independence between values, gives $\mathbb{E}[m]\le S\delta$, and Markov's inequality
+gives $\Pr[m\ge m_{\mathrm{obs}}]\le S\delta/m_{\mathrm{obs}}$. For $R$ releases,
+$\mathbb{E}[f_r]\le\delta$ and $f_r\in[0,1]$; apply Hoeffding's inequality.
+\end{proof}
+
+\section{The certified $\varepsilon$ audit}
+\label{sec:certified}
+%% Preregistered one-run audits: docs/prereg/W14l, W14m, W14n, W14o; certified_audit*.json.
+
+\textbf{On the default path of every library we could run, one-run auditing certifies an
+$\varepsilon$ above the stated budget, limited by the number of guesses rather than by the leak.}
+A first audit used \CertRuns{} runs of \CertK{} guesses (ceiling \CertCeiling{}). A confirmatory
+audit then repeated smartnoise-synth \texttt{mst} on fresh canaries, with \WnMstRuns{} runs of
+\WnK{} guesses (Table~\ref{tab:certified}). All \WnMstGuesses{} guesses were correct, certifying
+\WnMst{}. On the public NIST excerpt, with canaries in its income column, \WnRealCorrect{} of
+\WnRealGuesses{} were correct, certifying \WnReal{}. Both equal their ceilings, so the true
+$\varepsilon$ may be far larger. Across the two cells, \WnExcludedSeen{} of \WnExcluded{} excluded
+canaries appeared. dpmm \texttt{mst} and smartnoise-synth \texttt{aim}, each audited once, certify
+\CertDpmmMst{} and \CertSnAim{}. An intermediate experiment that asked for more guesses per run
+failed two predictions (\WmMst{}), because runs with fewer canaries than guesses count as wrong,
+although none of \WmExcluded{} excluded canaries appeared; the confirmatory design was fixed after
+it.
+
+\begin{table}[t]
+\caption{Certified lower bounds on $\varepsilon$, every configuration stated as $\varepsilon = 1$,
+$\alpha = \CertAlpha{}$. ``Correct'' is correct guesses among guesses fixed in advance (a failed
+run counts as wrong); ``Excl.'' counts excluded canaries that appeared. Runs: 30 in the first audit,
+more in the confirmatory and follow-up audits. All preregistered. $^{a}$On the table without its
+text code. $^{b}$The use DPSynth's documentation warns against.}
+\label{tab:certified}
+\resizebox{\columnwidth}{!}{\input{tables/certified}}
+\end{table}
+
+The first audit's prediction that every default configuration certifies above 1 did not hold.
+synthcity \texttt{privbayes} ran out of memory in \CertPrivbayesFailed{} of \CertRuns{} runs on our
+16\,GB machine, each counted as wrong (\CertPrivbayes{}), and DataSynthesizer certified
+\CertDataSynth{}. DataSynthesizer's source explains the second result: it treats a text column as
+categorical only up to 20 distinct values, our canaries pushed the column past that limit, and from
+then on it emits random strings. A preregistered follow-up used \WnSmallNames{} name canaries per run
+and, for DataSynthesizer, a table without the text code on which it crashes. It certifies \WnDs{}
+for DataSynthesizer and \WnSc{} for synthcity (\WnScFailed{} of \WnSmallRuns{} runs still ran out of
+memory). A canary design must suit the library under audit.
+
+DPSynth will not run without a declared domain, and its documentation warns that reading categories
+from private data is not differentially private. On that documented path its default mechanism
+certifies \WoDeclared{}. Given a category list read from the input, the same mechanism certifies
+\WoDerived{}, with \WoDerivedSeenExcluded{} of \WoDerivedExcluded{} excluded canaries appearing. The
+leak follows the source of the domain, not the library or the algorithm. The two correct reference
+mechanisms certify at most \WnCorrectMax{}, while their excluded canaries appear more than a
+thousand times. On the same \WnMstRuns{} releases that certify \WnMst{}, a standard nearest-record
+membership attack, which guesses the \WnK{} canary rows closest to a released row, was right
+\WnNearPlantedCorrect{} times in \WnMstGuesses{} and certifies \WnNearPlanted{}. The leak is
+invisible to an attack on whole records and obvious to one on rare values.
+
+\section{Screening with the planted pair}
+\label{app:screen}
+
+The planted pair of Section~\ref{sec:tool} screens a library's default path for copied value sets.
+Its results support the certified bounds of the main text, but those bounds do not depend on them.
+
+\emph{Defaults.} We ran \CellsTotal{} configurations across four libraries at $\varepsilon = 1$ on
+the planted pair, six releases each (Table~\ref{tab:defaults}). Of the \CellsRan{} that ran,
+\CellsCopying{} released values planted in their own input and \CellsMixed{} were mixed, and values
+planted only in the other table appeared \DecoyHitsDefault{} times. Two libraries warn the user.
+dpmm prints \texttt{PrivacyLeakage: No categorical domain provided for Column \{col\} - will be
+imputed}, and smartnoise-synth warns that a column ``appears to be unbounded categorical data and
+may risk privacy leaks'', but only when most of its values are distinct; both then carry on.
+DataSynthesizer takes the input's distinct values without any warning, and we found no
+documentation of the behaviour in synthcity. \PredictionsGHeld{} of \PredictionsGTotal{} predictions
+held; the failure is reported in Section~\ref{sec:repair}.
+%%   dpmm 0.1.9 dpmm/processing/table_binner.py:145; smartnoise-synth 1.0.8
+%%   snsynth/transform/type_map.py:191; DataSynthesizer 0.1.13 datatypes/AbstractAttribute.py:34-49.
+
+\begin{table*}[t]
+\caption{Generator configurations on their default path at $\varepsilon = 1$, six releases each,
+with library versions. Preregistered. ``Decoys'' counts values planted only in the other table.}
+\label{tab:defaults}
+\input{tables/cross_library}
+\end{table*}
+
+\emph{An archive audit.} The measurement code is also offered as a service that takes a release and a
+declared schema and returns a verdict. We ran it on \CrcReleases{} releases from the NIST
+Collaborative Research Cycle archive~\cite{nistcrc}, which applies many deidentification algorithms
+to public community data excerpts~\cite{sen2023diverse} and whose curators have measured privacy
+empirically across it~\cite{task2024fcsm}. This is an agreement test rather than an independent
+confirmation, because the service shares its measurement code with the archive audit it is compared
+against. It answered \CrcAnswered{} of \CrcReleases{} releases, and flagged
+\CrcIncomeCopyingFlagged{} of the \CrcIncomeCopying{} releases known to copy the private income
+value set and \CrcIncomeCleanFlagged{} of the \CrcIncomeClean{} known to be clean
+(Table~\ref{tab:crc}, Appendix~\ref{app:tables}). \CrcPredictionsHeld{} of \CrcPredictionsTotal{}
+predictions held. \CrcRefused{} release exceeded the service's row limit and was refused. Of
+\CrcControl{} positive controls made by copying a verbatim subsample of the private table, only
+\CrcControlFlagged{} were flagged: the test detects copied value \emph{sets}, not copied
+\emph{records}.
+
+\section{Further prevalence results}
+\label{app:more}
+
+This appendix gives the budget sweep and the diagnostic summarised in Section~\ref{sec:prevalence}.
+
+\emph{Budgets.} On smartnoise-synth's default path with \texttt{mst}, across \SweepReleases{}
+releases from $\varepsilon = 0.1$ to $\varepsilon = 30$, every release contained values planted in
+its own input, and decoys appeared \SweepDecoyHits{} times. Raising the budget by more than two
+orders of magnitude does not stop the copying, as Proposition~\ref{prop:noise} predicts: the budget
+changes how often a listed value is drawn, not whether it is on the list. What the budget does
+change is how much of a release is affected (Figure~\ref{fig:sweep}). The share of released rows
+carrying a name held by one person falls from \SweepShareLowEps\% at $\varepsilon = 0.1$ to
+\SweepShareHighEps\% at $\varepsilon = 30$, compared with \SweepShareInput\% in the input (rank
+correlation \SweepSpearman{}). \PredictionsJHeld{} of \PredictionsJTotal{} predictions held. The one
+that failed concerned the \emph{count} of distinct planted values, which peaks in the middle of the
+range; our prediction had conflated it with the share of rows. In dpmm's \texttt{mst} and
+synthcity's \texttt{privbayes}, \LibSweepReleases{} completed releases copy at every budget tested,
+with \LibSweepDecoyHits{} decoys. In dpmm the share falls with the budget, from \DpmmShareLowEps\% to
+\DpmmShareHighEps\%. In synthcity it does not fall, staying between \SynthcityShareMin\% and
+\SynthcityShareMax\%, close to the \UniformLimit\% of a uniform draw over the list. That prediction
+failed, and we did not test why (\PredictionsKHeld{} of \PredictionsKTotal{} held; smartnoise-synth
+at $\varepsilon = 0.01$ raised \texttt{BinTransformer could not find bounds} on all
+\LibSweepFailed{} attempts).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+  width=\columnwidth, height=3.7cm,
+  xlabel={stated $\varepsilon$ (log scale)},
+  ylabel={rows with a one-person name (\%)},
+  xtick={0.1,0.3,1,3,10,30}, xticklabels={0.1,0.3,1,3,10,30},
+  xmin=0.08, xmax=38, ymin=0, ymax=66,
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.02)}, anchor=south, legend columns=3},
+  grid=major, grid style={gray!20}]
+  \addplot+[mark=o, thick] table[x=eps, y=smartnoise] {tables/sweep_plot.dat};
+  \addplot+[mark=square, thick] table[x=eps, y=dpmm] {tables/sweep_plot.dat};
+  \addplot+[mark=triangle, thick] table[x=eps, y=synthcity] {tables/sweep_plot.dat};
+  \legend{smartnoise-synth \texttt{mst}, dpmm \texttt{mst}, synthcity \texttt{privbayes}}
+  \addplot[dashed, gray, domain=0.08:38, forget plot] {\UniformLimit};
+  \addplot[dotted, gray, thick, domain=0.08:38, forget plot] {\SweepShareInput};
+  \node[font=\scriptsize, gray, anchor=south west] at (axis cs:0.085,\UniformLimit) {uniform draw};
+  \node[font=\scriptsize, gray, anchor=south west] at (axis cs:0.085,\SweepShareInput) {input};
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Share of released rows carrying a name held by one person, by stated $\varepsilon$, on
+the default path of three libraries; six releases per point. Every release at every $\varepsilon$
+copies and no decoy appears, but the synthcity curve does not fall as the budget grows.
+Preregistered.}
+\label{fig:sweep}
+\end{figure}
+
+\IfFileExists{tables/numbers_w23.tex}{
+\textbf{Why mostlyai-engine releases a one-record category.} An exploratory diagnostic, written down
+before it ran, refitted \WtwentythreeFits{} of the scan's runs whose canary was included, under four
+settings of the library's rare-value protection, and recorded whether the token was in the fitted
+model's category list. It reproduced the scan (\WtwentythreeDefaultSeen{} of \WtwentythreeFits{}
+releases contain the token on the default call), and in every release that contained the token, the
+token was also in the category list (\WtwentythreeNotInCodes{} exceptions). The path is the
+protection itself. It keeps a category when its count plus Laplace noise reaches five, but it only
+considers categories present in the data, and it divides its budget equally over the table's
+\WtwentythreeColumns{} columns plus one, so each column is filtered at
+$\varepsilon/\WtwentythreeSplits{}$. A count of one then passes with probability
+$\frac{1}{2}e^{-4\varepsilon/\WtwentythreeSplits{}} = \WtwentythreeImpliedDefault{}$ at
+$\varepsilon = 1$, whereas an absent value never can. This is a data-derived list once again, now
+inside a DP selection whose threshold is too low for its noise. The other settings agree. With a
+protection budget ten times larger, the token appeared in \WtwentythreeStrictSeen{} releases; with a
+budget of $0.25$ it appeared in \WtwentythreeLooseSeen{} (implied rate \WtwentythreeImpliedLoose{});
+and with the protection turned off it appeared in \WtwentythreeOffSeen{}. We did not trace why
+\texttt{pacsynth} certifies zero.
+}{We did not trace either case further.}
+
+\section{Supplementary tables}
+\label{app:tables}
+
+\begin{table*}[t]
+\caption{Reference generators scored by the benchmark on the paper's table pair and on a fresh
+pair, \ValidationSeedsPerTable{} seeds each (top), and the detection limit by number of rows
+copied (bottom), where $P$ is the probability, by design, that the copied rows include at least
+one planted row. Exploratory rerun under the decoy-aware rule; the preregistered scoring is in
+Section~\ref{sec:validation}.}
+\label{tab:validation}
+\input{tables/validation}
+\end{table*}
+
+\IfFileExists{tables/numbers_w22.tex}{
+\begin{table}[t]
+\caption{The tested data-derived cells of the main study read as a membership-inference attack
+(``member'' iff the canary's value appears). TPR with a 95\,\% Clopper--Pearson interval; FPR with
+its 97.5\,\% upper bound; advantage: certified lower bound on TPR $-$ FPR (95\,\% joint). Derived
+from the same counts.}
+\label{tab:w22}
+\input{tables/w22_attack}
+\end{table}
+}{}
+
+\begin{table}[t]
+\caption{DP releases in the NIST CRC archive by library and algorithm, and how many the service
+flagged for copying the private income value set. Preregistered.}
+\label{tab:crc}
+\input{tables/crc_tool}
+\end{table}
+
+\begin{table}[t]
+\caption{The data-derived category code in every release of each library on the Python Package
+Index (static check of the released source, preregistered). ``Releases checked'': releases that
+contain the module.}
+\label{tab:w17}
+\input{tables/w17_static}
+\end{table}
+
+\IfFileExists{tables/numbers_w18.tex}{
+\begin{table}[t]
+\caption{Scan of every installable generator: static verdict (recorded before any run) against the
+certified witness, planted table, stated $\varepsilon = 1$, and the oldest runnable version of each
+library. Preregistered. ``Certifies'' is scored only where enough runs completed; a cell marked
+\emph{not tested} is scored in neither direction, whatever bound its finished runs give.
+$^{a}$Configuration of the main study (Section~\ref{sec:delta}).}
+\label{tab:w18}
+\input{tables/w18_scan}
+\end{table}
+}{}
+
+\begin{table}[t]
+\caption{Release-only certification on three NIST archives not used before (preregistered).}
+\label{tab:w19}
+\input{tables/realrel_w19}
+\end{table}
+
+\begin{table}[t]
+\caption{The smartnoise-synth repair (top) and its default path across stated $\varepsilon$
+(bottom), planted pair. Preregistered.}
+\label{tab:repair}
+\resizebox{\columnwidth}{!}{\input{tables/repair_sweep}}
+\end{table}
+
+\IfFileExists{tables/numbers_w25.tex}{
+\begin{table}[t]
+\caption{Natural one-person targets, counts behind Figure~\ref{fig:w25} (preregistered, 200 runs per
+cell, stated $\varepsilon = 1$). mostlyai-engine was run on the diabetes table only (amendment
+recorded before the run).}
+\label{tab:w25}
+\resizebox{\columnwidth}{!}{\input{tables/w25_natural}}
+\end{table}
+}{}
+
+\IfFileExists{tables/numbers_w26.tex}{
+\begin{table}[t]
+\caption{The natural-target study of Table~\ref{tab:w25} with the private category list of
+Proposition~\ref{prop:dplist} in front of each library ($\varepsilon_d = 0.1$, $\delta_d = 10^{-6}$,
+library at $\varepsilon_m = 0.9$; preregistered, 200 runs per cell). Cells covered by the proposition
+are scored as controls. $^{b}$Recoded input only: the library has no declared-list path, so the
+proposition does not cover it (reported, not predicted).}
+\label{tab:w26}
+\resizebox{\columnwidth}{!}{\input{tables/w26_dplist}}
+\end{table}
+}{}
+
+\IfFileExists{tables/numbers_w27.tex}{
+\begin{table}[t]
+\caption{Release-level privacy metrics on leaking releases (category list read from the data) and
+on releases private by proof (public list); smartnoise-synth \texttt{mst}, stated $\varepsilon = 1$,
+\WtwentysevenReleasesPerArm{} releases per cell, means shown (preregistered). For SDMetrics higher means more private; for
+anonymeter higher means less private. ``Separates'': one-sided Mann--Whitney test in the direction
+of the leak at $\alpha=\WtwentysevenAlpha$.}
+\label{tab:w27}
+\resizebox{\columnwidth}{!}{\input{tables/w27_metrics}}
+\end{table}
+}{}
+
+\IfFileExists{tables/numbers_w28.tex}{
+\begin{table}[t]
+\caption{Suppression thresholds on real tables (preregistered, stated $\varepsilon = 1$ for the suppress-then-DP pipeline; mostlyai-engine run without DP). Boundary: a value held by exactly $k$ rows, $k$ at the threshold; controls: $k$ below or above it. Counts are runs in which the value appeared, with all holders present (incl.) or one removed (excl.).}
+\label{tab:w28}
+\resizebox{\columnwidth}{!}{\input{tables/w28_boundary}}
+\end{table}
+}{}
+
+\IfFileExists{tables/numbers_w30.tex}{
+\begin{table}[t]
+\caption{Results of the main protocol on larger tables (preregistered, stated $\varepsilon = 1$): 20,000 rows and the full source tables of about 100,000 rows, with each release as large as its input. The counts show how many runs the canary appeared in, with its row included (incl.) or excluded (excl.). The last column, $\varepsilon_{\max}$, gives the highest $\varepsilon$ at which the certified lower bound stays above zero.}
+\label{tab:w30}
+\resizebox{\columnwidth}{!}{\input{tables/w30_scale}}
+\end{table}
+}{}
+
+%% ===================================================================================== end matter
+\section*{CRediT authorship contribution statement}
+%% Co-authors' roles as given by the corresponding author on 22 Nov 2026 (not recorded in git).
+\textbf{Raj Modi:} Conceptualization, Methodology, Software, Investigation, Formal analysis, Data
+curation, Visualization, Writing -- original draft, Writing -- review and editing.
+\textbf{Krishna Renuse:} Validation, Visualization.
+\textbf{Aaditya Kumar Sinha:} Visualization, Writing -- review and editing.
+\textbf{Levinesh G R:} Investigation, Writing -- review and editing.
+\textbf{Shilpa Sonawani:} Supervision, Project administration, Writing -- review and editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships
+that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+%% No funding: confirmed by the corresponding author on 22 Nov 2026.
+This research did not receive any specific grant from funding agencies in the public, commercial,
+or not-for-profit sectors.
+
+\section*{Acknowledgements}
+We thank the smartnoise-synth maintainers at OpenDP and the curators of the NIST Collaborative
+Research Cycle archive for their prompt replies to our disclosures.
+
+\textbf{Availability.} The artifact is archived on Zenodo
+(\href{https://doi.org/10.5281/zenodo.22746910}{doi:10.5281/zenodo.22746910}). It contains the
+benchmark package, the table pair with a manifest that reproduces it byte for byte, the runners for
+every experiment, the preregistrations, the committed result files, and the scripts that regenerate
+every table and number in this paper. The version that matches this submission will be published
+under the same DOI once the disclosure period of Section~\ref{sec:ethics} has passed; until then it
+is available to the editor and reviewers from the corresponding author on request.
+%% Decided 22 Nov 2026 (corresponding author): keep the concept DOI; no push or release before the
+%% mostlyai-engine disclosure. At release: push, publish a GitHub release, Zenodo mints the version.
+
+\textbf{Use of AI tools in conducting this research.} During the preparation of this work the
+authors used Claude (Anthropic) in order to draft and revise the text of the manuscript from the
+authors' results and decisions, to organise its structure against the journal's guidelines, and to
+check its statements against the result files and cited sources, and to write the TikZ code of the
+explanatory diagram in Figure~\ref{fig:design}; its use in the research itself is
+described in Section~\ref{sec:ai-methods}. After using this tool, the authors reviewed and edited the
+content as needed and take full responsibility for the content of the published article.
+%% TODO TEAM (Elsevier policy, updated June 2026, read 21 Nov): "Generating sections of a manuscript
+%% without genuine intellectual contribution from the author" is listed as inappropriate use. Before
+%% submitting, the authors must genuinely revise and own every section, keep a record of their edits
+%% (tracked changes or a diff), and make this statement say exactly what Claude did and what they did.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+\end{document}

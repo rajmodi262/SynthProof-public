@@ -1,0 +1,198 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthproof"
+version = "1.3.1"
+description = "Synthetic Data That Ships With Its Proof — Differential Privacy Platform & Adversarial Assurance Engine"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Raj Modi", email = "raj.modi@mitwpu.edu.in"},
+    {name = "Krishna Renuse", email = "krishna.renuse@mitwpu.edu.in"},
+    {name = "Aaditya Kumar Sinha", email = "aaditya.sinha@mitwpu.edu.in"},
+    {name = "Levinesh G R", email = "levinesh.gr@mitwpu.edu.in"}
+]
+# Only packages actually imported by the codebase are listed. torch, opacus, duckdb and
+# pyarrow were previously declared here with zero imports anywhere. autodp was too, and is
+# now a DEV dependency because a test genuinely uses it -- see the differential test.
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+    "scikit-learn>=1.3.0",
+    "dp-accounting>=0.4.0",
+    "cryptography>=41.0.0",
+    # Floors, not pins. CI installs with `pip install -e ".[acs,dev]"` and does not read
+    # requirements.lock, so a floor is the only thing stopping the resolver from choosing a
+    # 2023 release. On 2026-11-13 it chose pydantic-core 2.18 (PyO3 0.21, which refuses to
+    # build on 3.13) and starlette 0.47.0 (14 advisories), while the console job resolved
+    # pydantic 2.14.3 / fastapi 0.162.5 / starlette 1.10.0 from the same commit.
+    "pydantic>=2.9.0",      # first release with Python 3.13 wheels for pydantic-core
+    "fastapi>=0.115.0",
+    "starlette>=1.3.1",     # PYSEC-2026-248, -249 and the 12 older advisories
+    "uvicorn>=0.22.0",
+    "python-multipart>=0.0.13",  # streaming MultipartParser for the in-memory form reader (memory_form.py)
+    "click>=8.1.0",
+    # Imported at module scope by generators/dpvae.py, which frontier/experiment.py imports
+    # unconditionally. It was in requirements.lock but never declared here, so a plain
+    # `pip install -e ".[dev]"` produced an environment where the entire experiment module
+    # failed to import. CI had been failing on exactly this since the DP-SGD VAE landed.
+    "jax>=0.4.20",
+    "jaxlib>=0.4.20",
+    # Imported at module scope by audit/equivalence.py, for the TOST equivalence test and
+    # the Benjamini-Hochberg correction that H2's bounded null depends on. Undeclared until
+    # 2026-09-12, so every environment built from pyproject alone failed to collect
+    # tests/test_equivalence.py.
+    "statsmodels>=0.14",
+]
+
+[project.optional-dependencies]
+# The SECOND benchmark dataset (ACSIncome, US Census PUMS). Imported LAZILY, inside
+# data/acs.py's loader, so the package works without it and only the ACS experiments need
+# it. Kept out of the core set because it pulls census tooling that a reader reproducing the
+# Adult results has no use for. `pip install -e ".[acs,dev]"` to run the ACS grid.
+acs = ["folktables>=0.0.12"]
+
+dev = [
+    "pytest>=7.4.0",
+    "httpx>=0.24.0",   # starlette TestClient needs it on newer versions
+    "pytest-cov>=4.1.0",
+    "hypothesis>=6.80.0",
+    "ruff>=0.1.0",
+    "black>=23.7.0",
+    "mypy>=1.5.0",
+    "pandas-stubs>=2.0",  # without it, 52 of mypy's 79 errors were just "pandas is untyped"
+    "bandit>=1.7.5",    # Python SAST
+    "pip-audit>=2.7.0", # known CVEs in resolved dependencies
+    # A SECOND, independent DP accounting implementation. Used only by the differential
+    # test: agreement between dp_accounting and autodp is evidence our composed epsilon is
+    # right; agreement of our code with itself is not. The test skips if it is absent.
+    "autodp>=0.2.3",
+    "matplotlib>=3.7",  # thesis figures (scripts/make_figures.py)
+    "reportlab>=4.0",   # thesis/defence/explainer PDF builds (scripts/build_thesis.py)
+    "pypdf>=4.0",       # page counts and assembly in the same builders
+]
+
+[project.scripts]
+synthproof = "synthproof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# C90/PLR0912/PLR0915 added 2026-10-16 (W6): the library is held to a complexity budget. The
+# functions that exceeded it (AIM fit, run_cell, the CLI's run and audit-power, the API's run
+# stream, the utility evaluator) were split against output fingerprints before this was turned on.
+select = ["E", "F", "B", "I", "C90", "PLR0912", "PLR0915"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.pylint]
+max-branches = 15
+max-statements = 60
+
+[tool.ruff.lint.per-file-ignores]
+# B008 flags function calls in argument defaults. FastAPI's dependency injection is
+# *expressed* that way — `file: UploadFile = File(...)` is the documented idiom, not an
+# accident — so the rule does not apply to route handlers. Followed the upload handler from
+# api/main.py to api/routes/datasets.py in the 2026-09-13 split, and covers every route since the
+# 2026-10-16 app factory injects the AppContext the same way (`ctx = Depends(get_context)`).
+"synthproof/api/routes/*.py" = ["B008"]
+# Experiment runners and tests are linear procedures -- set up, run a grid, write a file -- and
+# splitting them into helpers would only scatter one protocol across a file. The complexity
+# budget is for the library.
+"scripts/**" = ["C901", "PLR0912", "PLR0915"]
+"tests/**" = ["C901", "PLR0912", "PLR0915"]
+# These scripts EMIT markdown: their long lines are table rows and prose inside the generated
+# document, not code. Wrapping them would change the artefact the script writes, and a `# noqa`
+# cannot go inside a string literal without appearing in the output. The line-length rule does
+# not apply to embedded document content.
+"scripts/run_ceiling_ablation.py" = ["E501"]
+"scripts/run_ceiling_survey.py" = ["E501"]
+# Same reasoning, different output format. `generate_capsule_html` is one f-string spanning
+# lines 103-494 that EMITS a standalone HTML document: its long lines are markup, inline CSS
+# and inline JavaScript, not Python. Every E501 in this file falls inside that template --
+# checked, not assumed. Re-wrapping them would change the bytes of the artefact a third party
+# verifies, and a `# noqa` cannot go inside a string literal without appearing in the output.
+"synthproof/capsule/generator.py" = ["E501"]
+"scripts/run_canary_dose_response.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=synthproof --cov-report=term-missing --strict-markers"
+# Measured 2026-09-12: the suite runs 782 tests in 8m04s, and 340 of those seconds are four
+# ACS tests that fit real AIM models over census microdata. In practice that means nobody
+# runs the suite before pushing -- which is how 74 lint errors and two broken capsules
+# reached origin that same day.
+#
+# So there is a fast lane. `pytest -m "not slow"` finishes in about two minutes and covers
+# everything except those four files' worth of heavy fits. CI still runs the whole suite; the
+# marker changes what a developer can afford to do before every commit, not what is verified
+# before a merge. `--strict-markers` means a typo'd marker fails rather than silently
+# selecting nothing.
+markers = [
+    "slow: fits real models over ACS microdata; minutes, not seconds. Skipped by -m 'not slow'.",
+]
+
+[tool.mutmut]
+# Mutation testing: does the suite FAIL when the code is wrong? Line coverage says a line ran;
+# a surviving mutant says no test would notice if that line computed the wrong thing. Scoped to
+# the code every privacy claim rests on, and run in CI (`mutation` job) because mutmut 3 needs a
+# POSIX fork. Locally: `docker run --rm -v "$PWD":/src python:3.11 bash scripts/mutation.sh`.
+# The whole package is copied (tests import synthproof.data, .generators ...); only accounting/
+# is mutated.
+source_paths = ["synthproof/"]
+only_mutate = ["synthproof/accounting/*"]
+pytest_add_cli_args = ["-p", "no:cacheprovider", "--no-cov", "-q"]
+pytest_add_cli_args_test_selection = [
+    "tests/test_accounting.py",
+    "tests/test_accounting_properties.py",
+    "tests/test_accounting_exact.py",
+    "tests/test_budget_tightening.py",
+    "tests/test_differential_accounting.py",
+    "tests/test_exact_noise.py",
+    "tests/test_weighted_allocation.py",
+    "tests/test_cli_and_allocation_edges.py",
+    "tests/test_noise_mechanisms.py",
+]
+also_copy = ["scripts/"]
+
+[tool.bandit]
+# Vendored environments and build output are not our code.
+exclude_dirs = [".venv311", "web", "synthproof/api/console", "build", "dist"]
+# B101 (assert_used) fires on every pytest assertion. Asserts are the point of a test
+# suite, so the rule is disabled for `tests/` via the CI invocation rather than here,
+# where it would also excuse asserts in library code.
+skips = []
+
+[tool.mypy]
+files = ["synthproof"]
+# No `python_version` pin. Setting it to 3.11 made mypy parse the 3.12/3.13 runners' numpy
+# stubs as 3.11 source, and numpy's stub uses the 3.12 `type` statement -- so mypy rejected
+# numpy's own stub file and stopped before checking a line of ours. It now follows the
+# interpreter it runs under, which is the point of testing across a matrix.
+# Not strict mode. The goal is to catch the errors that can produce a WRONG NUMBER --
+# an unguarded Optional on the audit path, an attribute that does not exist -- not to
+# annotate every helper. Strictness that nobody can satisfy gets switched off, and a
+# type checker nobody runs is what we had before 2026-09-12.
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+# Third-party packages that ship no type information. Their absence is not our defect and
+# 52 of the original 79 errors were this and nothing else -- noise that hid the 27 real
+# ones. pandas is handled by pandas-stubs, which IS installed (see the dev extra).
+[[tool.mypy.overrides]]
+module = ["mbi.*", "statsmodels.*", "sklearn.*", "scipy.*", "dp_accounting.*", "autodp.*", "folktables.*", "jax.*", "matplotlib.*", "reportlab.*"]
+ignore_missing_imports = true

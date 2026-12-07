@@ -1,0 +1,41 @@
+{
+  "index": 0,
+  "config": {
+    "mechanism": "mst",
+    "target_eps": 0.5,
+    "seed": 1,
+    "delta": 1e-05,
+    "dataset": "uci_diabetes_130",
+    "rows": 99492,
+    "target_col": "readmitted",
+    "corr_cols": [
+      "time_in_hospital",
+      "num_medications"
+    ]
+  },
+  "config_hash": "56eac3db4c93f19d",
+  "metrics": {
+    "proved_eps": 0.3771327785572254,
+    "audited_eps": 0.0,
+    "audit_p": 0.44871091349571535,
+    "tstr_f1": 0.47927149498634714,
+    "marginal_w1": 0.09663946369858575,
+    "trtr_f1": 0.4939034752046687,
+    "mia_auc": 0.50855625,
+    "domias_auc": 0.488225,
+    "domias_tpr_at_1pct": 0.025,
+    "singling_out_risk": 0.0,
+    "linkability_rate": 0.0,
+    "linkability_excess": 0.0,
+    "attr_inference_accuracy": 0.8725,
+    "attr_leakage_vs_conditional": -0.125,
+    "correlation_error": 0.11131108670316442,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

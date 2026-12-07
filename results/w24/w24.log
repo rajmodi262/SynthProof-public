@@ -1,0 +1,4 @@
+2026-11-21 10:32:53 sn_mst__texas start
+2026-11-21 16:21:32 sn_mst__texas finished: 2000 records
+{"predictions": {"P1": "held", "P2": "held", "P3": "held", "P4": "held"}, "largest_eps": 5.570439879862584, "delta_lb_eps5": 0.4310153397766834, "median_seconds": 5.5}
+2026-11-21 16:21:43 W24 DONE

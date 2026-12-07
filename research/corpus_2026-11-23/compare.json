@@ -1,0 +1,2942 @@
+{
+ "n_papers": 138,
+ "min_hits": 2,
+ "ours_features": [
+  "F01 domain/metadata read from the input",
+  "F02 public/declared domain as remedy",
+  "F03 structural zero / value never appears",
+  "F04 certified lower bound on delta",
+  "F05 Clopper-Pearson / exact binomial CI",
+  "F06 black-box / release-only access",
+  "F07 named DP synth libraries",
+  "F08 preregistration",
+  "F09 rare values / outliers / unique records",
+  "F10 DP partition selection / private set union / threshold",
+  "F11 suppression / min-count threshold",
+  "F13 NIST CRC / deidentification archive",
+  "F14 responsible disclosure to maintainers",
+  "F15 epsilon auditing / one-run / canaries",
+  "F16 membership inference attack",
+  "F17 implementation bugs / violations in libraries",
+  "F18 multi-version / release-history scan"
+ ],
+ "ours_counts": {
+  "F01 domain/metadata read from the input": 2,
+  "F02 public/declared domain as remedy": 7,
+  "F03 structural zero / value never appears": 13,
+  "F04 certified lower bound on delta": 18,
+  "F05 Clopper-Pearson / exact binomial CI": 3,
+  "F06 black-box / release-only access": 10,
+  "F07 named DP synth libraries": 139,
+  "F08 preregistration": 35,
+  "F09 rare values / outliers / unique records": 14,
+  "F10 DP partition selection / private set union / threshold": 4,
+  "F11 suppression / min-count threshold": 6,
+  "F12 similarity privacy metrics (DCR, anonymeter)": 0,
+  "F13 NIST CRC / deidentification archive": 17,
+  "F14 responsible disclosure to maintainers": 15,
+  "F15 epsilon auditing / one-run / canaries": 57,
+  "F16 membership inference attack": 4,
+  "F17 implementation bugs / violations in libraries": 2,
+  "F18 multi-version / release-history scan": 20
+ },
+ "clusters": {
+  "0": {
+   "top_terms": [
+    "mias",
+    "synthetic",
+    "synthetic data",
+    "target record",
+    "dcr",
+    "record",
+    "mia",
+    "records",
+    "vulnerable",
+    "attack"
+   ],
+   "members": [
+    "2306.10308",
+    "2311.17453",
+    "2312.05114",
+    "2405.15423",
+    "2501.03941",
+    "2502.13833",
+    "2502.14921",
+    "2504.08254",
+    "2505.01524",
+    "2605.14686"
+   ]
+  },
+  "1": {
+   "top_terms": [
+    "canaries",
+    "canary",
+    "steinke et",
+    "auditing",
+    "al 2023",
+    "al 2024",
+    "steinke",
+    "nasr et",
+    "nasr",
+    "mahloujifar et"
+   ],
+   "members": [
+    "2302.03098",
+    "2305.08846",
+    "2410.22235",
+    "2412.01756",
+    "2503.06808",
+    "2506.15349",
+    "2507.15836",
+    "2511.14084",
+    "2605.27292",
+    "2606.10481",
+    "2606.12733"
+   ]
+  },
+  "2": {
+   "top_terms": [
+    "synthetic",
+    "synthetic data",
+    "marginal",
+    "generation",
+    "metrics",
+    "data generation",
+    "generative",
+    "attributes",
+    "marginals",
+    "records"
+   ],
+   "members": [
+    "1802.06739",
+    "1811.09951",
+    "1901.09136",
+    "2011.07018",
+    "2012.15128",
+    "2102.03314",
+    "2104.00635",
+    "2108.04978",
+    "2112.09238",
+    "2201.12677",
+    "2202.05469",
+    "2205.05003",
+    "2205.14485",
+    "2208.08114",
+    "2211.10459",
+    "2301.07573",
+    "2301.08844",
+    "2301.10053",
+    "2302.12580",
+    "2305.10994",
+    "2306.13211",
+    "2310.06371",
+    "2310.19250",
+    "2401.06883",
+    "2402.04375",
+    "2404.15821",
+    "2406.02736",
+    "2406.16826",
+    "2408.06997",
+    "2409.18611",
+    "2411.03351",
+    "2412.20641",
+    "2503.04980",
+    "2504.01908",
+    "2504.06923",
+    "2504.14061",
+    "2506.00322",
+    "2506.04681",
+    "2507.02971",
+    "2507.11324",
+    "2508.06251",
+    "2508.06647",
+    "2508.16254",
+    "2510.16037",
+    "2510.24233",
+    "2511.09672",
+    "2512.03238",
+    "2601.12124",
+    "2601.22434",
+    "2602.06390",
+    "2604.21031",
+    "2606.16488",
+    "2607.07471",
+    "2611.06342"
+   ]
+  },
+  "3": {
+   "top_terms": [
+    "laplace",
+    "bound",
+    "mechanisms",
+    "gaussian",
+    "theorem",
+    "attack",
+    "lemma",
+    "e\u03b5",
+    "auditing",
+    "bounds"
+   ],
+   "members": [
+    "2002.09745",
+    "2112.05307",
+    "2207.10635",
+    "2210.08643",
+    "2211.06550",
+    "2403.13041",
+    "2405.10994",
+    "2406.04827",
+    "2507.06969",
+    "2509.07055",
+    "2602.10232",
+    "2602.17454",
+    "2603.12142",
+    "2603.12753",
+    "2603.13709",
+    "2605.06835",
+    "2605.21378",
+    "2608.17147",
+    "2609.13499",
+    "2610.17249"
+   ]
+  },
+  "4": {
+   "top_terms": [
+    "auditing",
+    "cifar",
+    "sgd",
+    "lower bound",
+    "bound",
+    "dp sgd",
+    "mnist",
+    "f\u03b8",
+    "cifar 10",
+    "batch"
+   ],
+   "members": [
+    "1610.05820",
+    "1802.08232",
+    "1902.08874",
+    "2006.07709",
+    "2112.03570",
+    "2202.12219",
+    "2302.07956",
+    "2307.05608",
+    "2307.11280",
+    "2309.05610",
+    "2405.14106",
+    "2502.08878",
+    "2507.04457",
+    "2602.06518",
+    "2604.18352",
+    "2605.21938",
+    "2607.19580",
+    "2608.28934",
+    "2610.27021"
+   ]
+  },
+  "5": {
+   "top_terms": [
+    "auc",
+    "synthetic",
+    "attack",
+    "mia",
+    "synthetic data",
+    "membership",
+    "signal",
+    "leakage",
+    "fpr",
+    "generators"
+   ],
+   "members": [
+    "2507.17066",
+    "2508.21146",
+    "2509.05350",
+    "2509.14594",
+    "2509.18014",
+    "2510.05699",
+    "2510.15083",
+    "2512.06062",
+    "2512.08875",
+    "2602.07126",
+    "2603.10937",
+    "2606.08372",
+    "2606.16952",
+    "2609.09848",
+    "2610.30514",
+    "2610.31294",
+    "2610.39919",
+    "2611.05582"
+   ]
+  },
+  "6": {
+   "top_terms": [
+    "interviews",
+    "participants",
+    "dp tools",
+    "interview",
+    "communication",
+    "willingness share",
+    "willingness",
+    "communicating",
+    "usability studies",
+    "usability"
+   ],
+   "members": [
+    "2306.13216",
+    "2412.13030",
+    "2412.16825"
+   ]
+  },
+  "7": {
+   "top_terms": [
+    "dsynth",
+    "snake",
+    "dtrain",
+    "daux",
+    "sdg",
+    "mama",
+    "mama mia",
+    "snake challenge",
+    "focal",
+    "dsynth daux"
+   ],
+   "members": [
+    "2402.06699",
+    "2410.05506",
+    "2504.00758"
+   ]
+  }
+ },
+ "papers": [
+  {
+   "arxiv": "2611.06342",
+   "title": "CoRTeC: A Differentially Private Release for Synthetic Tabular Data, Decodable by Any Generator",
+   "date": "2026-11-04",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.2058,
+   "n_features": 6,
+   "features": [
+    "F02 public/declared domain as remedy",
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F11 suppression / min-count threshold",
+    "F13 NIST CRC / deidentification archive",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2606.08372",
+   "title": "SoK: Reconstruction Attacks on Synthetic Tabular Data (Insights from Winning the NIST CRC)",
+   "date": "2026-06-06",
+   "cited": true,
+   "cluster": 5,
+   "sim_ours": 0.1832,
+   "n_features": 7,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F13 NIST CRC / deidentification archive",
+    "F16 membership inference attack",
+    "F18 multi-version / release-history scan"
+   ]
+  },
+  {
+   "arxiv": "2602.17454",
+   "title": "Privacy in Theory, Bugs in Practice: Grey-Box Auditing of Differential Privacy Libraries",
+   "date": "2026-02-19",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.1804,
+   "n_features": 6,
+   "features": [
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F14 responsible disclosure to maintainers",
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2306.13216",
+   "title": "Diverse Community Data for Benchmarking Data Privacy Algorithms",
+   "date": "2023-06-20",
+   "cited": false,
+   "cluster": 6,
+   "sim_ours": 0.1624,
+   "n_features": 6,
+   "features": [
+    "F02 public/declared domain as remedy",
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F13 NIST CRC / deidentification archive"
+   ]
+  },
+  {
+   "arxiv": "2608.17147",
+   "title": "Picture the Epsilon: Pursuing Identity-Level Privacy Guarantees for Images",
+   "date": "2026-08-17",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.1581,
+   "n_features": 1,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI"
+   ]
+  },
+  {
+   "arxiv": "2611.05582",
+   "title": "Exploring the Privacy--Size Tradeoff for Differentially Private Self-Attentive Variational Autoencoders",
+   "date": "2026-11-03",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.1456,
+   "n_features": 2,
+   "features": [
+    "F07 named DP synth libraries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2610.31294",
+   "title": "Practical Auditing of Differentially Private Graph Release Mechanisms: Methodology, Toolkit, and Case Study",
+   "date": "2026-10-22",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.1441,
+   "n_features": 4,
+   "features": [
+    "F04 certified lower bound on delta",
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries"
+   ]
+  },
+  {
+   "arxiv": "2610.27021",
+   "title": "Reliable Estimation of Differential Privacy under Selection Bias",
+   "date": "2026-10-19",
+   "cited": true,
+   "cluster": 4,
+   "sim_ours": 0.1379,
+   "n_features": 5,
+   "features": [
+    "F04 certified lower bound on delta",
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2605.21378",
+   "title": "Auditing Apple's DifferentialPrivacy.framework: Implementation Bugs, Misconfigurations, and Practical Risks",
+   "date": "2026-05-20",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.1344,
+   "n_features": 2,
+   "features": [
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2512.03238",
+   "title": "How to DP-fy Your Data: A Practical Guide to Generating Synthetic Data With Differential Privacy",
+   "date": "2026-07-09",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.1316,
+   "n_features": 5,
+   "features": [
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2609.09848",
+   "title": "Subgroup Membership Inference Audits of Differentially Private Synthetic Text",
+   "date": "2026-09-09",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.13,
+   "n_features": 4,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2405.10994",
+   "title": "\"What do you want from theory alone?\" Experimenting with Tight Auditing of Differentially Private Synthetic Data Generation",
+   "date": "2024-05-16",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.1243,
+   "n_features": 10,
+   "features": [
+    "F01 domain/metadata read from the input",
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F13 NIST CRC / deidentification archive",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2606.16952",
+   "title": "Phantoms and Disclosures: A Statistical Framework for Auditing Privacy in Synthetic Data",
+   "date": "2026-06-15",
+   "cited": true,
+   "cluster": 5,
+   "sim_ours": 0.1223,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2602.06518",
+   "title": "Sequential Auditing for f-Differential Privacy",
+   "date": "2026-06-16",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.1169,
+   "n_features": 2,
+   "features": [
+    "F15 epsilon auditing / one-run / canaries",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2602.06390",
+   "title": "Generating High-quality Privacy-preserving Synthetic Data",
+   "date": "2026-02-06",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.1165,
+   "n_features": 5,
+   "features": [
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2503.04980",
+   "title": "A Consensus Privacy Metrics Framework for Synthetic Data",
+   "date": "2025-03-06",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.116,
+   "n_features": 8,
+   "features": [
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F13 NIST CRC / deidentification archive",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2506.00322",
+   "title": "dpmm: Differentially Private Marginal Models, a Library for Synthetic Tabular Data Generation",
+   "date": "2025-05-31",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.1124,
+   "n_features": 3,
+   "features": [
+    "F01 domain/metadata read from the input",
+    "F07 named DP synth libraries",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2608.28934",
+   "title": "Revisiting the Provable-Auditable Privacy Gap of DP-SGD",
+   "date": "2026-08-28",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.1101,
+   "n_features": 4,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F09 rare values / outliers / unique records",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2207.10635",
+   "title": "Widespread Underestimation of Sensitivity in Differentially Private Libraries and How to Fix It",
+   "date": "2022-07-21",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.1087,
+   "n_features": 2,
+   "features": [
+    "F07 named DP synth libraries",
+    "F14 responsible disclosure to maintainers"
+   ]
+  },
+  {
+   "arxiv": "2602.07126",
+   "title": "Finding Connections: Membership Inference Attacks for the Multi-Table Synthetic Data Setting",
+   "date": "2026-02-06",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.1084,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2512.06062",
+   "title": "When Privacy Isn't Synthetic: Hidden Data Leakage in Generative AI Models",
+   "date": "2025-12-05",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.1068,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2404.15821",
+   "title": "SynthEval: A Framework for Detailed Utility and Privacy Evaluation of Tabular Synthetic Data",
+   "date": "2024-04-24",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.1065,
+   "n_features": 4,
+   "features": [
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2309.05610",
+   "title": "Privacy Side Channels in Machine Learning Systems",
+   "date": "2023-09-11",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.1063,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2508.21146",
+   "title": "Privacy Auditing Synthetic Data Release through Local Likelihood Attacks",
+   "date": "2025-08-28",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.1063,
+   "n_features": 5,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2610.17249",
+   "title": "Tight End-to-End Accounting for Differentially Private Synthetic Data",
+   "date": "2026-10-12",
+   "cited": true,
+   "cluster": 3,
+   "sim_ours": 0.1056,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F10 DP partition selection / private set union / threshold",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2603.13709",
+   "title": "REAEDP: Entropy-Calibrated Differentially Private Data Release with Formal Guarantees and Attack-Based Evaluation",
+   "date": "2026-03-14",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.105,
+   "n_features": 2,
+   "features": [
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2211.10459",
+   "title": "A Unified Framework for Quantifying Privacy Risk in Synthetic Data",
+   "date": "2022-11-18",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.1034,
+   "n_features": 5,
+   "features": [
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "1802.08232",
+   "title": "",
+   "date": "",
+   "cited": true,
+   "cluster": 4,
+   "sim_ours": 0.1028,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2508.06647",
+   "title": "Privacy-Preserving Tabular Synthetic Data Generation Using TabularARGN",
+   "date": "2025-08-08",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.1027,
+   "n_features": 4,
+   "features": [
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2312.05114",
+   "title": "The Inadequacy of Similarity-based Privacy Metrics: Privacy Attacks against \"Truly Anonymous\" Synthetic Datasets",
+   "date": "2023-12-08",
+   "cited": false,
+   "cluster": 0,
+   "sim_ours": 0.1021,
+   "n_features": 5,
+   "features": [
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2507.17066",
+   "title": "Risk In Context: Benchmarking Privacy Leakage of Foundation Models in Synthetic Tabular Data Generation",
+   "date": "2025-07-22",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.1014,
+   "n_features": 5,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2602.10232",
+   "title": "Risk-Equalized Differentially Private Synthetic Data: Protecting Outliers by Controlling Record-Level Influence",
+   "date": "2026-02-10",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.1011,
+   "n_features": 4,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2504.06923",
+   "title": "The Importance of Being Discrete: Measuring the Impact of Discretization in End-to-End Differentially Private Synthetic Data",
+   "date": "2025-04-09",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.1002,
+   "n_features": 5,
+   "features": [
+    "F01 domain/metadata read from the input",
+    "F02 public/declared domain as remedy",
+    "F07 named DP synth libraries",
+    "F13 NIST CRC / deidentification archive",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2507.06969",
+   "title": "Unifying Re-Identification, Attribute Inference, and Data Reconstruction Risks in Differential Privacy",
+   "date": "2025-07-09",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.1,
+   "n_features": 2,
+   "features": [
+    "F07 named DP synth libraries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2609.13499",
+   "title": "Canaries in the Bank: Auditing User-Level Privacy in Private Evolution",
+   "date": "2026-09-11",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.0993,
+   "n_features": 2,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F15 epsilon auditing / one-run / canaries"
+   ]
+  },
+  {
+   "arxiv": "2603.12142",
+   "title": "Understanding Disclosure Risk in Differential Privacy with Applications to Noise Calibration and Auditing (Extended Version)",
+   "date": "2026-03-12",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.0978,
+   "n_features": 5,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2606.16488",
+   "title": "An Energy-Driven Framework for Privacy-Aware Synthetic Data Generation",
+   "date": "2026-06-15",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0976,
+   "n_features": 2,
+   "features": [
+    "F16 membership inference attack",
+    "F18 multi-version / release-history scan"
+   ]
+  },
+  {
+   "arxiv": "2607.07471",
+   "title": "Where to Intervene? Benchmarking Fairness-Aware Learning on Differentially Private Synthetic Tabular Data",
+   "date": "2026-07-08",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0973,
+   "n_features": 2,
+   "features": [
+    "F07 named DP synth libraries",
+    "F18 multi-version / release-history scan"
+   ]
+  },
+  {
+   "arxiv": "2606.12733",
+   "title": "Let's Ask Gauss: Improved One-Run Privacy Auditing",
+   "date": "2026-06-10",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.0969,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F11 suppression / min-count threshold",
+    "F15 epsilon auditing / one-run / canaries",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2108.04978",
+   "title": "Winning the NIST Contest: A scalable and general approach to differentially private synthetic data",
+   "date": "2021-08-11",
+   "cited": true,
+   "cluster": 2,
+   "sim_ours": 0.0959,
+   "n_features": 2,
+   "features": [
+    "F07 named DP synth libraries",
+    "F13 NIST CRC / deidentification archive"
+   ]
+  },
+  {
+   "arxiv": "2510.24233",
+   "title": "PRIVET: PRoximIty leakage detection Via Extreme value Theory",
+   "date": "2026-09-18",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0959,
+   "n_features": 1,
+   "features": [
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2610.39919",
+   "title": "Tokenizer Tokens Tell Training Tales",
+   "date": "2026-10-29",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.0956,
+   "n_features": 3,
+   "features": [
+    "F11 suppression / min-count threshold",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2604.18352",
+   "title": "Tight Auditing of Differential Privacy in MST and AIM",
+   "date": "2026-04-20",
+   "cited": true,
+   "cluster": 4,
+   "sim_ours": 0.0954,
+   "n_features": 3,
+   "features": [
+    "F07 named DP synth libraries",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2301.07573",
+   "title": "",
+   "date": "",
+   "cited": true,
+   "cluster": 2,
+   "sim_ours": 0.0953,
+   "n_features": 2,
+   "features": [
+    "F07 named DP synth libraries",
+    "F11 suppression / min-count threshold"
+   ]
+  },
+  {
+   "arxiv": "2112.05307",
+   "title": "Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems",
+   "date": "2021-12-10",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.0951,
+   "n_features": 2,
+   "features": [
+    "F15 epsilon auditing / one-run / canaries",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2603.12753",
+   "title": "Balancing the privacy-utility trade-off: How to draw reliable conclusions from private data",
+   "date": "2026-08-28",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.0941,
+   "n_features": 1,
+   "features": [
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2011.07018",
+   "title": "Synthetic Data -- Anonymisation Groundhog Day",
+   "date": "2020-11-13",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0939,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2509.18014",
+   "title": "Synth-MIA: A Testbed for Auditing Privacy Leakage in Tabular Data Synthesis",
+   "date": "2025-09-22",
+   "cited": true,
+   "cluster": 5,
+   "sim_ours": 0.0934,
+   "n_features": 5,
+   "features": [
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2410.22235",
+   "title": "Auditing f-Differential Privacy in One Run",
+   "date": "2024-10-29",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.0932,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2201.12677",
+   "title": "AIM: An Adaptive and Iterative Mechanism for Differentially Private Synthetic Data",
+   "date": "2022-01-29",
+   "cited": true,
+   "cluster": 2,
+   "sim_ours": 0.092,
+   "n_features": 1,
+   "features": [
+    "F07 named DP synth libraries"
+   ]
+  },
+  {
+   "arxiv": "2512.08875",
+   "title": "When Tables Leak: Attacking String Memorization in LLM-Based Tabular Data Generation",
+   "date": "2025-12-09",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.092,
+   "n_features": 2,
+   "features": [
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2507.02971",
+   "title": "Aim High, Stay Private: Differentially Private Synthetic Data Enables Public Release of Behavioral Health Information with High Utility",
+   "date": "2025-06-30",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0919,
+   "n_features": 1,
+   "features": [
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2412.13030",
+   "title": "Are Data Experts Buying into Differentially Private Synthetic Data? Gathering Community Perspectives",
+   "date": "2024-12-17",
+   "cited": false,
+   "cluster": 6,
+   "sim_ours": 0.0918,
+   "n_features": 2,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold"
+   ]
+  },
+  {
+   "arxiv": "2411.03351",
+   "title": "Tabular Data Synthesis with Differential Privacy: A Survey",
+   "date": "2024-11-04",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0917,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F07 named DP synth libraries",
+    "F13 NIST CRC / deidentification archive",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2511.14084",
+   "title": "Observational Auditing of Label Privacy",
+   "date": "2025-11-18",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.0915,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2305.08846",
+   "title": "Privacy Auditing with One (1) Training Run",
+   "date": "2023-05-15",
+   "cited": true,
+   "cluster": 1,
+   "sim_ours": 0.0902,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2307.05608",
+   "title": "DP-Auditorium: a Large Scale Library for Auditing Differential Privacy",
+   "date": "2023-07-10",
+   "cited": true,
+   "cluster": 4,
+   "sim_ours": 0.0889,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2305.10994",
+   "title": "",
+   "date": "",
+   "cited": true,
+   "cluster": 2,
+   "sim_ours": 0.0864,
+   "n_features": 4,
+   "features": [
+    "F03 structural zero / value never appears",
+    "F07 named DP synth libraries",
+    "F13 NIST CRC / deidentification archive",
+    "F15 epsilon auditing / one-run / canaries"
+   ]
+  },
+  {
+   "arxiv": "2302.03098",
+   "title": "One-shot Empirical Privacy Estimation for Federated Learning",
+   "date": "2023-02-06",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.086,
+   "n_features": 2,
+   "features": [
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2605.27292",
+   "title": "Detectability without Interference: Efficient Canary Design for Privacy Auditing in One Run",
+   "date": "2026-06-04",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.0848,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F11 suppression / min-count threshold",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2503.06808",
+   "title": "Privacy Auditing of Large Language Models",
+   "date": "2025-03-09",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.0843,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2409.18611",
+   "title": "Differentially Private Non Parametric Copulas: Generating synthetic data with non parametric copulas under privacy guarantees",
+   "date": "2024-09-27",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0842,
+   "n_features": 1,
+   "features": [
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2509.07055",
+   "title": "Sequentially Auditing Differential Privacy",
+   "date": "2025-09-08",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.0842,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2605.06835",
+   "title": "On Privacy in Data-Space Tabular Diffusion Models: Influential Factors, Attacker Knowledge, and Metrics",
+   "date": "2026-09-25",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.0838,
+   "n_features": 3,
+   "features": [
+    "F07 named DP synth libraries",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2507.15836",
+   "title": "Optimizing Canaries for Privacy Auditing with Metagradient Descent",
+   "date": "2026-09-22",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.083,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2509.14594",
+   "title": "SynBench: A Benchmark for Differentially Private Text Generation",
+   "date": "2026-11-02",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.0829,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2301.10053",
+   "title": "A Linear Reconstruction Approach for Attribute Inference Attacks against Synthetic Data",
+   "date": "2023-01-24",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0821,
+   "n_features": 5,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F13 NIST CRC / deidentification archive",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2504.01908",
+   "title": "Benchmarking Synthetic Tabular Data: A Multi-Dimensional Evaluation Framework",
+   "date": "2025-04-02",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.081,
+   "n_features": 2,
+   "features": [
+    "F07 named DP synth libraries",
+    "F12 similarity privacy metrics (DCR, anonymeter)"
+   ]
+  },
+  {
+   "arxiv": "2302.07956",
+   "title": "Tight Auditing of Differentially Private Machine Learning",
+   "date": "2023-02-15",
+   "cited": true,
+   "cluster": 4,
+   "sim_ours": 0.0807,
+   "n_features": 4,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2210.08643",
+   "title": "A General Framework for Auditing Differentially Private Machine Learning",
+   "date": "2022-10-16",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.0805,
+   "n_features": 2,
+   "features": [
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2601.22434",
+   "title": "Rethinking Anonymity Claims in Synthetic Data Generation: A Model-Centric Privacy Attack Perspective",
+   "date": "2026-10-01",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0804,
+   "n_features": 5,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F13 NIST CRC / deidentification archive",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2306.13211",
+   "title": "Differentially Private Synthetic Data Using KD-Trees",
+   "date": "2023-06-19",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0801,
+   "n_features": 0,
+   "features": []
+  },
+  {
+   "arxiv": "2412.16825",
+   "title": "SoK: Usability Studies in Differential Privacy",
+   "date": "2024-12-22",
+   "cited": false,
+   "cluster": 6,
+   "sim_ours": 0.0801,
+   "n_features": 2,
+   "features": [
+    "F02 public/declared domain as remedy",
+    "F07 named DP synth libraries"
+   ]
+  },
+  {
+   "arxiv": "2606.10481",
+   "title": "Advancing the State-of-the-Art in Empirical Privacy Auditing",
+   "date": "2026-06-09",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.0798,
+   "n_features": 3,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2202.12219",
+   "title": "Debugging Differential Privacy: A Case Study for Privacy Auditing",
+   "date": "2022-02-24",
+   "cited": true,
+   "cluster": 4,
+   "sim_ours": 0.0797,
+   "n_features": 3,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2406.16826",
+   "title": "Practical privacy metrics for synthetic data",
+   "date": "2026-09-01",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0795,
+   "n_features": 2,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold"
+   ]
+  },
+  {
+   "arxiv": "2507.04457",
+   "title": "UniAud: A Unified Auditing Framework for High Auditing Power and Utility with One Training Run",
+   "date": "2025-07-06",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.0792,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "1802.06739",
+   "title": "",
+   "date": "",
+   "cited": true,
+   "cluster": 2,
+   "sim_ours": 0.0788,
+   "n_features": 0,
+   "features": []
+  },
+  {
+   "arxiv": "2504.08254",
+   "title": "Understanding the Impact of Data Domain Extraction on Synthetic Data Privacy",
+   "date": "2025-04-11",
+   "cited": true,
+   "cluster": 0,
+   "sim_ours": 0.0788,
+   "n_features": 4,
+   "features": [
+    "F01 domain/metadata read from the input",
+    "F02 public/declared domain as remedy",
+    "F09 rare values / outliers / unique records",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2502.08878",
+   "title": "Scalable Private Partition Selection via Adaptive Weighting",
+   "date": "2025-02-13",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.0778,
+   "n_features": 1,
+   "features": [
+    "F10 DP partition selection / private set union / threshold"
+   ]
+  },
+  {
+   "arxiv": "2510.16037",
+   "title": "Membership Inference over Diffusion-models-based Synthetic Tabular Data",
+   "date": "2025-10-16",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0777,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2205.14485",
+   "title": "Noise-Aware Statistical Inference with Differentially Private Synthetic Data",
+   "date": "2022-05-28",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0773,
+   "n_features": 0,
+   "features": []
+  },
+  {
+   "arxiv": "1610.05820",
+   "title": "Membership Inference Attacks against Machine Learning Models",
+   "date": "2016-10-18",
+   "cited": true,
+   "cluster": 4,
+   "sim_ours": 0.077,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2506.15349",
+   "title": "Enhancing One-run Privacy Auditing with Quantile Regression-Based Membership Inference",
+   "date": "2025-06-18",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.077,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2410.05506",
+   "title": "Privacy Vulnerabilities in Marginals-based Synthetic Data",
+   "date": "2024-10-07",
+   "cited": false,
+   "cluster": 7,
+   "sim_ours": 0.0762,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2509.05350",
+   "title": "Ensembling Membership Inference Attacks Against Tabular Generative Models",
+   "date": "2025-09-02",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.0758,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2211.06550",
+   "title": "TAPAS: a Toolbox for Adversarial Privacy Auditing of Synthetic Data",
+   "date": "2022-11-12",
+   "cited": true,
+   "cluster": 3,
+   "sim_ours": 0.0757,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2012.15128",
+   "title": "PrivSyn: Differentially Private Data Synthesis",
+   "date": "2020-12-30",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0752,
+   "n_features": 1,
+   "features": [
+    "F13 NIST CRC / deidentification archive"
+   ]
+  },
+  {
+   "arxiv": "2510.15083",
+   "title": "SMOTE and Mirrors: Exposing Privacy Leakage from Synthetic Minority Oversampling",
+   "date": "2025-10-16",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.0745,
+   "n_features": 2,
+   "features": [
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2504.14061",
+   "title": "Benchmarking Differentially Private Tabular Data Synthesis",
+   "date": "2025-04-18",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0735,
+   "n_features": 2,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F13 NIST CRC / deidentification archive"
+   ]
+  },
+  {
+   "arxiv": "2502.14921",
+   "title": "The Canary's Echo: Auditing Privacy Risks of LLM-Generated Synthetic Text",
+   "date": "2025-02-19",
+   "cited": false,
+   "cluster": 0,
+   "sim_ours": 0.073,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2310.06371",
+   "title": "Partition-based differentially private synthetic data generation",
+   "date": "2023-10-10",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0728,
+   "n_features": 1,
+   "features": [
+    "F07 named DP synth libraries"
+   ]
+  },
+  {
+   "arxiv": "2112.09238",
+   "title": "Benchmarking Differentially Private Synthetic Data Generation Algorithms",
+   "date": "2021-12-16",
+   "cited": true,
+   "cluster": 2,
+   "sim_ours": 0.0726,
+   "n_features": 0,
+   "features": []
+  },
+  {
+   "arxiv": "2610.30514",
+   "title": "Membership Inference Attack on Private Evolution",
+   "date": "2026-10-21",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.0725,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2506.04681",
+   "title": "Urania: Differentially Private Insights into AI Use",
+   "date": "2025-06-05",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.072,
+   "n_features": 4,
+   "features": [
+    "F10 DP partition selection / private set union / threshold",
+    "F11 suppression / min-count threshold",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2306.10308",
+   "title": "Achilles' Heels: Vulnerable Record Identification in Synthetic Data Publishing",
+   "date": "2023-06-17",
+   "cited": false,
+   "cluster": 0,
+   "sim_ours": 0.0718,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2402.06699",
+   "title": "High Epsilon Synthetic Data Vulnerabilities in MST and PrivBayes",
+   "date": "2024-02-09",
+   "cited": false,
+   "cluster": 7,
+   "sim_ours": 0.0715,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2112.03570",
+   "title": "",
+   "date": "",
+   "cited": true,
+   "cluster": 4,
+   "sim_ours": 0.0711,
+   "n_features": 2,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2401.06883",
+   "title": "Scaling While Privacy Preserving: A Comprehensive Synthetic Tabular Data Generation and Evaluation in Learning Analytics",
+   "date": "2024-01-12",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0707,
+   "n_features": 1,
+   "features": [
+    "F12 similarity privacy metrics (DCR, anonymeter)"
+   ]
+  },
+  {
+   "arxiv": "2408.06997",
+   "title": "Faster Private Minimum Spanning Trees",
+   "date": "2024-08-13",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0707,
+   "n_features": 0,
+   "features": []
+  },
+  {
+   "arxiv": "2104.00635",
+   "title": "Holdout-Based Fidelity and Privacy Assessment of Mixed-Type Synthetic Data",
+   "date": "2021-04-01",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0702,
+   "n_features": 2,
+   "features": [
+    "F07 named DP synth libraries",
+    "F12 similarity privacy metrics (DCR, anonymeter)"
+   ]
+  },
+  {
+   "arxiv": "2406.02736",
+   "title": "Synthetic Data Outliers: Navigating Identity Disclosure",
+   "date": "2024-06-04",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0701,
+   "n_features": 4,
+   "features": [
+    "F07 named DP synth libraries",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2205.05003",
+   "title": "Mechanisms for Global Differential Privacy under Bayesian Data Synthesis",
+   "date": "2022-05-10",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.07,
+   "n_features": 0,
+   "features": []
+  },
+  {
+   "arxiv": "2607.19580",
+   "title": "End-to-End Differential Privacy in Training Deep Neural Network Classifiers",
+   "date": "2026-07-21",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.0698,
+   "n_features": 0,
+   "features": []
+  },
+  {
+   "arxiv": "2002.09745",
+   "title": "Differentially Private Set Union",
+   "date": "2020-02-22",
+   "cited": true,
+   "cluster": 3,
+   "sim_ours": 0.0696,
+   "n_features": 2,
+   "features": [
+    "F10 DP partition selection / private set union / threshold",
+    "F11 suppression / min-count threshold"
+   ]
+  },
+  {
+   "arxiv": "2406.04827",
+   "title": "Auditing Differential Privacy Guarantees Using Density Estimation",
+   "date": "2024-06-07",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.0696,
+   "n_features": 4,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2403.13041",
+   "title": "Provable Privacy with Non-Private Pre-Processing",
+   "date": "2024-03-19",
+   "cited": false,
+   "cluster": 3,
+   "sim_ours": 0.0689,
+   "n_features": 1,
+   "features": [
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2605.21938",
+   "title": "Optimal Guarantees for Auditing R'enyi Differentially Private Machine Learning",
+   "date": "2026-05-21",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.0683,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries"
+   ]
+  },
+  {
+   "arxiv": "2504.00758",
+   "title": "TAMIS: Tailored Membership Inference Attacks on Synthetic Data",
+   "date": "2025-04-01",
+   "cited": false,
+   "cluster": 7,
+   "sim_ours": 0.0679,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2307.11280",
+   "title": "Epsilon*: Privacy Metric for Machine Learning Models",
+   "date": "2023-07-21",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.0672,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2310.19250",
+   "title": "Assessment of Differentially Private Synthetic Data for Utility and Fairness in End-to-End Machine Learning Pipelines for Tabular Data",
+   "date": "2023-10-30",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0671,
+   "n_features": 1,
+   "features": [
+    "F07 named DP synth libraries"
+   ]
+  },
+  {
+   "arxiv": "2605.14686",
+   "title": "ReMIA: a Powerful and Efficient Alternative to Membership Inference Attacks against Synthetic Data Generators",
+   "date": "2026-05-14",
+   "cited": false,
+   "cluster": 0,
+   "sim_ours": 0.0671,
+   "n_features": 3,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2501.03941",
+   "title": "Synthetic Data Privacy Metrics",
+   "date": "2025-01-07",
+   "cited": false,
+   "cluster": 0,
+   "sim_ours": 0.067,
+   "n_features": 6,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2405.15423",
+   "title": "Lost in the Averages: A New Specific Setup to Evaluate Membership Inference Attacks Against Machine Learning Models",
+   "date": "2024-05-24",
+   "cited": false,
+   "cluster": 0,
+   "sim_ours": 0.0667,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2311.17453",
+   "title": "Privacy Measurement in Tabular Synthetic Data: State of the Art and Future Research Directions",
+   "date": "2023-11-29",
+   "cited": false,
+   "cluster": 0,
+   "sim_ours": 0.0663,
+   "n_features": 6,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F11 suppression / min-count threshold",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "1902.08874",
+   "title": "Evaluating Differentially Private Machine Learning in Practice",
+   "date": "2019-02-24",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.0659,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2511.09672",
+   "title": "GEM+: Scalable State-of-the-Art Private Synthetic Data with Generator Networks",
+   "date": "2025-11-12",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0642,
+   "n_features": 1,
+   "features": [
+    "F07 named DP synth libraries"
+   ]
+  },
+  {
+   "arxiv": "2505.01524",
+   "title": "The DCR Delusion: Measuring the Privacy Risk of Synthetic Data",
+   "date": "2025-05-02",
+   "cited": false,
+   "cluster": 0,
+   "sim_ours": 0.0639,
+   "n_features": 4,
+   "features": [
+    "F06 black-box / release-only access",
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2102.03314",
+   "title": "On Utility and Privacy in Synthetic Genomic Data",
+   "date": "2021-02-05",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0634,
+   "n_features": 2,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2202.05469",
+   "title": "Privacy-preserving Generative Framework Against Membership Inference Attacks",
+   "date": "2022-02-11",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0632,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2405.14106",
+   "title": "Nearly Tight Black-Box Auditing of Differentially Private Machine Learning",
+   "date": "2024-05-23",
+   "cited": false,
+   "cluster": 4,
+   "sim_ours": 0.0632,
+   "n_features": 5,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F06 black-box / release-only access",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack",
+    "F17 implementation bugs / violations in libraries"
+   ]
+  },
+  {
+   "arxiv": "2510.05699",
+   "title": "Membership Inference Attacks on Tokenizers of Large Language Models",
+   "date": "2025-10-07",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.0631,
+   "n_features": 3,
+   "features": [
+    "F11 suppression / min-count threshold",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2402.04375",
+   "title": "Bounding the Excess Risk for Linear Models Trained on Marginal-Preserving, Differentially-Private, Synthetic Data",
+   "date": "2024-02-06",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.063,
+   "n_features": 1,
+   "features": [
+    "F07 named DP synth libraries"
+   ]
+  },
+  {
+   "arxiv": "2301.08844",
+   "title": "Statistical Theory of Differentially Private Marginal-based Data Synthesis Algorithms",
+   "date": "2023-01-21",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0629,
+   "n_features": 1,
+   "features": [
+    "F13 NIST CRC / deidentification archive"
+   ]
+  },
+  {
+   "arxiv": "2502.13833",
+   "title": "Contrastive Learning-Based privacy metrics in Tabular Synthetic Datasets",
+   "date": "2025-02-19",
+   "cited": false,
+   "cluster": 0,
+   "sim_ours": 0.0624,
+   "n_features": 2,
+   "features": [
+    "F09 rare values / outliers / unique records",
+    "F12 similarity privacy metrics (DCR, anonymeter)"
+   ]
+  },
+  {
+   "arxiv": "2208.08114",
+   "title": "An Empirical Study on the Membership Inference Attack against Tabular Data Synthesis Models",
+   "date": "2022-08-17",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0617,
+   "n_features": 3,
+   "features": [
+    "F06 black-box / release-only access",
+    "F11 suppression / min-count threshold",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2508.06251",
+   "title": "Synthetic Data Generation and Differential Privacy using Tensor Networks' Matrix Product States (MPS)",
+   "date": "2025-08-08",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0615,
+   "n_features": 1,
+   "features": [
+    "F09 rare values / outliers / unique records"
+   ]
+  },
+  {
+   "arxiv": "2604.21031",
+   "title": "Synthetic Data in Education: Empirical Insights from Traditional Resampling and Deep Generative Models",
+   "date": "2026-04-22",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0611,
+   "n_features": 1,
+   "features": [
+    "F12 similarity privacy metrics (DCR, anonymeter)"
+   ]
+  },
+  {
+   "arxiv": "2603.10937",
+   "title": "Quantifying Membership Disclosure Risk for Tabular Synthetic Data Using Kernel Density Estimators",
+   "date": "2026-08-10",
+   "cited": false,
+   "cluster": 5,
+   "sim_ours": 0.0589,
+   "n_features": 1,
+   "features": [
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "1811.09951",
+   "title": "A Fully Private Pipeline for Deep Learning on Electronic Health Records",
+   "date": "2018-11-25",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.058,
+   "n_features": 1,
+   "features": [
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2601.12124",
+   "title": "SynQP: A Framework and Metrics for Evaluating the Quality and Privacy Risk of Synthetic Data",
+   "date": "2026-01-17",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0573,
+   "n_features": 1,
+   "features": [
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2302.12580",
+   "title": "Membership Inference Attacks against Synthetic Data through Overfitting Detection",
+   "date": "2023-02-24",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0569,
+   "n_features": 2,
+   "features": [
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "1901.09136",
+   "title": "",
+   "date": "",
+   "cited": true,
+   "cluster": 2,
+   "sim_ours": 0.0562,
+   "n_features": 0,
+   "features": []
+  },
+  {
+   "arxiv": "2006.07709",
+   "title": "Auditing Differentially Private Machine Learning: How Private is Private SGD?",
+   "date": "2020-06-13",
+   "cited": true,
+   "cluster": 4,
+   "sim_ours": 0.0562,
+   "n_features": 3,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F06 black-box / release-only access",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2412.20641",
+   "title": "SafeSynthDP: Leveraging Large Language Models for Privacy-Preserving Synthetic Data Generation Using Differential Privacy",
+   "date": "2024-12-30",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0559,
+   "n_features": 1,
+   "features": [
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2507.11324",
+   "title": "A Review of Privacy Metrics for Privacy-Preserving Synthetic Data Generation",
+   "date": "2025-07-15",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0555,
+   "n_features": 1,
+   "features": [
+    "F12 similarity privacy metrics (DCR, anonymeter)"
+   ]
+  },
+  {
+   "arxiv": "2412.01756",
+   "title": "Adversarial Sample-Based Approach for Tighter Privacy Auditing in Final Model-Only Scenarios",
+   "date": "2024-12-02",
+   "cited": false,
+   "cluster": 1,
+   "sim_ours": 0.0554,
+   "n_features": 3,
+   "features": [
+    "F05 Clopper-Pearson / exact binomial CI",
+    "F15 epsilon auditing / one-run / canaries",
+    "F16 membership inference attack"
+   ]
+  },
+  {
+   "arxiv": "2508.16254",
+   "title": "FEST: A Unified Framework for Evaluating Synthetic Tabular Data",
+   "date": "2025-08-22",
+   "cited": false,
+   "cluster": 2,
+   "sim_ours": 0.0485,
+   "n_features": 1,
+   "features": [
+    "F12 similarity privacy metrics (DCR, anonymeter)"
+   ]
+  }
+ ],
+ "per_feature": {
+  "F01 domain/metadata read from the input": [
+   "2405.10994",
+   "2504.06923",
+   "2504.08254",
+   "2506.00322"
+  ],
+  "F02 public/declared domain as remedy": [
+   "2306.13216",
+   "2412.16825",
+   "2504.06923",
+   "2504.08254",
+   "2611.06342"
+  ],
+  "F03 structural zero / value never appears": [
+   "2305.10994"
+  ],
+  "F04 certified lower bound on delta": [
+   "2610.27021",
+   "2610.31294"
+  ],
+  "F05 Clopper-Pearson / exact binomial CI": [
+   "2006.07709",
+   "2202.12219",
+   "2302.07956",
+   "2405.10994",
+   "2405.14106",
+   "2406.04827",
+   "2412.01756",
+   "2603.12142",
+   "2608.17147",
+   "2608.28934",
+   "2609.13499",
+   "2610.27021",
+   "2610.31294"
+  ],
+  "F06 black-box / release-only access": [
+   "1610.05820",
+   "1802.08232",
+   "1902.08874",
+   "2006.07709",
+   "2011.07018",
+   "2202.05469",
+   "2208.08114",
+   "2211.06550",
+   "2211.10459",
+   "2301.10053",
+   "2302.07956",
+   "2302.12580",
+   "2305.08846",
+   "2306.10308",
+   "2307.05608",
+   "2307.11280",
+   "2309.05610",
+   "2311.17453",
+   "2312.05114",
+   "2402.06699",
+   "2405.10994",
+   "2405.14106",
+   "2405.15423",
+   "2406.04827",
+   "2410.05506",
+   "2410.22235",
+   "2411.03351",
+   "2501.03941",
+   "2502.14921",
+   "2503.04980",
+   "2503.06808",
+   "2504.00758",
+   "2505.01524",
+   "2506.15349",
+   "2507.04457",
+   "2507.15836",
+   "2507.17066",
+   "2508.21146",
+   "2509.05350",
+   "2509.07055",
+   "2509.14594",
+   "2509.18014",
+   "2510.16037",
+   "2511.14084",
+   "2512.03238",
+   "2512.06062",
+   "2601.22434",
+   "2602.07126",
+   "2602.17454",
+   "2603.12142",
+   "2605.21938",
+   "2605.27292",
+   "2606.08372",
+   "2606.12733",
+   "2606.16952",
+   "2610.17249",
+   "2610.27021",
+   "2610.30514",
+   "2610.31294",
+   "2611.06342"
+  ],
+  "F07 named DP synth libraries": [
+   "2104.00635",
+   "2108.04978",
+   "2201.12677",
+   "2207.10635",
+   "2211.10459",
+   "2301.07573",
+   "2305.10994",
+   "2306.13216",
+   "2310.06371",
+   "2310.19250",
+   "2312.05114",
+   "2402.04375",
+   "2404.15821",
+   "2405.10994",
+   "2406.02736",
+   "2411.03351",
+   "2412.16825",
+   "2503.04980",
+   "2504.01908",
+   "2504.06923",
+   "2506.00322",
+   "2507.06969",
+   "2508.06647",
+   "2509.18014",
+   "2511.09672",
+   "2512.03238",
+   "2602.06390",
+   "2602.17454",
+   "2604.18352",
+   "2605.06835",
+   "2607.07471",
+   "2610.17249",
+   "2611.05582",
+   "2611.06342"
+  ],
+  "F08 preregistration": [],
+  "F09 rare values / outliers / unique records": [
+   "2011.07018",
+   "2102.03314",
+   "2112.03570",
+   "2211.10459",
+   "2301.10053",
+   "2306.10308",
+   "2306.13216",
+   "2311.17453",
+   "2312.05114",
+   "2404.15821",
+   "2405.10994",
+   "2405.15423",
+   "2406.02736",
+   "2406.16826",
+   "2412.13030",
+   "2501.03941",
+   "2502.13833",
+   "2502.14921",
+   "2503.04980",
+   "2504.08254",
+   "2504.14061",
+   "2505.01524",
+   "2507.17066",
+   "2508.06251",
+   "2508.06647",
+   "2508.21146",
+   "2509.05350",
+   "2509.14594",
+   "2601.22434",
+   "2602.06390",
+   "2602.10232",
+   "2602.17454",
+   "2605.14686",
+   "2606.08372",
+   "2606.10481",
+   "2608.28934",
+   "2609.09848"
+  ],
+  "F10 DP partition selection / private set union / threshold": [
+   "2002.09745",
+   "2502.08878",
+   "2506.04681",
+   "2610.17249"
+  ],
+  "F11 suppression / min-count threshold": [
+   "2002.09745",
+   "2011.07018",
+   "2208.08114",
+   "2301.07573",
+   "2306.13216",
+   "2311.17453",
+   "2406.16826",
+   "2412.13030",
+   "2501.03941",
+   "2503.04980",
+   "2506.04681",
+   "2507.17066",
+   "2510.05699",
+   "2605.27292",
+   "2606.08372",
+   "2606.12733",
+   "2609.09848",
+   "2610.39919",
+   "2611.06342"
+  ],
+  "F12 similarity privacy metrics (DCR, anonymeter)": [
+   "2104.00635",
+   "2211.10459",
+   "2301.10053",
+   "2306.13216",
+   "2311.17453",
+   "2312.05114",
+   "2401.06883",
+   "2404.15821",
+   "2405.10994",
+   "2406.02736",
+   "2501.03941",
+   "2502.13833",
+   "2503.04980",
+   "2504.01908",
+   "2505.01524",
+   "2507.11324",
+   "2507.17066",
+   "2508.06647",
+   "2508.16254",
+   "2508.21146",
+   "2509.05350",
+   "2509.18014",
+   "2510.15083",
+   "2510.16037",
+   "2512.08875",
+   "2601.22434",
+   "2602.06390",
+   "2602.07126",
+   "2602.10232",
+   "2604.21031",
+   "2605.06835",
+   "2605.14686",
+   "2606.08372"
+  ],
+  "F13 NIST CRC / deidentification archive": [
+   "2012.15128",
+   "2108.04978",
+   "2301.08844",
+   "2301.10053",
+   "2305.10994",
+   "2306.13216",
+   "2405.10994",
+   "2411.03351",
+   "2503.04980",
+   "2504.06923",
+   "2504.14061",
+   "2601.22434",
+   "2606.08372",
+   "2611.06342"
+  ],
+  "F14 responsible disclosure to maintainers": [
+   "2207.10635",
+   "2602.17454"
+  ],
+  "F15 epsilon auditing / one-run / canaries": [
+   "1802.08232",
+   "2112.05307",
+   "2302.03098",
+   "2302.07956",
+   "2305.08846",
+   "2305.10994",
+   "2307.05608",
+   "2307.11280",
+   "2309.05610",
+   "2311.17453",
+   "2405.10994",
+   "2405.14106",
+   "2406.04827",
+   "2410.22235",
+   "2412.01756",
+   "2501.03941",
+   "2502.14921",
+   "2503.04980",
+   "2503.06808",
+   "2506.04681",
+   "2506.15349",
+   "2507.04457",
+   "2507.15836",
+   "2508.21146",
+   "2509.07055",
+   "2509.14594",
+   "2509.18014",
+   "2510.05699",
+   "2511.14084",
+   "2512.03238",
+   "2602.06390",
+   "2602.06518",
+   "2602.07126",
+   "2602.10232",
+   "2603.12142",
+   "2603.13709",
+   "2604.18352",
+   "2605.21938",
+   "2605.27292",
+   "2606.10481",
+   "2606.12733",
+   "2606.16952",
+   "2608.28934",
+   "2609.09848",
+   "2609.13499",
+   "2610.27021",
+   "2610.30514",
+   "2610.31294",
+   "2610.39919"
+  ],
+  "F16 membership inference attack": [
+   "1610.05820",
+   "1802.08232",
+   "1811.09951",
+   "1902.08874",
+   "2006.07709",
+   "2011.07018",
+   "2102.03314",
+   "2112.03570",
+   "2202.05469",
+   "2202.12219",
+   "2208.08114",
+   "2210.08643",
+   "2211.06550",
+   "2211.10459",
+   "2301.10053",
+   "2302.03098",
+   "2302.12580",
+   "2305.08846",
+   "2306.10308",
+   "2307.11280",
+   "2309.05610",
+   "2311.17453",
+   "2312.05114",
+   "2402.06699",
+   "2403.13041",
+   "2404.15821",
+   "2405.10994",
+   "2405.14106",
+   "2405.15423",
+   "2406.02736",
+   "2406.04827",
+   "2409.18611",
+   "2410.05506",
+   "2410.22235",
+   "2411.03351",
+   "2412.01756",
+   "2412.20641",
+   "2501.03941",
+   "2502.14921",
+   "2503.04980",
+   "2503.06808",
+   "2504.00758",
+   "2504.06923",
+   "2504.08254",
+   "2505.01524",
+   "2506.04681",
+   "2506.15349",
+   "2507.02971",
+   "2507.04457",
+   "2507.06969",
+   "2507.15836",
+   "2507.17066",
+   "2508.06647",
+   "2508.21146",
+   "2509.05350",
+   "2509.14594",
+   "2509.18014",
+   "2510.05699",
+   "2510.15083",
+   "2510.16037",
+   "2510.24233",
+   "2511.14084",
+   "2512.03238",
+   "2512.06062",
+   "2512.08875",
+   "2601.12124",
+   "2601.22434",
+   "2602.06390",
+   "2602.07126",
+   "2602.10232",
+   "2602.17454",
+   "2603.10937",
+   "2603.12142",
+   "2603.12753",
+   "2603.13709",
+   "2604.18352",
+   "2605.06835",
+   "2605.14686",
+   "2605.21378",
+   "2605.27292",
+   "2606.08372",
+   "2606.10481",
+   "2606.16488",
+   "2606.16952",
+   "2608.28934",
+   "2609.09848",
+   "2610.17249",
+   "2610.27021",
+   "2610.30514",
+   "2610.39919",
+   "2611.05582",
+   "2611.06342"
+  ],
+  "F17 implementation bugs / violations in libraries": [
+   "2112.05307",
+   "2202.12219",
+   "2210.08643",
+   "2302.07956",
+   "2307.05608",
+   "2405.10994",
+   "2405.14106",
+   "2506.00322",
+   "2507.04457",
+   "2509.07055",
+   "2512.03238",
+   "2602.06518",
+   "2602.17454",
+   "2603.12142",
+   "2605.21378",
+   "2606.12733",
+   "2606.16952"
+  ],
+  "F18 multi-version / release-history scan": [
+   "2606.08372",
+   "2606.16488",
+   "2607.07471"
+  ]
+ },
+ "top_pairs": [
+  [
+   "2402.06699",
+   "2410.05506",
+   0.4777336564309136
+  ],
+  [
+   "2504.06923",
+   "2504.08254",
+   0.4081696216204205
+  ],
+  [
+   "2509.05350",
+   "2509.18014",
+   0.3869341444082753
+  ],
+  [
+   "2312.05114",
+   "2601.22434",
+   0.35144093280098554
+  ],
+  [
+   "2506.15349",
+   "2507.15836",
+   0.33462265899128363
+  ],
+  [
+   "2508.21146",
+   "2509.18014",
+   0.3254954915960446
+  ],
+  [
+   "2507.06969",
+   "2610.17249",
+   0.31123537690801706
+  ],
+  [
+   "2510.05699",
+   "2610.39919",
+   0.30374372031828434
+  ],
+  [
+   "2412.13030",
+   "2412.16825",
+   0.29654439153789686
+  ],
+  [
+   "2311.17453",
+   "2502.13833",
+   0.2942865191588482
+  ],
+  [
+   "2411.03351",
+   "2512.03238",
+   0.2922632042308835
+  ],
+  [
+   "2508.21146",
+   "2509.05350",
+   0.29189501727282896
+  ],
+  [
+   "2509.07055",
+   "2602.06518",
+   0.2908326749795144
+  ],
+  [
+   "2405.10994",
+   "2405.14106",
+   0.2860942108244018
+  ],
+  [
+   "2509.14594",
+   "2609.09848",
+   0.2795296122130661
+  ],
+  [
+   "2507.17066",
+   "2512.08875",
+   0.2728957952972695
+  ],
+  [
+   "2307.05608",
+   "2509.07055",
+   0.2642029735951534
+  ],
+  [
+   "2108.04978",
+   "2201.12677",
+   0.26128501552415107
+  ],
+  [
+   "2512.08875",
+   "2602.07126",
+   0.25881486256109615
+  ],
+  [
+   "2012.15128",
+   "2310.06371",
+   0.2567682374709643
+  ],
+  [
+   "2507.06969",
+   "2603.12142",
+   0.25397290451882204
+  ],
+  [
+   "2201.12677",
+   "2310.06371",
+   0.2536433908297996
+  ],
+  [
+   "2508.21146",
+   "2602.07126",
+   0.24515774069133509
+  ],
+  [
+   "2502.14921",
+   "2606.10481",
+   0.24304683122671186
+  ],
+  [
+   "2509.18014",
+   "2512.08875",
+   0.23806815920091748
+  ],
+  [
+   "2509.05350",
+   "2512.08875",
+   0.23743946659289725
+  ],
+  [
+   "2507.15836",
+   "2605.27292",
+   0.23739626307679845
+  ],
+  [
+   "2512.06062",
+   "2602.06390",
+   0.23600789268064598
+  ],
+  [
+   "2509.18014",
+   "2602.07126",
+   0.23598180774001504
+  ],
+  [
+   "2411.03351",
+   "2504.14061",
+   0.23506318404694432
+  ],
+  [
+   "2305.10994",
+   "2504.06923",
+   0.2316072999500735
+  ],
+  [
+   "2002.09745",
+   "2502.08878",
+   0.2314955476893698
+  ],
+  [
+   "2305.10994",
+   "2312.05114",
+   0.23022194889933587
+  ],
+  [
+   "2410.05506",
+   "2504.00758",
+   0.22984925881231827
+  ],
+  [
+   "2507.17066",
+   "2509.05350",
+   0.22795412445059504
+  ],
+  [
+   "2508.21146",
+   "2512.08875",
+   0.22721753236417203
+  ],
+  [
+   "2503.04980",
+   "2601.22434",
+   0.22688561049399278
+  ],
+  [
+   "2507.17066",
+   "2509.18014",
+   0.22542140027029256
+  ],
+  [
+   "2412.20641",
+   "2512.03238",
+   0.22323843895202897
+  ],
+  [
+   "2402.06699",
+   "2504.00758",
+   0.22319536147944846
+  ]
+ ],
+ "core_overlap": [
+  [
+   "2610.31294",
+   1
+  ],
+  [
+   "2610.27021",
+   1
+  ],
+  [
+   "2405.10994",
+   1
+  ],
+  [
+   "2506.00322",
+   1
+  ],
+  [
+   "2504.06923",
+   1
+  ],
+  [
+   "2305.10994",
+   1
+  ],
+  [
+   "2504.08254",
+   1
+  ],
+  [
+   "2611.06342",
+   0
+  ],
+  [
+   "2606.08372",
+   0
+  ],
+  [
+   "2602.17454",
+   0
+  ],
+  [
+   "2306.13216",
+   0
+  ],
+  [
+   "2608.17147",
+   0
+  ],
+  [
+   "2611.05582",
+   0
+  ],
+  [
+   "2605.21378",
+   0
+  ],
+  [
+   "2512.03238",
+   0
+  ],
+  [
+   "2609.09848",
+   0
+  ],
+  [
+   "2606.16952",
+   0
+  ],
+  [
+   "2602.06518",
+   0
+  ],
+  [
+   "2602.06390",
+   0
+  ],
+  [
+   "2503.04980",
+   0
+  ],
+  [
+   "2608.28934",
+   0
+  ],
+  [
+   "2207.10635",
+   0
+  ],
+  [
+   "2602.07126",
+   0
+  ],
+  [
+   "2512.06062",
+   0
+  ],
+  [
+   "2404.15821",
+   0
+  ]
+ ]
+}

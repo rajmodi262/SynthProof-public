@@ -1,0 +1,244 @@
+{
+  "preregistration": "docs/prereg/W14b_channel_audit_extension.md",
+  "preregistration_sha256": "b29abf2ecbe39bbb2f858bc4e37593486400682de86cfbe534bdce9d739f0c9f",
+  "dataset": "diabetes",
+  "mechanism": "pairwise",
+  "target_kind": "outlier",
+  "target": {
+    "num_medications": "81",
+    "gender": "Male",
+    "race": "Caucasian",
+    "readmitted": "YES"
+  },
+  "runs_per_world": 1000,
+  "target_eps": 1.0,
+  "delta": 0.01,
+  "proved_eps": 0.999955254100312,
+  "trtr_accuracy": {
+    "in": 0.905,
+    "out": 0.904
+  },
+  "channels": {
+    "C1": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.292,
+      "fnr": 0.628
+    },
+    "C2_naive": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C2_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C3_naive": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C3_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C4_naive": {
+      "mu_emp": 2.9962746176677073,
+      "eps_emp": 10.726190777479715,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.156,
+      "fnr": 0.0
+    },
+    "C4_mit": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "C5": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C6": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.992,
+      "fnr": 0.004
+    },
+    "C7": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 1.0,
+      "fnr": 0.004
+    },
+    "C8": {
+      "mu_emp": 2.5388721495005564,
+      "eps_emp": 8.427187707298188,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.036,
+      "fnr": 0.104
+    },
+    "C5_3dp": {
+      "mu_emp": 4.3590045116267415,
+      "eps_emp": 18.844868102086792,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "C6_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.992,
+      "fnr": 0.004
+    },
+    "C7_3dp": {
+      "mu_emp": 0.0,
+      "eps_emp": 0.0,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 1.0,
+      "fnr": 0.004
+    },
+    "C8_3dp": {
+      "mu_emp": 2.014024930171751,
+      "eps_emp": 6.057246596161614,
+      "eps_ceiling": 18.844868102086792,
+      "bounded_per_world": 250,
+      "fpr": 0.332,
+      "fnr": 0.016
+    }
+  },
+  "checker": {
+    "naive": {
+      "C1": {
+        "outside": false,
+        "findings": [
+          "RB5 note"
+        ]
+      },
+      "C2": {
+        "outside": true,
+        "findings": [
+          "RB2 leak"
+        ]
+      },
+      "C3": {
+        "outside": true,
+        "findings": [
+          "RB6 leak"
+        ]
+      },
+      "C4": {
+        "outside": true,
+        "findings": [
+          "RB1 leak"
+        ]
+      },
+      "C5": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      },
+      "C6": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      },
+      "C7": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      },
+      "C8": {
+        "outside": true,
+        "findings": [
+          "RB4 leak"
+        ]
+      }
+    },
+    "mitigated": {
+      "C1": {
+        "outside": false,
+        "findings": [
+          "RB5 note"
+        ]
+      },
+      "C2": {
+        "outside": true,
+        "findings": [
+          "RB2 unverifiable"
+        ]
+      },
+      "C3": {
+        "outside": false,
+        "findings": []
+      },
+      "C4": {
+        "outside": false,
+        "findings": [
+          "RB1 note"
+        ]
+      },
+      "C5": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      },
+      "C6": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      },
+      "C7": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      },
+      "C8": {
+        "outside": true,
+        "findings": [
+          "RB4 note"
+        ]
+      }
+    }
+  },
+  "elapsed_seconds": 567.1
+}

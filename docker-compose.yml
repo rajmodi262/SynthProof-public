@@ -1,0 +1,53 @@
+# SynthProof runs as a single service. The ledger is SQLite, held in a mounted volume so a
+# signed hash chain survives container restarts -- a ledger that resets is not a durable record.
+#
+# There is deliberately NO database service here. An earlier version declared a Postgres
+# container and a DATABASE_URL that nothing read: no psycopg dependency, no connection code, no
+# migration. It suggested a persistence tier the project does not have, which is the kind of
+# claim-without-implementation this project exists to catch.
+
+services:
+  api:
+    # `docker compose up` pulls the published, CI-tested image. `docker compose up --build`
+    # builds from this checkout instead. Pin a version with SYNTHPROOF_VERSION=v1.4.0.
+    image: ghcr.io/rajmodi262/synthproof:${SYNTHPROOF_VERSION:-latest}
+    build: .
+    # Loopback only: with no API key the service is open, so it is not published beyond this
+    # machine. To expose it, set SYNTHPROOF_API_KEY(S) first, then change this to "8000:8000".
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      # Unset by default so the local demo needs no configuration. /api/health reports
+      # auth: "disabled" loudly when it is. One shared key is NOT user authentication.
+      - SYNTHPROOF_API_KEY=${SYNTHPROOF_API_KEY:-}
+      # The volume below was mounted but nothing pointed at it: the API defaulted to an
+      # in-memory ledger, so the "durable" record reset on every restart. These put the ledger
+      # AND the key that signs its head on the volume (a ledger whose key changes on restart
+      # cannot verify its own head). A file-backed ledger disables the destructive tamper/reset
+      # demo endpoints by design; the live tamper demo runs on the local launcher.
+      - SYNTHPROOF_LEDGER_DB=/app/.synthproof/ledger.db
+      - SYNTHPROOF_KEY_DIR=/app/.synthproof/keys
+    volumes:
+      - ledger_data:/app/.synthproof
+    # Hardened by default: nothing outside the ledger volume and /tmp is writable, and the
+    # process cannot gain privileges. Both are exercised against the image in CI.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)"
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 4
+    restart: unless-stopped
+
+volumes:
+  ledger_data:

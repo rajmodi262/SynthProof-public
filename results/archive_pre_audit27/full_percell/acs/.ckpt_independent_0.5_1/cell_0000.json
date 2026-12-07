@@ -1,0 +1,41 @@
+{
+  "index": 0,
+  "config": {
+    "mechanism": "independent",
+    "target_eps": 0.5,
+    "seed": 1,
+    "delta": 1e-05,
+    "dataset": "acs_income_CA2018",
+    "rows": 195665,
+    "target_col": "income",
+    "corr_cols": [
+      "AGEP",
+      "WKHP"
+    ]
+  },
+  "config_hash": "35f7041083f10fc1",
+  "metrics": {
+    "proved_eps": 0.45588993436305353,
+    "audited_eps": 0.0,
+    "audit_p": 0.9863299330659611,
+    "tstr_f1": 0.49880455501083776,
+    "marginal_w1": 0.132912508939977,
+    "trtr_f1": 0.7584872327682975,
+    "mia_auc": 0.550209375,
+    "domias_auc": 0.505584375,
+    "domias_tpr_at_1pct": 0.0225,
+    "singling_out_risk": 0.0,
+    "linkability_rate": 0.0,
+    "linkability_excess": 0.0,
+    "attr_inference_accuracy": 0.5425,
+    "attr_leakage_vs_conditional": -0.4375,
+    "correlation_error": 0.07430150645773918,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

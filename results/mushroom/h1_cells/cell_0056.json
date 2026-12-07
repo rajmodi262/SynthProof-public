@@ -1,0 +1,42 @@
+{
+  "index": 56,
+  "config": {
+    "mechanism": "aim",
+    "target_eps": 1.0,
+    "seed": 1,
+    "delta": 1e-05,
+    "dataset": "uci_mushroom",
+    "rows": 8124,
+    "target_col": "target",
+    "corr_cols": [
+      "odor",
+      "gill_color",
+      "cap_color"
+    ]
+  },
+  "config_hash": "aec56ce6511b85db",
+  "metrics": {
+    "proved_eps": 0.7772005762972184,
+    "audited_eps": 0.0,
+    "audit_p": 0.3494417138100029,
+    "tstr_f1": 0.8854244114002479,
+    "marginal_w1": 0.07644628099173555,
+    "trtr_f1": 0.99735966756869,
+    "mia_auc": 0.5,
+    "domias_auc": NaN,
+    "domias_tpr_at_1pct": NaN,
+    "singling_out_risk": 0.015,
+    "linkability_rate": 0.0225,
+    "linkability_excess": 0.02,
+    "attr_inference_accuracy": 0.875,
+    "attr_leakage_vs_conditional": -0.125,
+    "correlation_error": 0.1862928809308891,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

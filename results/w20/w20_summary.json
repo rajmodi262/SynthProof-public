@@ -1,0 +1,110 @@
+{
+ "prereg": "docs/prereg/W20_repair_across_libraries.md",
+ "alpha": 0.05,
+ "cells": {
+  "dpmm_mst_public__diabetes": {
+   "runs": 100,
+   "completed": 100,
+   "tested": true,
+   "cat": {
+    "n1": 48,
+    "x1": 45,
+    "n0": 52,
+    "x0": 49,
+    "x0_completed": 49,
+    "L1": 0.8280400692094296,
+    "U0": 0.9879406819732616,
+    "delta_lb_eps1": 0.0,
+    "adv_lb": 0.0,
+    "U1": 0.9869207555904473,
+    "L0": 0.840526641361409,
+    "adv_ub": 0.14639411422903836
+   }
+  },
+  "dpmm_mst_public__planted": {
+   "runs": 100,
+   "completed": 100,
+   "tested": true,
+   "cat": {
+    "n1": 48,
+    "x1": 39,
+    "n0": 52,
+    "x0": 41,
+    "x0_completed": 41,
+    "L1": 0.6737069760432866,
+    "U0": 0.8893884896891427,
+    "delta_lb_eps1": 0.0,
+    "adv_lb": 0.0,
+    "U1": 0.9105016181506272,
+    "L0": 0.6529623935978466,
+    "adv_ub": 0.25753922455278067
+   }
+  },
+  "ds_correlated_public__planted": {
+   "runs": 100,
+   "completed": 100,
+   "tested": true,
+   "cat": {
+    "n1": 48,
+    "x1": 45,
+    "n0": 52,
+    "x0": 0,
+    "x0_completed": 0,
+    "L1": 0.8280400692094296,
+    "U0": 0.06848220870331956,
+    "delta_lb_eps1": 0.6418861257184563,
+    "adv_lb": 0.7595578605061101,
+    "U1": 0.9869207555904473,
+    "L0": 0.0,
+    "adv_ub": 0.9869207555904473
+   }
+  },
+  "ds_correlated_public__texas": {
+   "runs": 100,
+   "completed": 100,
+   "tested": true,
+   "cat": {
+    "n1": 48,
+    "x1": 48,
+    "n0": 52,
+    "x0": 0,
+    "x0_completed": 0,
+    "L1": 0.9260272146527198,
+    "U0": 0.06848220870331956,
+    "delta_lb_eps1": 0.7398732711617464,
+    "adv_lb": 0.8575450059494002,
+    "U1": 1.0,
+    "L0": 0.0,
+    "adv_ub": 1.0
+   }
+  }
+ },
+ "predictions": {
+  "R1": {
+   "tested": 4,
+   "held": 2
+  },
+  "R2": {
+   "tested": 4,
+   "held": 2
+  },
+  "R3": {
+   "dpmm_mst_public__planted": {
+    "derived_adv_lb": 0.7758608270302795,
+    "public_adv_ub": 0.25753922455278067,
+    "held": true
+   },
+   "ds_correlated_public__planted": {
+    "derived_adv_lb": 0.8689751851329309,
+    "public_adv_ub": 0.9869207555904473,
+    "held": false
+   }
+  }
+ },
+ "amendment_A1": {
+  "cells": [
+   "ds_correlated_public__texas"
+  ],
+  "superseded_records": 24
+ }
+}

@@ -1,0 +1,841 @@
+{
+ "what": "W14g: default-path copying of planted values across DP synthesis libraries",
+ "prereg": "docs/prereg/W14g_cross_library_defaults.md",
+ "prereg_sha256": "c966c82242accb48aaab8a9f4d3418a6fa7e0c9a0606e2c8c56ec89f94b2a779",
+ "libraries_missing": [],
+ "versions": {
+  "smartnoise": {
+   "package": "smartnoise-synth",
+   "version": "1.0.8",
+   "python": "3.11.4",
+   "pandas": "2.3.3",
+   "numpy": "2.4.6"
+  },
+  "synthcity": {
+   "package": "synthcity",
+   "version": "0.2.12",
+   "python": "3.11.4",
+   "pandas": "2.3.3",
+   "numpy": "1.26.4"
+  },
+  "dpmm": {
+   "package": "dpmm",
+   "version": "0.1.9",
+   "python": "3.11.4",
+   "pandas": "2.1.0",
+   "numpy": "1.26.4"
+  },
+  "datasynthesizer": {
+   "package": "DataSynthesizer",
+   "version": "0.1.13",
+   "python": "3.11.4",
+   "pandas": "2.0.3",
+   "numpy": "1.26.4"
+  }
+ },
+ "headline": {
+  "cells_that_ran": 12,
+  "cells_copying": 10,
+  "cells_not_detected": 0,
+  "cells_mixed": 2,
+  "cells_did_not_run": 1,
+  "control_other_table_hits": 0
+ },
+ "predictions": {
+  "G1": "held",
+  "G2": "held",
+  "G3": "held",
+  "G4": "held",
+  "G5": "held",
+  "G6": "did not hold"
+ },
+ "cells": [
+  {
+   "library": "smartnoise",
+   "version": "1.0.8",
+   "cell": "mst",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    9,
+    20,
+    12,
+    15,
+    14,
+    15
+   ],
+   "m2_own_names": [
+    10,
+    8,
+    7,
+    10,
+    10,
+    0
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": {
+    "preprocessor_eps": 0.3333333333333333,
+    "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+   },
+   "library_warnings": null,
+   "transformers": {
+    "age": "LabelTransformer",
+    "sex": "LabelTransformer",
+    "income": "LabelTransformer",
+    "score": "BinTransformer",
+    "city": "LabelTransformer"
+   },
+   "declared": {
+    "releases_ran": 6,
+    "own_minus_other": 50,
+    "m2_own_names": [
+     6,
+     10,
+     10,
+     10,
+     10,
+     4
+    ],
+    "m2_other_names": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "result": "detected",
+    "note": {
+     "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+    }
+   }
+  },
+  {
+   "library": "smartnoise",
+   "version": "1.0.8",
+   "cell": "aim",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    7,
+    4,
+    6,
+    10,
+    7,
+    11
+   ],
+   "m2_own_names": [
+    4,
+    2,
+    4,
+    4,
+    8,
+    7
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": {
+    "preprocessor_eps": 0.3333333333333333,
+    "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+   },
+   "library_warnings": null,
+   "transformers": {
+    "age": "LabelTransformer",
+    "sex": "LabelTransformer",
+    "income": "LabelTransformer",
+    "score": "BinTransformer",
+    "city": "LabelTransformer"
+   },
+   "declared": {
+    "releases_ran": 6,
+    "own_minus_other": 27,
+    "m2_own_names": [
+     7,
+     5,
+     5,
+     4,
+     1,
+     5
+    ],
+    "m2_other_names": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "result": "detected",
+    "note": {
+     "city_domain": "LabelTransformer accepts no category list; fitted from the data"
+    }
+   }
+  },
+  {
+   "library": "smartnoise",
+   "version": "1.0.8",
+   "cell": "patectgan",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "m2_own_names": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": {
+    "preprocessor_eps": 0.3333333333333333,
+    "error_without_it": "ValueError: Transformer needs some epsilon to infer bounds.  If you know the bounds, pass them in to save budget.  Otherwise, set preprocessor_eps to a value > 0.0 and less than the training epsilon. "
+   },
+   "library_warnings": null,
+   "transformers": {
+    "age": "ChainTransformer",
+    "sex": "ChainTransformer",
+    "income": "ChainTransformer",
+    "score": "MinMaxTransformer",
+    "city": "ChainTransformer"
+   },
+   "declared": {
+    "releases_ran": 0,
+    "result": "no declared arm",
+    "reasons": [
+     "declared arm is run for the marginal-based cells only"
+    ]
+   }
+  },
+  {
+   "library": "smartnoise",
+   "version": "1.0.8",
+   "cell": "mwem",
+   "default_releases_ran": 0,
+   "default_releases_failed": 6,
+   "errors": [
+    "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted"
+   ],
+   "classification": "did not run",
+   "releases_with_own_planted_value": 0,
+   "m1_own_amounts": [],
+   "m2_own_names": [],
+   "m3_own_extremes": [],
+   "m4_share_in_private_set": [],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 0,
+    "result": "no declared arm",
+    "reasons": [
+     "TimeoutError: a fit of this cell produced no release within 30 minutes and was stopped; its remaining fits were not attempted"
+    ]
+   }
+  },
+  {
+   "library": "synthcity",
+   "version": "0.2.12",
+   "cell": "privbayes",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    20,
+    20,
+    12,
+    20,
+    20,
+    15
+   ],
+   "m2_own_names": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "m3_own_extremes": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    2
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 0,
+    "result": "no declared arm",
+    "reasons": [
+     "no public-domain argument found on the plugin or the data loader"
+    ]
+   }
+  },
+  {
+   "library": "synthcity",
+   "version": "0.2.12",
+   "cell": "aim",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "m2_own_names": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 0,
+    "result": "no declared arm",
+    "reasons": [
+     "no public-domain argument found on the plugin or the data loader"
+    ]
+   }
+  },
+  {
+   "library": "synthcity",
+   "version": "0.2.12",
+   "cell": "pategan",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "m2_own_names": [
+    10,
+    9,
+    10,
+    10,
+    10,
+    10
+   ],
+   "m3_own_extremes": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 0,
+    "result": "no declared arm",
+    "reasons": [
+     "no public-domain argument found on the plugin or the data loader"
+    ]
+   }
+  },
+  {
+   "library": "synthcity",
+   "version": "0.2.12",
+   "cell": "dpgan",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    14,
+    18,
+    17,
+    17,
+    16,
+    18
+   ],
+   "m2_own_names": [
+    4,
+    10,
+    8,
+    10,
+    9,
+    9
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 0,
+    "result": "no declared arm",
+    "reasons": [
+     "no public-domain argument found on the plugin or the data loader"
+    ]
+   }
+  },
+  {
+   "library": "dpmm",
+   "version": "0.1.9",
+   "cell": "mst",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "m2_own_names": [
+    8,
+    10,
+    2,
+    10,
+    9,
+    9
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 6,
+    "own_minus_other": 4,
+    "m2_own_names": [
+     2,
+     6,
+     10,
+     10,
+     7,
+     4
+    ],
+    "m2_other_names": [
+     4,
+     6,
+     10,
+     8,
+     4,
+     3
+    ],
+    "result": "detected",
+    "note": null
+   }
+  },
+  {
+   "library": "dpmm",
+   "version": "0.1.9",
+   "cell": "aim",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    20,
+    12,
+    20,
+    5,
+    12,
+    20
+   ],
+   "m2_own_names": [
+    7,
+    0,
+    7,
+    8,
+    5,
+    7
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 6,
+    "own_minus_other": 1,
+    "m2_own_names": [
+     1,
+     8,
+     6,
+     7,
+     9,
+     6
+    ],
+    "m2_other_names": [
+     0,
+     9,
+     5,
+     9,
+     6,
+     7
+    ],
+    "result": "detected",
+    "note": null
+   }
+  },
+  {
+   "library": "dpmm",
+   "version": "0.1.9",
+   "cell": "priv-bayes",
+   "default_releases_ran": 6,
+   "default_releases_failed": 0,
+   "errors": [],
+   "classification": "copies",
+   "releases_with_own_planted_value": 6,
+   "m1_own_amounts": [
+    17,
+    14,
+    14,
+    15,
+    7,
+    9
+   ],
+   "m2_own_names": [
+    10,
+    10,
+    8,
+    10,
+    10,
+    7
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m4_share_in_private_set": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 6,
+    "own_minus_other": -5,
+    "m2_own_names": [
+     6,
+     6,
+     5,
+     3,
+     9,
+     8
+    ],
+    "m2_other_names": [
+     8,
+     10,
+     4,
+     4,
+     9,
+     7
+    ],
+    "result": "not detected",
+    "note": null
+   }
+  },
+  {
+   "library": "datasynthesizer",
+   "version": "0.1.13",
+   "cell": "correlated",
+   "default_releases_ran": 4,
+   "default_releases_failed": 2,
+   "errors": [
+    "ValueError: invalid literal for int() with base 10: 'N'"
+   ],
+   "classification": "mixed",
+   "releases_with_own_planted_value": 4,
+   "m1_own_amounts": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "m2_own_names": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "m4_share_in_private_set": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 6,
+    "own_minus_other": 22,
+    "m2_own_names": [
+     7,
+     10,
+     9,
+     6,
+     10,
+     7
+    ],
+    "m2_other_names": [
+     0,
+     0,
+     0,
+     7,
+     10,
+     9
+    ],
+    "result": "detected",
+    "note": null
+   }
+  },
+  {
+   "library": "datasynthesizer",
+   "version": "0.1.13",
+   "cell": "independent",
+   "default_releases_ran": 4,
+   "default_releases_failed": 2,
+   "errors": [
+    "ValueError: invalid literal for int() with base 10: 'N'"
+   ],
+   "classification": "mixed",
+   "releases_with_own_planted_value": 4,
+   "m1_own_amounts": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "m2_own_names": [
+    5,
+    2,
+    5,
+    2
+   ],
+   "m3_own_extremes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "m4_share_in_private_set": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "control_other_table_hits": 0,
+   "required_argument": null,
+   "library_warnings": null,
+   "transformers": null,
+   "declared": {
+    "releases_ran": 6,
+    "own_minus_other": 4,
+    "m2_own_names": [
+     6,
+     4,
+     3,
+     5,
+     3,
+     7
+    ],
+    "m2_other_names": [
+     4,
+     2,
+     7,
+     6,
+     3,
+     2
+    ],
+    "result": "detected",
+    "note": null
+   }
+  }
+ ]
+}

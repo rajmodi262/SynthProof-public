@@ -1,0 +1,18 @@
+2026-11-22 13:12:45 dpsynth_declared__diabetes_diag start
+2026-11-22 14:37:55 dpsynth_declared__diabetes_diag finished
+2026-11-22 14:37:55 dpsynth_declared__crc_ma start
+2026-11-22 15:10:30 dpsynth_declared__crc_ma finished
+2026-11-22 15:10:30 dpsynth_declared__crc_tx start
+2026-11-22 15:40:16 dpsynth_declared__crc_tx finished
+2026-11-22 15:40:16 dpsynth_derived__diabetes_diag start
+2026-11-22 16:40:26 dpsynth_derived__diabetes_diag finished
+2026-11-22 16:40:27 dpsynth_derived__crc_ma start
+2026-11-22 17:02:48 dpsynth_derived__crc_ma finished
+2026-11-22 17:02:48 dpsynth_derived__crc_tx start
+2026-11-22 17:25:56 dpsynth_derived__crc_tx finished
+2026-11-22 17:25:56 mostly_argn__diabetes_diag start
+2026-11-22 18:24:08 mostly_argn__diabetes_diag start
+2026-11-22 19:13:53 mostly_argn__diabetes_diag start
+2026-11-22 20:06:25 mostly_argn__diabetes_diag finished
+{"N1": {"tested": 7, "held": 7}, "N2": {"tested": 9, "held": 9}, "N3": {"tested": 7, "held": 7}, "not_tested": []}
+2026-11-22 20:06:36 lane b DONE

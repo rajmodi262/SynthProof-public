@@ -1,0 +1,41 @@
+{
+  "index": 0,
+  "config": {
+    "mechanism": "aim",
+    "target_eps": 1.0,
+    "seed": 4,
+    "delta": 1e-05,
+    "dataset": "uci_bank_marketing",
+    "rows": 45211,
+    "target_col": "y",
+    "corr_cols": [
+      "age",
+      "balance"
+    ]
+  },
+  "config_hash": "73ac2d3deda48e44",
+  "metrics": {
+    "proved_eps": 0.7772161562285358,
+    "audited_eps": 0.0,
+    "audit_p": 0.12253041651147285,
+    "tstr_f1": 0.4850204269543151,
+    "marginal_w1": 1.7403085302552492,
+    "trtr_f1": 0.5244411951371025,
+    "mia_auc": 0.48616875000000004,
+    "domias_auc": 0.48170624999999995,
+    "domias_tpr_at_1pct": 0.01,
+    "singling_out_risk": 0.0,
+    "linkability_rate": 0.0,
+    "linkability_excess": 0.0,
+    "attr_inference_accuracy": 0.8575,
+    "attr_leakage_vs_conditional": -0.14249999999999996,
+    "correlation_error": 0.10012173133546472,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

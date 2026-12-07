@@ -1,0 +1,42 @@
+{
+  "index": 0,
+  "config": {
+    "mechanism": "pairwise",
+    "target_eps": 8.0,
+    "seed": 0,
+    "delta": 1e-05,
+    "dataset": "sf_fire_calls",
+    "rows": 305119,
+    "target_col": "als_unit",
+    "corr_cols": [
+      "call_type_group",
+      "priority",
+      "battalion"
+    ]
+  },
+  "config_hash": "faf1a024a74cbac4",
+  "metrics": {
+    "proved_eps": 7.340837512287045,
+    "audited_eps": 0.0,
+    "audit_p": 0.6505582861899971,
+    "tstr_f1": 0.6064132063889189,
+    "marginal_w1": 0.0026558637351112384,
+    "trtr_f1": 0.6656104616304737,
+    "mia_auc": 0.5,
+    "domias_auc": NaN,
+    "domias_tpr_at_1pct": NaN,
+    "singling_out_risk": 0.1175,
+    "linkability_rate": 0.0,
+    "linkability_excess": 0.0,
+    "attr_inference_accuracy": 0.6625,
+    "attr_leakage_vs_conditional": -0.09250000000000003,
+    "correlation_error": 0.022744185997259875,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

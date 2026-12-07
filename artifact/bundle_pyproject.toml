@@ -1,0 +1,17 @@
+# Copied to the root of the anonymous bundle as pyproject.toml, so that `pip install .` works there.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plantedbench"
+version = "0.2.0"
+description = "Output-only tests for copied values and a certified lower bound on epsilon for synthetic-data generators"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0"]
+
+[project.scripts]
+plantedbench = "plantedbench.cli:main"
+
+[tool.setuptools]
+packages = ["plantedbench"]

@@ -1,0 +1,22 @@
+{
+  "dataset_name": "someone-elses-release",
+  "num_rows": 80,
+  "release_rows_source": "declared",
+  "release_rows_eps": 0.0,
+  "mechanism": "aim",
+  "mechanism_available": true,
+  "delta": 1e-05,
+  "seed": 2718,
+  "target_column": "region",
+  "total_proved_eps": 1.0,
+  "total_audited_eps": 0.0,
+  "domain_source": "declared",
+  "contribution_bound": 1,
+  "unit_of_privacy": "add/remove-one-record",
+  "input_fingerprint": null,
+  "frontier_curve": [],
+  "ledger_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "evaluation": {},
+  "attacks_run": [],
+  "attacks_not_implemented": []
+}

@@ -1,0 +1,41 @@
+{
+  "index": 19,
+  "config": {
+    "mechanism": "independent",
+    "target_eps": 4.0,
+    "seed": 4,
+    "delta": 1e-05,
+    "dataset": "uci_wine_red",
+    "rows": 1599,
+    "target_col": "quality",
+    "corr_cols": [
+      "total_sulfur_dioxide",
+      "free_sulfur_dioxide"
+    ]
+  },
+  "config_hash": "db6a163674d924fb",
+  "metrics": {
+    "proved_eps": 3.886717101944486,
+    "audited_eps": 0.0,
+    "audit_p": 0.18314700335164552,
+    "tstr_f1": 0.5381073451982943,
+    "marginal_w1": 0.13812399524898689,
+    "trtr_f1": 0.7587554846429996,
+    "mia_auc": 0.48163437500000006,
+    "domias_auc": 0.46682187500000005,
+    "domias_tpr_at_1pct": 0.0125,
+    "singling_out_risk": 0.0,
+    "linkability_rate": 0.0,
+    "linkability_excess": 0.0,
+    "attr_inference_accuracy": 0.53,
+    "attr_leakage_vs_conditional": -0.47,
+    "correlation_error": 0.7111759136677406,
+    "reference": "fit_split",
+    "auditor": "one_run",
+    "audit_ceiling": 2.9720875578943553,
+    "utility_source": "clean_fit",
+    "canary_fraction": 0.0
+  },
+  "completed": true,
+  "version": 2
+}

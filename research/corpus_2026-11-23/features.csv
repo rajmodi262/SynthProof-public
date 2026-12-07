@@ -1,0 +1,139 @@
+arxiv,title,date,cited,cluster,sim_ours,F01 domain/metadata read from the input,F02 public/declared domain as remedy,F03 structural zero / value never appears,F04 certified lower bound on delta,F05 Clopper-Pearson / exact binomial CI,F06 black-box / release-only access,F07 named DP synth libraries,F08 preregistration,F09 rare values / outliers / unique records,F10 DP partition selection / private set union / threshold,F11 suppression / min-count threshold,"F12 similarity privacy metrics (DCR, anonymeter)",F13 NIST CRC / deidentification archive,F14 responsible disclosure to maintainers,F15 epsilon auditing / one-run / canaries,F16 membership inference attack,F17 implementation bugs / violations in libraries,F18 multi-version / release-history scan
+2611.06342,"CoRTeC: A Differentially Private Release for Synthetic Tabular Data, Decodable by Any Generator",2026-11-04,False,2,0.2058,0,5,0,0,0,6,7,0,0,0,4,1,2,0,1,3,0,1
+2606.08372,SoK: Reconstruction Attacks on Synthetic Tabular Data (Insights from Winning the NIST CRC),2026-06-06,True,5,0.1832,0,0,0,0,0,5,0,0,17,0,21,2,46,0,0,12,0,3
+2602.17454,"Privacy in Theory, Bugs in Practice: Grey-Box Auditing of Differential Privacy Libraries",2026-02-19,False,3,0.1804,0,0,0,0,0,15,27,0,4,0,0,0,0,5,1,5,25,0
+2306.13216,Diverse Community Data for Benchmarking Data Privacy Algorithms,2023-06-20,False,6,0.1624,0,7,0,0,0,0,63,0,3,0,14,3,71,0,1,0,0,0
+2608.17147,Picture the Epsilon: Pursuing Identity-Level Privacy Guarantees for Images,2026-08-17,False,3,0.1581,0,0,0,1,5,0,0,0,0,0,0,0,0,1,0,1,1,1
+2611.05582,Exploring the Privacy--Size Tradeoff for Differentially Private Self-Attentive Variational Autoencoders,2026-11-03,False,5,0.1456,0,0,0,0,0,0,6,0,1,0,0,0,0,0,1,2,0,0
+2610.31294,"Practical Auditing of Differentially Private Graph Release Mechanisms: Methodology, Toolkit, and Case Study",2026-10-22,False,5,0.1441,0,0,0,5,2,3,0,0,0,0,0,0,0,0,55,0,1,0
+2610.27021,Reliable Estimation of Differential Privacy under Selection Bias,2026-10-19,True,4,0.1379,0,0,0,3,11,11,0,0,0,0,0,0,0,0,17,7,1,0
+2605.21378,"Auditing Apple's DifferentialPrivacy.framework: Implementation Bugs, Misconfigurations, and Practical Risks",2026-05-20,False,3,0.1344,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,7,6,0
+2512.03238,How to DP-fy Your Data: A Practical Guide to Generating Synthetic Data With Differential Privacy,2026-07-09,False,2,0.1316,0,0,0,0,0,3,9,0,1,0,0,0,1,0,68,7,3,0
+2609.09848,Subgroup Membership Inference Audits of Differentially Private Synthetic Text,2026-09-09,False,5,0.13,0,0,0,0,0,1,0,0,50,0,3,0,0,0,21,23,0,1
+2405.10994,"""What do you want from theory alone?"" Experimenting with Tight Auditing of Differentially Private Synthetic Data Generation",2024-05-16,False,3,0.1243,7,0,0,0,4,45,35,0,4,0,1,21,44,1,25,10,19,1
+2606.16952,Phantoms and Disclosures: A Statistical Framework for Auditing Privacy in Synthetic Data,2026-06-15,True,5,0.1223,0,0,0,0,0,4,0,0,1,0,0,0,0,0,38,9,2,0
+2602.06518,Sequential Auditing for f-Differential Privacy,2026-06-16,False,4,0.1169,0,0,0,0,0,1,0,0,0,0,1,0,0,0,25,0,2,0
+2602.06390,Generating High-quality Privacy-preserving Synthetic Data,2026-02-06,False,2,0.1165,0,0,1,0,0,0,2,0,9,0,1,16,0,0,2,2,0,0
+2503.04980,A Consensus Privacy Metrics Framework for Synthetic Data,2025-03-06,False,2,0.116,0,0,0,0,0,12,6,0,22,0,15,11,6,0,8,23,0,0
+2506.00322,"dpmm: Differentially Private Marginal Models, a Library for Synthetic Tabular Data Generation",2025-05-31,False,2,0.1124,4,0,1,0,0,0,69,0,1,0,1,0,1,0,1,1,2,0
+2608.28934,Revisiting the Provable-Auditable Privacy Gap of DP-SGD,2026-08-28,False,4,0.1101,0,0,0,1,2,1,0,0,6,0,0,0,0,0,93,7,0,0
+2207.10635,Widespread Underestimation of Sensitivity in Differentially Private Libraries and How to Fix It,2022-07-21,False,3,0.1087,0,0,0,0,0,0,62,0,1,0,0,0,0,3,0,0,0,0
+2602.07126,Finding Connections: Membership Inference Attacks for the Multi-Table Synthetic Data Setting,2026-02-06,False,5,0.1084,0,0,0,0,0,4,0,0,0,0,0,14,0,0,2,33,0,0
+2512.06062,When Privacy Isn't Synthetic: Hidden Data Leakage in Generative AI Models,2025-12-05,False,5,0.1068,0,0,0,0,0,15,1,0,1,0,1,1,0,0,0,5,0,0
+2404.15821,SynthEval: A Framework for Detailed Utility and Privacy Evaluation of Tabular Synthetic Data,2024-04-24,False,2,0.1065,0,0,0,0,0,0,14,0,2,0,0,7,0,0,0,3,0,1
+2309.05610,Privacy Side Channels in Machine Learning Systems,2023-09-11,False,4,0.1063,0,0,0,0,0,10,0,0,1,0,0,0,0,0,2,48,1,0
+2508.21146,Privacy Auditing Synthetic Data Release through Local Likelihood Attacks,2025-08-28,False,5,0.1063,0,0,0,0,0,2,1,0,6,0,0,24,0,1,2,22,0,0
+2610.17249,Tight End-to-End Accounting for Differentially Private Synthetic Data,2026-10-12,True,3,0.1056,0,0,0,0,0,6,7,0,0,17,0,0,0,0,1,3,0,0
+2603.13709,REAEDP: Entropy-Calibrated Differentially Private Data Release with Formal Guarantees and Attack-Based Evaluation,2026-03-14,False,3,0.105,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,9,0,0
+2211.10459,A Unified Framework for Quantifying Privacy Risk in Synthetic Data,2022-11-18,False,2,0.1034,0,0,0,0,0,3,3,0,9,0,1,58,0,0,0,6,1,0
+1802.08232,,,True,4,0.1028,0,0,1,0,0,3,0,0,1,0,0,0,0,0,122,10,0,0
+2508.06647,Privacy-Preserving Tabular Synthetic Data Generation Using TabularARGN,2025-08-08,False,2,0.1027,0,0,0,0,0,1,3,0,14,0,1,30,0,0,0,9,0,0
+2312.05114,"The Inadequacy of Similarity-based Privacy Metrics: Privacy Attacks against ""Truly Anonymous"" Synthetic Datasets",2023-12-08,False,0,0.1021,0,0,0,0,0,10,2,0,96,0,0,16,0,1,0,8,1,0
+2507.17066,Risk In Context: Benchmarking Privacy Leakage of Foundation Models in Synthetic Tabular Data Generation,2025-07-22,False,5,0.1014,0,0,0,0,0,5,0,0,3,0,3,3,0,0,0,3,0,0
+2602.10232,Risk-Equalized Differentially Private Synthetic Data: Protecting Outliers by Controlling Record-Level Influence,2026-02-10,False,3,0.1011,0,0,0,0,0,0,0,0,77,0,0,2,0,0,2,12,0,0
+2504.06923,The Importance of Being Discrete: Measuring the Impact of Discretization in End-to-End Differentially Private Synthetic Data,2025-04-09,False,2,0.1002,20,4,0,0,0,0,7,0,1,0,0,0,3,0,0,5,0,0
+2507.06969,"Unifying Re-Identification, Attribute Inference, and Data Reconstruction Risks in Differential Privacy",2025-07-09,False,3,0.1,0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,18,0,0
+2609.13499,Canaries in the Bank: Auditing User-Level Privacy in Private Evolution,2026-09-11,False,3,0.0993,0,0,0,0,3,0,0,0,0,0,0,0,0,0,86,0,0,0
+2603.12142,Understanding Disclosure Risk in Differential Privacy with Applications to Noise Calibration and Auditing (Extended Version),2026-03-12,False,3,0.0978,0,0,0,0,2,16,0,0,0,0,1,0,0,0,10,5,4,0
+2606.16488,An Energy-Driven Framework for Privacy-Aware Synthetic Data Generation,2026-06-15,False,2,0.0976,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,2
+2607.07471,Where to Intervene? Benchmarking Fairness-Aware Learning on Differentially Private Synthetic Tabular Data,2026-07-08,False,2,0.0973,0,0,0,0,0,1,4,0,0,0,0,0,1,0,0,1,0,2
+2606.12733,Let's Ask Gauss: Improved One-Run Privacy Auditing,2026-06-10,False,1,0.0969,0,0,0,0,0,3,0,0,0,0,2,0,0,0,104,1,7,0
+2108.04978,Winning the NIST Contest: A scalable and general approach to differentially private synthetic data,2021-08-11,True,2,0.0959,0,0,1,0,0,0,66,0,0,0,0,0,78,0,0,0,0,0
+2510.24233,PRIVET: PRoximIty leakage detection Via Extreme value Theory,2026-09-18,False,2,0.0959,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,0,0
+2610.39919,Tokenizer Tokens Tell Training Tales,2026-10-29,False,5,0.0956,0,0,0,0,0,0,0,0,0,0,16,0,0,0,3,14,0,0
+2604.18352,Tight Auditing of Differential Privacy in MST and AIM,2026-04-20,True,4,0.0954,0,0,0,0,1,1,2,0,0,0,0,0,1,0,2,3,0,0
+2301.07573,,,True,2,0.0953,0,0,0,0,0,0,62,0,0,0,2,0,0,0,0,1,0,0
+2112.05307,Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems,2021-12-10,False,3,0.0951,0,0,1,0,0,1,0,0,0,0,0,0,0,1,8,0,2,0
+2603.12753,Balancing the privacy-utility trade-off: How to draw reliable conclusions from private data,2026-08-28,False,3,0.0941,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,6,0,0
+2011.07018,Synthetic Data -- Anonymisation Groundhog Day,2020-11-13,False,2,0.0939,0,0,0,0,0,5,1,0,41,0,6,0,0,0,0,5,0,0
+2509.18014,Synth-MIA: A Testbed for Auditing Privacy Leakage in Tabular Data Synthesis,2025-09-22,True,5,0.0934,0,0,0,0,0,4,5,0,0,0,0,39,0,0,6,15,1,0
+2410.22235,Auditing f-Differential Privacy in One Run,2024-10-29,False,1,0.0932,0,0,0,0,0,2,0,0,0,0,0,0,0,0,72,20,0,0
+2201.12677,AIM: An Adaptive and Iterative Mechanism for Differentially Private Synthetic Data,2022-01-29,True,2,0.092,0,0,0,0,0,1,24,0,0,0,0,0,1,0,0,0,0,0
+2512.08875,When Tables Leak: Attacking String Memorization in LLM-Based Tabular Data Generation,2025-12-09,False,5,0.092,0,0,0,0,0,1,1,0,0,0,1,4,0,0,1,10,0,0
+2507.02971,"Aim High, Stay Private: Differentially Private Synthetic Data Enables Public Release of Behavioral Health Information with High Utility",2025-06-30,False,2,0.0919,0,1,0,0,0,0,1,0,1,0,1,0,0,0,1,10,0,0
+2412.13030,Are Data Experts Buying into Differentially Private Synthetic Data? Gathering Community Perspectives,2024-12-17,False,6,0.0918,0,0,0,0,0,0,1,0,4,0,4,0,0,0,0,1,0,0
+2411.03351,Tabular Data Synthesis with Differential Privacy: A Survey,2024-11-04,False,2,0.0917,0,0,0,0,0,2,7,0,1,0,0,1,3,0,0,3,0,0
+2511.14084,Observational Auditing of Label Privacy,2025-11-18,False,1,0.0915,0,0,0,0,0,2,0,0,0,0,0,0,0,0,21,5,1,0
+2305.08846,Privacy Auditing with One (1) Training Run,2023-05-15,True,1,0.0902,0,0,0,0,0,12,0,0,0,0,0,0,0,0,18,11,1,0
+2307.05608,DP-Auditorium: a Large Scale Library for Auditing Differential Privacy,2023-07-10,True,4,0.0889,0,0,0,0,1,12,0,0,0,0,0,0,0,0,4,1,4,0
+2305.10994,,,True,2,0.0864,0,0,2,0,0,0,3,0,0,0,0,0,4,0,2,1,0,0
+2302.03098,One-shot Empirical Privacy Estimation for Federated Learning,2023-02-06,False,1,0.086,0,0,0,0,1,1,0,0,0,0,0,0,0,0,82,5,0,0
+2605.27292,Detectability without Interference: Efficient Canary Design for Privacy Auditing in One Run,2026-06-04,False,1,0.0848,0,0,0,0,0,2,0,0,0,0,2,0,0,0,130,4,0,0
+2503.06808,Privacy Auditing of Large Language Models,2025-03-09,False,1,0.0843,0,0,0,0,0,7,0,0,1,0,0,0,0,0,156,25,0,0
+2409.18611,Differentially Private Non Parametric Copulas: Generating synthetic data with non parametric copulas under privacy guarantees,2024-09-27,False,2,0.0842,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,2,0,0
+2509.07055,Sequentially Auditing Differential Privacy,2025-09-08,False,3,0.0842,0,0,0,0,0,6,0,0,0,0,0,0,0,0,11,1,5,0
+2605.06835,"On Privacy in Data-Space Tabular Diffusion Models: Influential Factors, Attacker Knowledge, and Metrics",2026-09-25,False,3,0.0838,0,0,0,0,0,1,2,0,1,0,0,115,0,0,1,24,0,0
+2507.15836,Optimizing Canaries for Privacy Auditing with Metagradient Descent,2026-09-22,False,1,0.083,0,0,0,0,0,19,0,0,0,0,0,0,0,0,102,9,0,0
+2509.14594,SynBench: A Benchmark for Differentially Private Text Generation,2026-11-02,False,5,0.0829,0,0,0,0,0,3,0,0,10,0,0,0,1,0,7,9,0,0
+2301.10053,A Linear Reconstruction Approach for Attribute Inference Attacks against Synthetic Data,2023-01-24,False,2,0.0821,0,0,0,0,0,3,0,0,9,0,1,2,6,0,1,4,0,0
+2504.01908,Benchmarking Synthetic Tabular Data: A Multi-Dimensional Evaluation Framework,2025-04-02,False,2,0.081,0,0,0,0,0,0,8,0,1,0,0,7,0,1,0,0,0,0
+2302.07956,Tight Auditing of Differentially Private Machine Learning,2023-02-15,True,4,0.0807,0,0,0,0,15,14,0,0,0,0,0,0,0,0,96,0,4,0
+2210.08643,A General Framework for Auditing Differentially Private Machine Learning,2022-10-16,False,3,0.0805,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,4,3,0
+2601.22434,Rethinking Anonymity Claims in Synthetic Data Generation: A Model-Centric Privacy Attack Perspective,2026-10-01,False,2,0.0804,0,0,0,0,0,12,0,0,13,0,1,10,2,0,1,8,0,1
+2306.13211,Differentially Private Synthetic Data Using KD-Trees,2023-06-19,False,2,0.0801,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+2412.16825,SoK: Usability Studies in Differential Privacy,2024-12-22,False,6,0.0801,0,5,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0
+2606.10481,Advancing the State-of-the-Art in Empirical Privacy Auditing,2026-06-09,False,1,0.0798,0,0,1,0,0,1,0,0,2,0,0,0,0,0,152,8,0,1
+2202.12219,Debugging Differential Privacy: A Case Study for Privacy Auditing,2022-02-24,True,4,0.0797,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,9,6,0
+2406.16826,Practical privacy metrics for synthetic data,2026-09-01,False,2,0.0795,0,0,0,0,0,0,0,0,4,0,2,0,0,0,0,0,0,0
+2507.04457,UniAud: A Unified Auditing Framework for High Auditing Power and Utility with One Training Run,2025-07-06,False,4,0.0792,0,0,0,0,1,20,0,0,0,0,0,0,0,0,59,12,2,0
+1802.06739,,,True,2,0.0788,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2504.08254,Understanding the Impact of Data Domain Extraction on Synthetic Data Privacy,2025-04-11,True,0,0.0788,15,6,0,0,0,0,0,0,7,0,0,0,0,0,0,3,0,0
+2502.08878,Scalable Private Partition Selection via Adaptive Weighting,2025-02-13,False,4,0.0778,0,0,0,0,0,1,0,0,1,27,0,0,0,0,0,0,0,1
+2510.16037,Membership Inference over Diffusion-models-based Synthetic Tabular Data,2025-10-16,False,2,0.0777,0,0,0,0,0,2,0,0,0,0,0,15,0,0,0,9,0,0
+2205.14485,Noise-Aware Statistical Inference with Differentially Private Synthetic Data,2022-05-28,False,2,0.0773,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1610.05820,Membership Inference Attacks against Machine Learning Models,2016-10-18,True,4,0.077,0,0,0,0,0,23,0,0,0,0,0,0,0,0,0,71,0,0
+2506.15349,Enhancing One-run Privacy Auditing with Quantile Regression-Based Membership Inference,2025-06-18,False,1,0.077,0,0,0,0,0,19,0,0,0,0,0,0,0,0,38,4,0,0
+2410.05506,Privacy Vulnerabilities in Marginals-based Synthetic Data,2024-10-07,False,7,0.0762,0,0,0,0,0,6,0,0,0,0,0,0,0,0,1,17,0,0
+2509.05350,Ensembling Membership Inference Attacks Against Tabular Generative Models,2025-09-02,False,5,0.0758,0,0,0,0,0,3,1,0,2,0,0,16,0,0,1,20,0,0
+2211.06550,TAPAS: a Toolbox for Adversarial Privacy Auditing of Synthetic Data,2022-11-12,True,3,0.0757,0,0,0,0,0,4,0,0,1,0,0,0,0,0,1,5,1,0
+2012.15128,PrivSyn: Differentially Private Data Synthesis,2020-12-30,False,2,0.0752,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0
+2510.15083,SMOTE and Mirrors: Exposing Privacy Leakage from Synthetic Minority Oversampling,2025-10-16,False,5,0.0745,0,0,0,0,0,1,0,0,1,0,0,19,0,0,0,4,0,0
+2504.14061,Benchmarking Differentially Private Tabular Data Synthesis,2025-04-18,False,2,0.0735,0,0,0,0,0,0,0,0,6,0,0,0,3,0,0,0,0,0
+2502.14921,The Canary's Echo: Auditing Privacy Risks of LLM-Generated Synthetic Text,2025-02-19,False,0,0.073,0,0,0,0,0,2,0,0,5,0,0,0,0,0,147,9,0,0
+2310.06371,Partition-based differentially private synthetic data generation,2023-10-10,False,2,0.0728,0,0,0,0,0,1,7,0,0,0,1,0,0,0,0,0,0,0
+2112.09238,Benchmarking Differentially Private Synthetic Data Generation Algorithms,2021-12-16,True,2,0.0726,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0
+2610.30514,Membership Inference Attack on Private Evolution,2026-10-21,False,5,0.0725,0,0,0,0,0,2,0,0,0,0,0,0,0,0,2,6,0,0
+2506.04681,Urania: Differentially Private Insights into AI Use,2025-06-05,False,2,0.072,0,0,0,0,0,0,0,0,0,10,2,0,0,0,4,2,0,0
+2306.10308,Achilles' Heels: Vulnerable Record Identification in Synthetic Data Publishing,2023-06-17,False,0,0.0718,0,0,0,0,0,3,0,0,40,0,0,0,0,0,0,8,0,0
+2402.06699,High Epsilon Synthetic Data Vulnerabilities in MST and PrivBayes,2024-02-09,False,7,0.0715,0,0,0,0,0,4,0,0,0,0,0,0,1,0,0,14,0,0
+2112.03570,,,True,4,0.0711,0,0,0,0,0,0,0,0,11,0,0,0,0,0,1,59,0,0
+2401.06883,Scaling While Privacy Preserving: A Comprehensive Synthetic Tabular Data Generation and Evaluation in Learning Analytics,2024-01-12,False,2,0.0707,0,0,0,0,0,0,0,0,0,0,0,25,0,0,1,0,0,0
+2408.06997,Faster Private Minimum Spanning Trees,2024-08-13,False,2,0.0707,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2104.00635,Holdout-Based Fidelity and Privacy Assessment of Mixed-Type Synthetic Data,2021-04-01,False,2,0.0702,1,0,0,0,0,1,2,0,0,0,0,6,0,0,0,0,0,0
+2406.02736,Synthetic Data Outliers: Navigating Identity Disclosure,2024-06-04,False,2,0.0701,0,0,0,0,0,0,5,0,57,0,1,3,0,0,0,2,0,0
+2205.05003,Mechanisms for Global Differential Privacy under Bayesian Data Synthesis,2022-05-10,False,2,0.07,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2607.19580,End-to-End Differential Privacy in Training Deep Neural Network Classifiers,2026-07-21,False,4,0.0698,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+2002.09745,Differentially Private Set Union,2020-02-22,True,3,0.0696,0,0,0,0,0,0,0,0,0,19,2,0,0,0,0,0,0,0
+2406.04827,Auditing Differential Privacy Guarantees Using Density Estimation,2024-06-07,False,3,0.0696,0,0,0,0,6,9,0,0,1,0,0,0,0,0,19,14,0,0
+2403.13041,Provable Privacy with Non-Private Pre-Processing,2024-03-19,False,3,0.0689,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,2,0,0
+2605.21938,Optimal Guarantees for Auditing R'enyi Differentially Private Machine Learning,2026-05-21,False,4,0.0683,0,0,0,0,0,18,0,0,0,0,0,0,0,0,16,1,1,0
+2504.00758,TAMIS: Tailored Membership Inference Attacks on Synthetic Data,2025-04-01,False,7,0.0679,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,17,0,0
+2307.11280,Epsilon*: Privacy Metric for Machine Learning Models,2023-07-21,False,4,0.0672,0,0,0,0,1,4,0,0,1,0,0,0,0,0,9,3,0,0
+2310.19250,Assessment of Differentially Private Synthetic Data for Utility and Fairness in End-to-End Machine Learning Pipelines for Tabular Data,2023-10-30,False,2,0.0671,0,0,0,0,0,0,2,0,0,0,0,0,1,0,0,0,0,0
+2605.14686,ReMIA: a Powerful and Efficient Alternative to Membership Inference Attacks against Synthetic Data Generators,2026-05-14,False,0,0.0671,0,0,0,0,0,0,1,0,3,0,0,19,0,0,0,9,0,0
+2501.03941,Synthetic Data Privacy Metrics,2025-01-07,False,0,0.067,0,0,0,0,0,2,1,0,9,0,11,22,0,0,2,7,0,0
+2405.15423,Lost in the Averages: A New Specific Setup to Evaluate Membership Inference Attacks Against Machine Learning Models,2024-05-24,False,0,0.0667,0,0,0,0,0,6,0,0,5,0,0,0,0,0,0,3,0,0
+2311.17453,Privacy Measurement in Tabular Synthetic Data: State of the Art and Future Research Directions,2023-11-29,False,0,0.0663,0,0,0,0,0,2,0,0,15,0,11,4,0,0,2,2,0,0
+1902.08874,Evaluating Differentially Private Machine Learning in Practice,2019-02-24,False,4,0.0659,0,0,0,0,0,6,0,0,0,0,0,0,0,0,1,37,0,0
+2511.09672,GEM+: Scalable State-of-the-Art Private Synthetic Data with Generator Networks,2025-11-12,False,2,0.0642,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0
+2505.01524,The DCR Delusion: Measuring the Privacy Risk of Synthetic Data,2025-05-02,False,0,0.0639,0,0,0,0,0,9,0,0,14,0,0,41,0,0,0,11,0,0
+2102.03314,On Utility and Privacy in Synthetic Genomic Data,2021-02-05,False,2,0.0634,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,16,0,0
+2202.05469,Privacy-preserving Generative Framework Against Membership Inference Attacks,2022-02-11,False,2,0.0632,0,0,0,0,0,22,0,0,0,0,0,0,0,0,0,57,0,0
+2405.14106,Nearly Tight Black-Box Auditing of Differentially Private Machine Learning,2024-05-23,False,4,0.0632,0,0,0,0,2,27,0,0,0,0,0,0,0,0,27,2,2,0
+2510.05699,Membership Inference Attacks on Tokenizers of Large Language Models,2025-10-07,False,5,0.0631,0,0,0,0,0,0,0,0,1,0,8,0,0,0,2,22,0,0
+2402.04375,"Bounding the Excess Risk for Linear Models Trained on Marginal-Preserving, Differentially-Private, Synthetic Data",2024-02-06,False,2,0.063,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0
+2301.08844,Statistical Theory of Differentially Private Marginal-based Data Synthesis Algorithms,2023-01-21,False,2,0.0629,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0
+2502.13833,Contrastive Learning-Based privacy metrics in Tabular Synthetic Datasets,2025-02-19,False,0,0.0624,0,0,0,0,0,0,0,0,11,0,0,31,0,0,0,1,0,0
+2208.08114,An Empirical Study on the Membership Inference Attack against Tabular Data Synthesis Models,2022-08-17,False,2,0.0617,0,0,0,0,0,21,0,0,0,0,2,0,0,0,0,13,0,0
+2508.06251,Synthetic Data Generation and Differential Privacy using Tensor Networks' Matrix Product States (MPS),2025-08-08,False,2,0.0615,0,0,0,0,0,1,0,0,3,0,0,1,0,0,0,0,0,0
+2604.21031,Synthetic Data in Education: Empirical Insights from Traditional Resampling and Deep Generative Models,2026-04-22,False,2,0.0611,0,0,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0
+2603.10937,Quantifying Membership Disclosure Risk for Tabular Synthetic Data Using Kernel Density Estimators,2026-08-10,False,5,0.0589,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,15,0,1
+1811.09951,A Fully Private Pipeline for Deep Learning on Electronic Health Records,2018-11-25,False,2,0.058,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0
+2601.12124,SynQP: A Framework and Metrics for Evaluating the Quality and Privacy Risk of Synthetic Data,2026-01-17,False,2,0.0573,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,8,0,0
+2302.12580,Membership Inference Attacks against Synthetic Data through Overfitting Detection,2023-02-24,False,2,0.0569,0,0,0,0,0,10,0,0,1,0,0,0,0,0,0,13,0,0
+1901.09136,,,True,2,0.0562,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0
+2006.07709,Auditing Differentially Private Machine Learning: How Private is Private SGD?,2020-06-13,True,4,0.0562,0,0,0,0,6,3,0,0,0,0,0,0,0,0,0,7,0,0
+2412.20641,SafeSynthDP: Leveraging Large Language Models for Privacy-Preserving Synthetic Data Generation Using Differential Privacy,2024-12-30,False,2,0.0559,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0
+2507.11324,A Review of Privacy Metrics for Privacy-Preserving Synthetic Data Generation,2025-07-15,False,2,0.0555,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0
+2412.01756,Adversarial Sample-Based Approach for Tighter Privacy Auditing in Final Model-Only Scenarios,2024-12-02,False,1,0.0554,0,0,0,0,4,0,0,0,1,0,0,0,0,0,39,3,1,0
+2508.16254,FEST: A Unified Framework for Evaluating Synthetic Tabular Data,2025-08-22,False,2,0.0485,0,0,0,0,0,0,0,0,1,0,0,21,0,0,0,0,0,0
