@@ -9,7 +9,7 @@
 # ---------------------------------------------------------------- stage 1: the web console
 # Built inside the image from web/ sources rather than copied from the host, so the result
 # does not depend on whether whoever ran `docker build` happened to have run `npm run build`.
-FROM node:20-slim AS console
+FROM node:26-slim AS console
 
 WORKDIR /web
 
