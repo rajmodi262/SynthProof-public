@@ -23,7 +23,7 @@ RUN mkdir -p /synthproof/api/console && npm run build
 
 # ---------------------------------------------------------------- stage 2: python wheels
 # build-essential lives here and is discarded with the stage, rather than shipping.
-FROM python:3.11-slim AS wheels
+FROM python:3.15-slim AS wheels
 
 WORKDIR /app
 
@@ -50,7 +50,7 @@ RUN pip wheel --no-cache-dir --wheel-dir /wheels -c /tmp/constraints.txt \
     "mbi @ git+https://github.com/ryan112358/private-pgm.git@${MBI_COMMIT}"
 
 # ---------------------------------------------------------------- stage 3: the runtime
-FROM python:3.11-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 WORKDIR /app
 
