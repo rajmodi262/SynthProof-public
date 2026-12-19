@@ -31,6 +31,7 @@ ALLOWLIST = ROOT / "scripts" / "number_provenance_allowlist.json"
 # Documents whose numbers are claims about this project's results.
 DOCS = [
     "README.md",
+    "docs/FULL_README.md",
     "DEMO.md",
     "docs/PROBLEM.md",
     "CHANGELOG.md",

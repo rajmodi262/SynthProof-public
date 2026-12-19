@@ -2,7 +2,7 @@
   "DEMO.md": {
     "0.9999580768688316": "CLI output of the DEMO.md tamper walkthrough: the proved epsilon of the demo release at target epsilon 1, read from build/release/sheet.json (untracked build output). Re-check by running the DEMO.md steps."
   },
-  "README.md": {
+  "docs/FULL_README.md": {
     "0.9999580768688316": "Same CLI output as DEMO.md (tamper walkthrough); proved epsilon of the demo release at target epsilon 1, from build/release/sheet.json."
   },
   "docs/defence/DEFENCE.md": {
