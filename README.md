@@ -28,6 +28,16 @@ python -m synthproof.cli demo --rows 200 --eps 1.0
 
 Or with Docker: `docker compose up`, then open http://localhost:8000.
 
+## How it works inside
+
+```mermaid
+flowchart LR
+  C["CSV table"] --> P["Private synthesis<br/>adds noise"] --> S["Synthetic table"]
+  P --> L["Privacy ledger"]
+  S --> A["Five attacks"]
+  L & A --> R["Signed report"] --> V["Anyone can verify"]
+```
+
 ## Limits
 
 - **This is a research prototype.** Do not release real data with it.
